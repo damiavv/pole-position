@@ -1,0 +1,74 @@
+# Database tables (SQLAlchemy models).
+# Column types are explicit so the same models work on SQLite and PostgreSQL.
+
+from datetime import datetime
+
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from database import Base
+
+
+class RaceResult(Base):
+    """One driver in one Grand Prix (same 12 columns as the historical CSV)."""
+    __tablename__ = "race_results"
+    __table_args__ = (
+        # A driver appears only once per race
+        UniqueConstraint("season", "round", "driver", name="uq_race_driver"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    season: Mapped[int] = mapped_column(Integer, index=True)
+    round: Mapped[int] = mapped_column(Integer)
+    event: Mapped[str] = mapped_column(String(100))
+    driver: Mapped[str] = mapped_column(String(3), index=True)          # driver code, e.g. NOR
+    driver_name: Mapped[str] = mapped_column(String(100))
+    team: Mapped[str] = mapped_column(String(100))
+    grid_position: Mapped[int | None] = mapped_column(Integer)          # 0 = pit-lane start; NULL = did not start
+    race_position: Mapped[int | None] = mapped_column(Integer)          # NULL = did not start
+    race_points: Mapped[float] = mapped_column(Float)                   # Grand Prix points only (no sprints)
+    winner: Mapped[int] = mapped_column(Integer)                        # 1 / 0
+    podium: Mapped[int] = mapped_column(Integer)                        # 1 / 0
+    qualifying_position: Mapped[int | None] = mapped_column(Integer)
+
+
+class Prediction(Base):
+    """One saved pre-race prediction for a race (Step 14).
+    Saved when it is made, before the race; never recalculated with a newer model."""
+    __tablename__ = "predictions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    season: Mapped[int] = mapped_column(Integer, index=True)
+    round: Mapped[int] = mapped_column(Integer)
+    event: Mapped[str] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))   # UTC
+    winner_model: Mapped[str] = mapped_column(String(50))                   # model names at the time
+    podium_model: Mapped[str] = mapped_column(String(50))
+    trained_seasons: Mapped[str] = mapped_column(String(50))                # e.g. "2021-2025"
+
+    entries: Mapped[list["PredictionEntry"]] = relationship(
+        back_populates="prediction", cascade="all, delete-orphan", order_by="PredictionEntry.rank"
+    )
+
+
+class PredictionEntry(Base):
+    """One driver in a saved prediction."""
+    __tablename__ = "prediction_entries"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    prediction_id: Mapped[int] = mapped_column(ForeignKey("predictions.id"), index=True)
+    rank: Mapped[int] = mapped_column(Integer)                              # by winner chance
+    driver: Mapped[str] = mapped_column(String(3))
+    driver_name: Mapped[str] = mapped_column(String(100))
+    team: Mapped[str] = mapped_column(String(100))
+    grid_position: Mapped[int | None] = mapped_column(Integer)
+    qualifying_position: Mapped[int | None] = mapped_column(Integer)
+    winner_chance: Mapped[float] = mapped_column(Float)
+    podium_chance: Mapped[float] = mapped_column(Float)
+
+    prediction: Mapped[Prediction] = relationship(back_populates="entries")
+
+
+# Planned for later (not built yet):
+# - User: id, firebase_uid (unique; Firebase Auth is used for login only), created_at
+# - Fantasy tables (e.g. user picks per race), linked to User by user id

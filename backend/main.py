@@ -1,0 +1,693 @@
+# Pole Position backend (FastAPI)
+# Step 1: load the saved models and expose a health check.
+# Step 2: prediction endpoint for a race in the historical CSV.
+# Step 3: statistics endpoints - list of seasons and races in a season.
+# Step 4: race results endpoint.
+# Step 5: driver and team standings (Grand Prix points only; sprints are not in the dataset).
+# Step 6: driver comparison (season summary, round-by-round points, head-to-head).
+# Step 7: CORS so the Flutter app can call the API.
+# Step 9: read the results from the database (SQLAlchemy) instead of the CSV.
+# Step 10: predict an upcoming race from its qualifying results (POST /predict/upcoming).
+# Step 11: driver details across seasons (GET /drivers/{code}).
+# Step 12: team details across seasons (GET /teams/{team}).
+# Step 13: prediction insights (inputs per driver in predictions + GET /model/info).
+# Step 14: prediction history (predictions saved before the race, compared with the actual result).
+
+from datetime import datetime, timezone
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.orm import selectinload
+
+from database import Base, SessionLocal, engine
+from features import build_features
+from models import Prediction, PredictionEntry, RaceResult
+
+# Create any missing tables (e.g. predictions); existing tables and data are not changed
+Base.metadata.create_all(engine)
+
+# Project root is one level above backend/
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODELS_DIR = BASE_DIR / "models"
+
+# Load both model bundles once, when the server starts
+winner_bundle = joblib.load(MODELS_DIR / "winner_model.joblib")
+podium_bundle = joblib.load(MODELS_DIR / "podium_model.joblib")
+
+
+def load_results() -> pd.DataFrame:
+    """Read all race results from the database, in the same row order as the CSV."""
+    query = select(RaceResult).order_by(RaceResult.id)  # id = CSV row order (needed for the stable sort)
+    df = pd.read_sql(query, engine)
+    return df.drop(columns=["id"])
+
+
+# Load the dataset once
+# raw_df: original results, used for statistics (grid 0 = pit-lane start is kept)
+raw_df = load_results()
+# features_df: model features, built with the same logic as the notebook
+features_df = build_features(raw_df)
+
+
+def to_int(value):
+    """Convert a number to int, or None if it is missing (NaN)."""
+    return None if pd.isna(value) else int(value)
+
+
+def avg_grid(d):
+    """Average grid position of the rows in d. A pit-lane start (grid 0) counts as the
+    back of the grid (number of drivers in that race), the same rule as the ML features."""
+    field_size = raw_df.groupby(["season", "round"])["driver"].transform("count").loc[d.index]
+    grid = d["grid_position"].where(d["grid_position"] != 0, field_size)
+    return None if grid.isna().all() else round(float(grid.mean()), 2)
+
+app = FastAPI(title="Pole Position API")
+
+# CORS: allow the Flutter app to call this API.
+# "*" (any origin) is fine during development; restrict it before deployment.
+# GET for reading; POST for sending qualifying results to /predict/upcoming.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/")
+def health_check():
+    return {
+        "status": "ok",
+        "winner_model": winner_bundle["model_name"],
+        "podium_model": podium_bundle["model_name"],
+        "features": winner_bundle["features"],
+        "database": engine.url.get_backend_name(),
+        "rows": len(raw_df),
+    }
+
+
+def predict_proba(bundle, rows):
+    """Raw model probability for each driver row."""
+    X = rows[bundle["features"]].fillna(bundle["impute_medians"])
+    return bundle["model"].predict_proba(X)[:, 1]
+
+
+def rank_drivers(race):
+    """Predict, normalise and rank the drivers of one race (used by both prediction endpoints)."""
+    race = race.copy()
+    p_win = predict_proba(winner_bundle, race)
+    p_pod = predict_proba(podium_bundle, race)
+
+    # Normalise within the race for display
+    # winner chance sums to 100%; podium chance = min(3p / sum(p), 1)
+    race["winner_chance"] = p_win / p_win.sum()
+    race["podium_chance"] = np.minimum(3 * p_pod / p_pod.sum(), 1)
+
+    race = race.sort_values("winner_chance", ascending=False)
+
+    drivers = [
+        {
+            "rank": i + 1,
+            "driver": r.driver,
+            "driver_name": r.driver_name,
+            "team": r.team,
+            "grid_position": None if pd.isna(r.grid_position) else int(r.grid_position),
+            "qualifying_position": None if pd.isna(r.qualifying_position) else int(r.qualifying_position),
+            "winner_chance": round(float(r.winner_chance), 4),
+            "podium_chance": round(float(r.podium_chance), 4),
+            # Step 13: the pre-race values the models used (before missing values are filled)
+            "inputs": prediction_inputs(r),
+        }
+        for i, r in enumerate(race.itertuples())
+    ]
+    return drivers
+
+
+def prediction_inputs(r):
+    """Pre-race feature values for one driver row, for the Prediction insights screen.
+    None = no history yet this season (the model then uses the training median)."""
+    def num(value, digits=2):
+        return None if pd.isna(value) else round(float(value), digits)
+    return {
+        "grid_position": to_int(r.grid_position),               # pit-lane start already moved to the back
+        "qualifying_position": to_int(r.qualifying_position),
+        "driver_points_before": num(r.driver_points_before, 1),
+        "constructor_points_before": num(r.constructor_points_before, 1),
+        "previous_finish": to_int(r.previous_finish),
+        "recent_avg_finish": num(r.recent_avg_finish),           # average of the previous 3 races
+    }
+
+
+@app.get("/predict/{season}/{round_number}")
+def predict_race(season: int, round_number: int):
+    race = features_df[(features_df["season"] == season) & (features_df["round"] == round_number)]
+    if race.empty:
+        raise HTTPException(status_code=404, detail=f"No race found for season {season}, round {round_number}")
+
+    return {
+        "season": season,
+        "round": round_number,
+        "event": race["event"].iloc[0],
+        "drivers": rank_drivers(race),
+    }
+
+
+# ---------- Step 10: predict an upcoming race from its qualifying results ----------
+
+class QualifyingEntry(BaseModel):
+    driver: str = Field(min_length=3, max_length=3)            # driver code, e.g. NOR
+    driver_name: str
+    team: str                                                  # use the same team names as the dataset
+    qualifying_position: int = Field(ge=1)
+    grid_position: int | None = Field(default=None, ge=0)      # None = same as qualifying; 0 = pit-lane start
+
+
+class UpcomingRace(BaseModel):
+    season: int
+    round: int = Field(ge=1)
+    event: str
+    entries: list[QualifyingEntry] = Field(min_length=2)
+
+
+@app.post("/predict/upcoming")
+def predict_upcoming(race_in: UpcomingRace, save: bool = True):
+    """save=True (default) stores the prediction for Prediction history (Step 14).
+    Use save=false for "what-if" grids that should not appear in the history."""
+    season, round_number = race_in.season, race_in.round
+
+    # The race must not already be in the database (use GET /predict/... for past races)
+    if ((raw_df["season"] == season) & (raw_df["round"] == round_number)).any():
+        raise HTTPException(status_code=409, detail=f"Season {season}, round {round_number} is already in the database")
+
+    # History features need every earlier round of the same season
+    done = set(raw_df.loc[raw_df["season"] == season, "round"])
+    missing = [r for r in range(1, round_number) if r not in done]
+    if missing:
+        raise HTTPException(status_code=400, detail=f"Results missing for earlier rounds of {season}: {missing}")
+
+    codes = [e.driver.upper() for e in race_in.entries]
+    if len(set(codes)) != len(codes):
+        raise HTTPException(status_code=400, detail="Each driver can appear only once")
+
+    # New rows: pre-race information only; race results are unknown (NaN)
+    new_rows = pd.DataFrame([
+        {
+            "season": season, "round": round_number, "event": race_in.event,
+            "driver": e.driver.upper(), "driver_name": e.driver_name, "team": e.team,
+            "grid_position": float(e.qualifying_position if e.grid_position is None else e.grid_position),
+            "race_position": np.nan, "race_points": np.nan, "winner": np.nan, "podium": np.nan,
+            "qualifying_position": float(e.qualifying_position),
+        }
+        for e in race_in.entries
+    ])
+
+    # Same feature code as the notebook, on history + the new race
+    combined = build_features(pd.concat([raw_df, new_rows], ignore_index=True))
+    race = combined[(combined["season"] == season) & (combined["round"] == round_number)]
+    drivers = rank_drivers(race)
+
+    # Step 14: store the prediction as it is now (before the race)
+    saved = save_prediction(season, round_number, race_in.event, drivers) if save else None
+
+    return {
+        "season": season,
+        "round": round_number,
+        "event": race_in.event,
+        "saved_prediction": saved,
+        "drivers": drivers,
+    }
+
+
+@app.get("/seasons")
+def list_seasons():
+    seasons = sorted(int(s) for s in features_df["season"].unique())
+    return {"seasons": seasons}
+
+
+@app.get("/seasons/{season}/races")
+def list_races(season: int):
+    season_df = features_df[features_df["season"] == season]
+    if season_df.empty:
+        raise HTTPException(status_code=404, detail=f"No data for season {season}")
+
+    races = (
+        season_df[["round", "event"]]
+        .drop_duplicates()
+        .sort_values("round")
+    )
+    return {
+        "season": season,
+        "races": [{"round": int(r.round), "event": r.event} for r in races.itertuples()],
+    }
+
+
+@app.get("/results/{season}/{round_number}")
+def race_results(season: int, round_number: int):
+    race = raw_df[(raw_df["season"] == season) & (raw_df["round"] == round_number)]
+    if race.empty:
+        raise HTTPException(status_code=404, detail=f"No race found for season {season}, round {round_number}")
+
+    # Finishing order; drivers with no finishing position (did not start) go last
+    race = race.sort_values("race_position", na_position="last")
+
+    results = [
+        {
+            "position": to_int(r.race_position),
+            "driver": r.driver,
+            "driver_name": r.driver_name,
+            "team": r.team,
+            "grid_position": to_int(r.grid_position),
+            "qualifying_position": to_int(r.qualifying_position),
+            "points": float(r.race_points),
+        }
+        for r in race.itertuples()
+    ]
+
+    return {
+        "season": season,
+        "round": round_number,
+        "event": race["event"].iloc[0],
+        "results": results,
+    }
+
+
+STANDINGS_NOTE = "Grand Prix points only. Sprint race points are not included in the dataset."
+
+
+def season_up_to(season: int, after_round: int | None):
+    """Rows for a season, up to and including after_round (all rounds if None)."""
+    season_df = raw_df[raw_df["season"] == season]
+    if season_df.empty:
+        raise HTTPException(status_code=404, detail=f"No data for season {season}")
+    if after_round is not None:
+        season_df = season_df[season_df["round"] <= after_round]
+        if season_df.empty:
+            raise HTTPException(status_code=404, detail=f"No races up to round {after_round} in season {season}")
+    return season_df
+
+
+@app.get("/standings/drivers/{season}")
+def driver_standings(season: int, after_round: int | None = None):
+    season_df = season_up_to(season, after_round).sort_values("round", kind="stable")
+
+    table = (
+        season_df.groupby("driver")  # by code only: one driver can have two name spellings in the CSV
+        .agg(driver_name=("driver_name", "last"),
+             points=("race_points", "sum"), wins=("winner", "sum"),
+             podiums=("podium", "sum"), races=("round", "count"),
+             team=("team", "last"))  # latest team (some drivers changed team mid-season)
+        .reset_index()
+        .sort_values(["points", "wins", "podiums"], ascending=False)  # tie-break: wins, then podiums
+    )
+
+    return {
+        "season": season,
+        "after_round": int(season_df["round"].max()),
+        "note": STANDINGS_NOTE,
+        "standings": [
+            {"position": i + 1, "driver": r.driver, "driver_name": r.driver_name, "team": r.team,
+             "points": float(r.points), "wins": int(r.wins), "podiums": int(r.podiums), "races": int(r.races)}
+            for i, r in enumerate(table.itertuples())
+        ],
+    }
+
+
+@app.get("/standings/teams/{season}")
+def team_standings(season: int, after_round: int | None = None):
+    season_df = season_up_to(season, after_round)
+
+    table = (
+        season_df.groupby("team")
+        .agg(points=("race_points", "sum"), wins=("winner", "sum"), podiums=("podium", "sum"))
+        .reset_index()
+        .sort_values(["points", "wins", "podiums"], ascending=False)  # tie-break: wins, then podiums
+    )
+
+    return {
+        "season": season,
+        "after_round": int(season_df["round"].max()),
+        "note": STANDINGS_NOTE,
+        "standings": [
+            {"position": i + 1, "team": r.team, "points": float(r.points),
+             "wins": int(r.wins), "podiums": int(r.podiums)}
+            for i, r in enumerate(table.itertuples())
+        ],
+    }
+
+
+@app.get("/compare/drivers/{season}")
+def compare_drivers(season: int, drivers: str):
+    """Compare drivers in one season. drivers = comma-separated codes, e.g. NOR,PIA"""
+    codes = [c.strip().upper() for c in drivers.split(",") if c.strip()]
+    if len(codes) < 2:
+        raise HTTPException(status_code=400, detail="Give at least 2 driver codes, e.g. drivers=NOR,PIA")
+
+    season_df = season_up_to(season, None).sort_values("round", kind="stable")
+    missing = [c for c in codes if c not in set(season_df["driver"])]
+    if missing:
+        raise HTTPException(status_code=404, detail=f"Drivers not found in season {season}: {', '.join(missing)}")
+
+    comparison = []
+    for code in codes:
+        d = season_df[season_df["driver"] == code]
+        comparison.append({
+            "driver": code,
+            "driver_name": d["driver_name"].iloc[-1],
+            "team": d["team"].iloc[-1],
+            "summary": {
+                "races": int(len(d)),
+                "points": float(d["race_points"].sum()),
+                "wins": int(d["winner"].sum()),
+                "podiums": int(d["podium"].sum()),
+                "best_finish": to_int(d["race_position"].min()),
+                "avg_finish": None if d["race_position"].isna().all() else round(float(d["race_position"].mean()), 2),
+                "avg_grid": avg_grid(d),
+            },
+            # Round-by-round data for charts
+            "rounds": [
+                {"round": int(r.round), "event": r.event, "position": to_int(r.race_position),
+                 "points": float(r.race_points), "cumulative_points": float(c)}
+                for r, c in zip(d.itertuples(), d["race_points"].cumsum())
+            ],
+        })
+
+    result = {"season": season, "drivers": comparison}
+
+    # Head-to-head: only for exactly 2 drivers, in races where both have a finishing position
+    if len(codes) == 2:
+        a = season_df[season_df["driver"] == codes[0]][["round", "race_position"]]
+        b = season_df[season_df["driver"] == codes[1]][["round", "race_position"]]
+        both = a.merge(b, on="round", suffixes=("_a", "_b")).dropna()
+        result["head_to_head"] = {
+            "races_compared": int(len(both)),
+            codes[0]: int((both["race_position_a"] < both["race_position_b"]).sum()),
+            codes[1]: int((both["race_position_b"] < both["race_position_a"]).sum()),
+        }
+
+    return result
+
+
+# ---------- Step 11: driver details across seasons ----------
+
+def mean_or_none(series):
+    """Average rounded to 2 decimals, or None if every value is missing."""
+    return None if series.isna().all() else round(float(series.mean()), 2)
+
+
+@app.get("/drivers/{code}")
+def driver_details(code: str, season: int | None = None):
+    code = code.upper()
+    d_all = raw_df[raw_df["driver"] == code].sort_values(["season", "round"], kind="stable")
+    if d_all.empty:
+        raise HTTPException(status_code=404, detail=f"Driver {code} not found")
+
+    # Summary for every season the driver raced
+    seasons = []
+    for s, d in d_all.groupby("season"):
+        standings = driver_standings(int(s))["standings"]
+        position = next(row["position"] for row in standings if row["driver"] == code)
+        seasons.append({
+            "season": int(s),
+            "teams": list(dict.fromkeys(d["team"])),           # in order; more than one if they changed team
+            "championship_position": position,                 # Grand Prix points only
+            "races": int(len(d)),
+            "points": float(d["race_points"].sum()),
+            "wins": int(d["winner"].sum()),
+            "podiums": int(d["podium"].sum()),
+            "poles": int((d["qualifying_position"] == 1).sum()),   # pole = qualified 1st
+            "best_finish": to_int(d["race_position"].min()),
+            "avg_finish": mean_or_none(d["race_position"]),
+            "avg_grid": avg_grid(d),
+            "avg_qualifying": mean_or_none(d["qualifying_position"]),
+        })
+
+    # Round-by-round data for one season (default: the driver's latest season)
+    selected = season if season is not None else int(d_all["season"].max())
+    d = d_all[d_all["season"] == selected]
+    if d.empty:
+        raise HTTPException(status_code=404, detail=f"Driver {code} did not race in {selected}")
+
+    rounds = [
+        {"round": int(r.round), "event": r.event, "team": r.team,
+         "qualifying_position": to_int(r.qualifying_position), "grid_position": to_int(r.grid_position),
+         "position": to_int(r.race_position), "points": float(r.race_points), "cumulative_points": float(c)}
+        for r, c in zip(d.itertuples(), d["race_points"].cumsum())
+    ]
+
+    return {
+        "driver": code,
+        "driver_name": d_all["driver_name"].iloc[-1],
+        "team": d_all["team"].iloc[-1],
+        "note": STANDINGS_NOTE,
+        "seasons": seasons,
+        "selected_season": selected,
+        "rounds": rounds,
+    }
+
+
+# ---------- Step 12: team details across seasons ----------
+
+# Teams that changed name in the dataset (same team, different names over time)
+TEAM_LINEAGE = [
+    ["AlphaTauri", "RB", "Racing Bulls"],
+    ["Alfa Romeo Racing", "Alfa Romeo", "Kick Sauber"],
+]
+
+
+def related_team_names(team: str):
+    for names in TEAM_LINEAGE:
+        if team in names:
+            return [n for n in names if n != team]
+    return []
+
+
+@app.get("/teams/{team}")
+def team_details(team: str, season: int | None = None):
+    # Case-insensitive match on the exact dataset name, e.g. "red bull racing"
+    names = {t.lower(): t for t in raw_df["team"].unique()}
+    if team.lower() not in names:
+        raise HTTPException(status_code=404, detail=f"Team {team} not found")
+    team = names[team.lower()]
+    t_all = raw_df[raw_df["team"] == team].sort_values(["season", "round"], kind="stable")
+
+    # Summary for every season the team raced under this name
+    seasons = []
+    for s, t in t_all.groupby("season"):
+        standings = team_standings(int(s))["standings"]
+        drivers = (
+            t.groupby("driver")
+            .agg(driver_name=("driver_name", "last"), points=("race_points", "sum"), races=("round", "count"))
+            .reset_index()
+            .sort_values("points", ascending=False)
+        )
+        seasons.append({
+            "season": int(s),
+            "championship_position": next(row["position"] for row in standings if row["team"] == team),
+            "points": float(t["race_points"].sum()),
+            "wins": int(t["winner"].sum()),
+            "podiums": int(t["podium"].sum()),
+            "poles": int((t["qualifying_position"] == 1).sum()),
+            "drivers": [
+                {"driver": r.driver, "driver_name": r.driver_name, "points": float(r.points), "races": int(r.races)}
+                for r in drivers.itertuples()
+            ],
+        })
+
+    # Round-by-round data for one season (default: the team's latest season)
+    selected = season if season is not None else int(t_all["season"].max())
+    if selected not in set(t_all["season"]):
+        raise HTTPException(status_code=404, detail=f"Team {team} did not race in {selected} under this name")
+
+    # Constructor position after each round: cumulative points of every team, ranked
+    # (tie-break: wins, then podiums, as in the standings)
+    s_df = raw_df[raw_df["season"] == selected]
+    per_round = (
+        s_df.groupby(["round", "team"])[["race_points", "winner", "podium"]].sum()
+        .unstack(fill_value=0).cumsum()
+    )
+    rounds = []
+    team_round = t_all[t_all["season"] == selected].groupby("round")
+    for rnd, t in team_round:
+        table = pd.DataFrame({
+            "points": per_round["race_points"].loc[rnd],
+            "wins": per_round["winner"].loc[rnd],
+            "podiums": per_round["podium"].loc[rnd],
+        }).sort_values(["points", "wins", "podiums"], ascending=False)
+        rounds.append({
+            "round": int(rnd),
+            "event": t["event"].iloc[0],
+            "points": float(t["race_points"].sum()),
+            "cumulative_points": float(per_round["race_points"].loc[rnd, team]),
+            "position_after_round": int(list(table.index).index(team) + 1),
+        })
+
+    return {
+        "team": team,
+        "related_names": related_team_names(team),
+        "note": STANDINGS_NOTE,
+        "seasons": seasons,
+        "selected_season": selected,
+        "rounds": rounds,
+    }
+
+
+# ---------- Step 13: model information for the Prediction insights screen ----------
+
+TEST_RESULTS_PATH = BASE_DIR / "outputs" / "test_2025_model_comparison.csv"
+
+# Permutation importance order (drop in ROC-AUC when shuffled), most important first, per model.
+# Read from outputs/figures/feature_importance.png (ml/model_training.ipynb); the notebook saves it only as a figure.
+# The top 4 are the same for both models; the rest have very small or zero (podium: slightly negative) effect.
+FEATURE_IMPORTANCE_ORDER = {
+    "winner": ["qualifying_position", "grid_position", "recent_avg_finish", "previous_finish",
+               "constructor_points_before", "driver_points_before", "no_recent_history", "no_previous_finish"],
+    "podium": ["qualifying_position", "grid_position", "recent_avg_finish", "previous_finish",
+               "no_recent_history", "no_previous_finish", "driver_points_before", "constructor_points_before"],
+}
+
+
+def load_test_results():
+    """2025 test results of the deployed model types and the grid baseline, from the notebook output."""
+    if not TEST_RESULTS_PATH.exists():
+        return None
+    df = pd.read_csv(TEST_RESULTS_PATH)
+    wanted = {
+        "winner": [winner_bundle["model_name"], "Grid-position baseline"],
+        "podium": [podium_bundle["model_name"], "Grid-position baseline"],
+    }
+    results = {}
+    for target, models in wanted.items():
+        rows = df[(df["Target"].str.lower() == target) & (df["Model"].isin(models))]
+        results[target] = [
+            {
+                "model": r["Model"],
+                "metric": "top-1 winner hit rate" if target == "winner" else "top-3 podium precision",
+                "correct": r["Correct / total"],
+                "rate": round(float(r["Race-level (top-k)"]), 3),
+                "roc_auc": None if pd.isna(r["ROC-AUC"]) else round(float(r["ROC-AUC"]), 3),
+            }
+            for _, r in rows.iterrows()
+        ]
+    return results
+
+
+TEST_RESULTS = load_test_results()
+
+
+@app.get("/model/info")
+def model_info():
+    return {
+        "winner_model": winner_bundle["model_name"],
+        "podium_model": podium_bundle["model_name"],
+        "trained_seasons": [int(s) for s in winner_bundle["trained_seasons"]],
+        "features": winner_bundle["features"],
+        "feature_importance_order": FEATURE_IMPORTANCE_ORDER,
+        "test_2025": TEST_RESULTS,
+        "test_note": (
+            "Test results come from models trained on 2021-2024 and tested on the 24 races of 2025. "
+            "The deployed models were then retrained on 2021-2025 with the same settings."
+        ),
+        "disclaimer": "Predictions are estimates based on 2021-2025 results, not guarantees.",
+    }
+
+
+# ---------- Step 14: prediction history ----------
+
+def utc_iso(dt):
+    """ISO time in UTC. SQLite returns times without a timezone, PostgreSQL with one; both are UTC here."""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.isoformat()
+
+def save_prediction(season, round_number, event, drivers):
+    """Store a pre-race prediction exactly as it was shown. It is never recalculated later."""
+    seasons = [int(s) for s in winner_bundle["trained_seasons"]]
+    with SessionLocal() as session:
+        prediction = Prediction(
+            season=season, round=round_number, event=event,
+            created_at=datetime.now(timezone.utc),
+            winner_model=winner_bundle["model_name"], podium_model=podium_bundle["model_name"],
+            trained_seasons=f"{min(seasons)}-{max(seasons)}",
+            entries=[
+                PredictionEntry(
+                    rank=d["rank"], driver=d["driver"], driver_name=d["driver_name"], team=d["team"],
+                    grid_position=d["grid_position"], qualifying_position=d["qualifying_position"],
+                    winner_chance=d["winner_chance"], podium_chance=d["podium_chance"],
+                )
+                for d in drivers
+            ],
+        )
+        session.add(prediction)
+        session.commit()
+        return {"id": prediction.id, "created_at": utc_iso(prediction.created_at)}
+
+
+@app.get("/predictions/history/{season}")
+def prediction_history(season: int):
+    """Saved pre-race predictions of a season, next to the actual results once they are in the database.
+    If a race was predicted more than once, the latest saved prediction is used."""
+    with SessionLocal() as session:
+        saved = session.scalars(
+            select(Prediction)
+            .where(Prediction.season == season)
+            .options(selectinload(Prediction.entries))
+            .order_by(Prediction.round, Prediction.created_at)
+        ).all()
+
+        latest = {}
+        for p in saved:
+            latest[p.round] = p          # later predictions of the same round replace earlier ones
+
+        races = []
+        for rnd, p in sorted(latest.items()):
+            entries = list(p.entries)
+            predicted_winner = entries[0]                                       # highest winner chance
+            predicted_podium = sorted(entries, key=lambda e: e.podium_chance, reverse=True)[:3]
+
+            actual = raw_df[(raw_df["season"] == season) & (raw_df["round"] == rnd)]
+            if actual.empty:
+                result = None                                                   # race not run / not loaded yet
+            else:
+                actual_winner = actual.loc[actual["winner"] == 1, "driver"].tolist()
+                actual_podium = set(actual.loc[actual["podium"] == 1, "driver"])
+                result = {
+                    "actual_winner": actual_winner[0] if actual_winner else None,
+                    "actual_podium": sorted(actual_podium),
+                    "winner_correct": predicted_winner.driver in actual_winner,
+                    "podium_hits": sum(e.driver in actual_podium for e in predicted_podium),
+                }
+
+            races.append({
+                "round": rnd,
+                "event": p.event,
+                "predicted_at": utc_iso(p.created_at),
+                "winner_model": p.winner_model,
+                "podium_model": p.podium_model,
+                "trained_seasons": p.trained_seasons,
+                "times_predicted": sum(1 for q in saved if q.round == rnd),
+                "predicted_winner": {"driver": predicted_winner.driver, "driver_name": predicted_winner.driver_name,
+                                     "winner_chance": predicted_winner.winner_chance},
+                "predicted_podium": [{"driver": e.driver, "driver_name": e.driver_name,
+                                      "podium_chance": e.podium_chance} for e in predicted_podium],
+                "result": result,
+            })
+
+    finished = [r for r in races if r["result"] is not None]
+    return {
+        "season": season,
+        "races": races,
+        "summary": {
+            "races_predicted": len(races),
+            "races_with_result": len(finished),
+            "winner_correct": sum(r["result"]["winner_correct"] for r in finished),
+            "podium_hits": sum(r["result"]["podium_hits"] for r in finished),
+            "podium_possible": 3 * len(finished),
+        },
+        "note": "Only predictions saved before the race are shown. Past races are not re-predicted with the current model.",
+    }
