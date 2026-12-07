@@ -98,6 +98,10 @@ def predict_proba(bundle, rows):
     return bundle["model"].predict_proba(X)[:, 1]
 
 
+# Seasons the saved models were trained on (2021-2025); later seasons are unseen
+TRAINED_SEASONS = {int(s) for s in winner_bundle["trained_seasons"]}
+
+
 def rank_drivers(race):
     """Predict, normalise and rank the drivers of one race (used by both prediction endpoints)."""
     race = race.copy()
@@ -154,6 +158,8 @@ def predict_race(season: int, round_number: int):
         "season": season,
         "round": round_number,
         "event": race["event"].iloc[0],
+        # Step 0.2 (2026): True when the models never saw this season in training
+        "unseen_season": season not in TRAINED_SEASONS,
         "drivers": rank_drivers(race),
     }
 

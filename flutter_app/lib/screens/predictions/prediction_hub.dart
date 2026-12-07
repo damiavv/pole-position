@@ -58,10 +58,10 @@ class PredictionHub extends StatelessWidget {
             onTap: () => push(context, HistoryScreen(season: s.season!)),
           ),
         ]),
-        AccordionSection(title: 'Upcoming race', icon: Icons.update_rounded, children: [
+        AccordionSection(title: 'What-if tool', icon: Icons.science_rounded, children: [
           AccordionRow(
             text: 'What-if grid',
-            subtitle: 'Change the starting order and see the chances',
+            subtitle: 'Not a real race: change the starting order of an imaginary extra race',
             onTap: () => push(context, const UpcomingScreen()),
           ),
         ]),

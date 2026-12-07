@@ -32,8 +32,8 @@ void main() {
     expect(races.single.countryCode, 'BR');
   });
 
-  test('every event in the 2021–2025 dataset has a flag', () {
-    expect(eventCountry.length, 29);
+  test('every event in the 2021–2026 data has a flag', () {
+    expect(eventCountry.length, 30);
   });
 
   test('prediction parses chances, inputs and podium order', () async {
@@ -43,6 +43,7 @@ void main() {
             'season': 2025,
             'round': 24,
             'event': 'Abu Dhabi Grand Prix',
+            'unseen_season': false,
             'drivers': [
               {
                 'rank': 1, 'driver': 'VER', 'driver_name': 'Max Verstappen', 'team': 'Red Bull Racing',
@@ -64,6 +65,22 @@ void main() {
     expect(p.drivers.first.inputs.recentAvgFinish, 1.67);
     expect(p.drivers[1].inputs.previousFinish, isNull);
     expect(p.byPodiumChance.first.driver, 'NOR'); // podium order differs from winner order
+    expect(p.unseenSeason, isFalse);
+  });
+
+  test('unseen_season flag is read (missing = false)', () async {
+    final api = ApiClient(
+      baseUrl: 'http://test',
+      client: MockClient((req) async => jsonResponse({
+            'season': req.url.pathSegments[1] == '2026' ? 2026 : 2024,
+            'round': 1,
+            'event': 'Australian Grand Prix',
+            if (req.url.pathSegments[1] == '2026') 'unseen_season': true,
+            'drivers': [],
+          })),
+    );
+    expect((await api.predict(2026, 1)).unseenSeason, isTrue);
+    expect((await api.predict(2024, 1)).unseenSeason, isFalse);
   });
 
   test('backend error detail becomes the exception message', () async {

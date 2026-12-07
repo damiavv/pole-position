@@ -73,12 +73,14 @@ class RacePrediction {
     required this.event,
     required this.drivers,
     this.savedId,
+    this.unseenSeason = false,
   });
   final int season;
   final int round;
   final String event;
   final List<PredictedDriver> drivers; // ranked by winner chance
   final int? savedId; // only for saved upcoming predictions
+  final bool unseenSeason; // true = the models never saw this season in training (e.g. 2026)
 
   /// Drivers ordered by podium chance (the "most likely podium" is the first 3).
   List<PredictedDriver> get byPodiumChance =>
@@ -90,6 +92,7 @@ class RacePrediction {
         event: j['event'] as String,
         drivers: asList(j['drivers']).map(PredictedDriver.fromJson).toList(),
         savedId: asInt((j['saved_prediction'] as Json?)?['id']),
+        unseenSeason: j['unseen_season'] as bool? ?? false,
       );
 }
 

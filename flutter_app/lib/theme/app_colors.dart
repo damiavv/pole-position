@@ -36,6 +36,9 @@ class AppColors {
     'Alfa Romeo Racing': Color(0xFFB12039),
     'Alfa Romeo': Color(0xFFB12039),
     'Kick Sauber': Color(0xFF01A10E),
+    // New teams in 2026 (approximate colours)
+    'Audi': Color(0xFF9B1B30),
+    'Cadillac F1 Team': Color(0xFF3C3C3C),
   };
 
   static Color team(String? name) => teams[name] ?? mutedOnCard;

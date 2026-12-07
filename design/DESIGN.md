@@ -77,7 +77,8 @@ Hex codes were sampled from the prototype images. "Proposed" marks a change for 
 | Williams | 2021–2025 | `#1868DB` |
 | Haas F1 Team | 2021–2025 | `#7D8285` |
 | AlphaTauri / RB / Racing Bulls | 2021–23 / 2024 / 2025 | `#2B4562` / `#6692FF` / `#6692FF` |
-| Alfa Romeo Racing / Alfa Romeo / Kick Sauber | 2021 / 2022–23 / 2024–25 | `#B12039` / `#B12039` / `#01A10E` |
+| Alfa Romeo Racing / Alfa Romeo / Kick Sauber / Audi | 2021 / 2022–23 / 2024–25 / 2026 | `#B12039` / `#B12039` / `#01A10E` / `#9B1B30` |
+| Cadillac F1 Team | 2026 | `#3C3C3C` |
 
 Charts never rely on colour alone: lines also get a direct text label at the end (as in `4.png`), and teammates use a solid vs dashed line.
 

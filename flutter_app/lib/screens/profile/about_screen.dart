@@ -22,10 +22,10 @@ class AboutScreen extends StatelessWidget {
           load: s.api.modelInfo,
           builder: (context, m) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             _Section('The data',
-                'Results of every Formula 1 Grand Prix from 2021 to 2025 (one row per driver per race), collected '
-                'with the FastF1 Python library. It includes the qualifying position, grid position, finishing '
-                'position and points. Sprint races are not included, so points totals are lower than the official '
-                'championship.'),
+                'Results of every Formula 1 Grand Prix from ${s.seasons.first} to ${s.seasons.last} (one row per '
+                'driver per race), collected with the FastF1 Python library. It includes the qualifying position, '
+                'grid position, finishing position and points. Sprint races are not included, so points totals are '
+                'lower than the official championship.'),
             _Section('The predictions',
                 'Before a race, the app estimates each driver\'s chance of winning and of finishing on the podium. '
                 'It uses only information known before the race: qualifying and grid position, points so far this '
@@ -41,7 +41,8 @@ class AboutScreen extends StatelessWidget {
             const _Section('Limits',
                 'Predictions are estimates, not guarantees. The models do not know about weather, crashes, '
                 'penalties, car upgrades or strategy. Races from 2021–2025 were used to train the models, so their '
-                'predictions look better than predictions for new races would be. This app is not for betting.'),
+                'predictions look better than predictions for new races would be. Races from 2026 onwards were '
+                'not used in training (unseen season). This app is not for betting.'),
           ]),
         ),
       ],

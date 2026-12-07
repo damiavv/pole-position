@@ -20,9 +20,10 @@ class Race {
 String shortEventName(String event) =>
     event.replaceAll('Grand Prix', 'GP').toUpperCase();
 
-/// Event name -> ISO country code. Covers every event in the 2021–2025 dataset.
+/// Event name -> ISO country code. Covers every event in the 2021–2026 data.
 const eventCountry = <String, String>{
   'Abu Dhabi Grand Prix': 'AE',
+  'Barcelona Grand Prix': 'ES', // new name in 2026
   'Australian Grand Prix': 'AU',
   'Austrian Grand Prix': 'AT',
   'Azerbaijan Grand Prix': 'AZ',

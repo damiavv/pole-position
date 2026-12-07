@@ -103,6 +103,9 @@ class _WhatIfState extends State<_WhatIf> {
     return PageScaffold(
       title: 'What-if grid',
       children: [
+        const DisclaimerBanner(text: 'What-if tool: this is an imaginary race, not a real one. Real races and their '
+            'predictions are in the race carousel.'),
+        const Gap(Space.sm),
         const DisclaimerBanner(),
         const Gap(Space.md),
         Text(
