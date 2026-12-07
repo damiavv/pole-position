@@ -237,7 +237,7 @@ Four tabs, as in the prototype: **Home, Analytics, Predictions, Profile**.
 **9. Prediction hub** (prototype `6.png`, changed)
 - Race carousel at the top, so the race is chosen once for all prediction screens.
 - Accordion sections: **Race outcome** (Race winner, Podium finish), **Probability visualization**, **Prediction insights**, **Prediction history**, **Upcoming race** (new).
-- **Removed**: "Pole position in qualifying" and "Top 10 position in qualifying". The project has no models for these (only winner and podium), so showing them would promise features that don't exist.
+- **Removed for now**: "Pole position in qualifying" and "Top 10 position in qualifying". There are no models for these yet, so showing them would promise features that don't exist. They are planned as Feature 1 in the CLAUDE.md roadmap (shown before qualifying, as the first stage of a two-stage prediction).
 - Endpoint: `/seasons/{season}/races`.
 
 **10. Race winner** (new screen in the same style)
@@ -288,7 +288,7 @@ Four tabs, as in the prototype: **Home, Analytics, Predictions, Profile**.
 **17. About / methodology** (new)
 - A short, plain-language explanation of the data, the two models, and their accuracy and limits, matching the FYP report.
 
-**Later (not designed in detail yet):** Sign in (Firebase Auth, login only), Fantasy mode (single-player picks per race, stored in the backend database). These would add a "Fantasy" section in Profile or a fifth tab.
+**Later (not designed in detail yet):** Sign in (Firebase Auth, login only) and **Fantasy Mode** (Feature 2 in the CLAUDE.md roadmap: 5 drivers + 1 constructor within a budget, predicted fantasy points with plain-words reasons, suggested team). These would add a "Fantasy" section in Profile or a fifth tab.
 
 ---
 

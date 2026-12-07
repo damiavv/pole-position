@@ -1,0 +1,204 @@
+// Screen 8: Compare drivers.
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+
+import '../../models/stats.dart';
+import '../../state/app_state.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_spacing.dart';
+import '../../widgets/avatars.dart';
+import '../../widgets/charts.dart';
+import '../../widgets/common.dart';
+import '../../widgets/results_table.dart';
+
+class CompareScreen extends StatefulWidget {
+  const CompareScreen({super.key, required this.season});
+  final int season;
+  @override
+  State<CompareScreen> createState() => _CompareScreenState();
+}
+
+class _CompareScreenState extends State<CompareScreen> {
+  late int _season = widget.season;
+  String? _a;
+  String? _b;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return PageScaffold(
+      title: 'Compare',
+      trailing: SeasonPill(
+        value: _season,
+        seasons: s.seasons,
+        onChanged: (v) => setState(() {
+          _season = v;
+          _a = _b = null; // drivers differ per season
+        }),
+      ),
+      children: [
+        FutureView<Standings>(
+          keys: [_season],
+          load: () => s.api.driverStandings(_season),
+          builder: (context, st) {
+            final rows = st.rows;
+            if (rows.length < 2) return const EmptyView(message: 'Not enough drivers in this season.');
+            final codes = rows.map((r) => r.driver!).toList();
+            // Defaults: favourite driver (if raced this season) and the championship leader.
+            final fav = s.favouriteDriver;
+            final a = _a ?? (fav != null && codes.contains(fav) ? fav : codes[0]);
+            final b = _b ?? (a == codes[0] ? codes[1] : codes[0]);
+            final teamOf = {for (final r in rows) r.driver!: r.team};
+            return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Row(children: [
+                Expanded(
+                    child: _DriverPicker(
+                        value: a, rows: rows, exclude: b, onChanged: (v) => setState(() => _a = v))),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: Space.sm),
+                  child: Text('vs', style: TextStyle(color: AppColors.blush, fontWeight: FontWeight.w700)),
+                ),
+                Expanded(
+                    child: _DriverPicker(
+                        value: b, rows: rows, exclude: a, onChanged: (v) => setState(() => _b = v))),
+              ]),
+              const Gap(Space.lg),
+              FutureView<Comparison>(
+                keys: [_season, a, b],
+                load: () => s.api.compare(_season, [a, b]),
+                builder: (context, c) => _ComparisonView(c: c, teamOf: teamOf),
+              ),
+            ]);
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _DriverPicker extends StatelessWidget {
+  const _DriverPicker({required this.value, required this.rows, required this.exclude, required this.onChanged});
+  final String value;
+  final List<StandingRow> rows;
+  final String exclude;
+  final ValueChanged<String> onChanged;
+  @override
+  Widget build(BuildContext context) {
+    final row = rows.firstWhere((r) => r.driver == value);
+    return PopupMenuButton<String>(
+      tooltip: 'Choose driver',
+      onSelected: onChanged,
+      color: AppColors.blush,
+      itemBuilder: (_) => [
+        for (final r in rows)
+          if (r.driver != exclude)
+            PopupMenuItem(
+              value: r.driver,
+              child: Row(children: [
+                DriverAvatar(code: r.driver!, team: r.team, size: 28),
+                const Gap(Space.sm),
+                Text(r.driverName!, style: const TextStyle(color: AppColors.maroon, fontSize: 13)),
+              ]),
+            ),
+      ],
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: 6),
+        decoration: BoxDecoration(color: AppColors.blush, borderRadius: BorderRadius.circular(999)),
+        child: Row(children: [
+          DriverAvatar(code: row.driver!, team: row.team, size: 32),
+          const Gap(Space.sm),
+          Expanded(
+            child: Text(row.driverName!.split(' ').last.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w700, fontSize: 13)),
+          ),
+          const Icon(Icons.arrow_drop_down_rounded, color: AppColors.maroon),
+        ]),
+      ),
+    );
+  }
+}
+
+class _ComparisonView extends StatelessWidget {
+  const _ComparisonView({required this.c, required this.teamOf});
+  final Comparison c;
+  final Map<String, String> teamOf;
+
+  @override
+  Widget build(BuildContext context) {
+    final a = c.drivers[0];
+    final b = c.drivers[1];
+    final ca = AppColors.team(a.team);
+    final cb = AppColors.team(b.team);
+    final sameColour = ca == cb; // teammates: second line dashed
+    String fmt(int? v) => v == null ? '–' : '$v';
+
+    final stats = <(String, String, String, bool?)>[
+      // (label, A, B, A better? null = no winner)
+      ('Points', pts(a.summary.points), pts(b.summary.points), _better(a.summary.points, b.summary.points)),
+      ('Wins', '${a.summary.wins}', '${b.summary.wins}', _better(a.summary.wins, b.summary.wins)),
+      ('Podiums', '${a.summary.podiums}', '${b.summary.podiums}', _better(a.summary.podiums, b.summary.podiums)),
+      ('Best finish', fmt(a.summary.bestFinish), fmt(b.summary.bestFinish),
+          _better(b.summary.bestFinish ?? 99, a.summary.bestFinish ?? 99)),
+      ('Avg finish', num1(a.summary.avgFinish), num1(b.summary.avgFinish),
+          _better(b.summary.avgFinish ?? 99, a.summary.avgFinish ?? 99)),
+      ('Avg grid', num1(a.summary.avgGrid), num1(b.summary.avgGrid),
+          _better(b.summary.avgGrid ?? 99, a.summary.avgGrid ?? 99)),
+      ('Races', '${a.summary.races}', '${b.summary.races}', null),
+    ];
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (c.racesCompared != null)
+        BlushCard(
+          child: Column(children: [
+            const Text('HEAD-TO-HEAD', style: TextStyle(color: AppColors.mutedOnCard, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1)),
+            const Gap(Space.xs),
+            Text('${a.driver}  ${c.headToHead[a.driver] ?? 0} – ${c.headToHead[b.driver] ?? 0}  ${b.driver}',
+                style: const TextStyle(color: AppColors.maroon, fontSize: 30, fontWeight: FontWeight.w700)),
+            Text('Who finished ahead, over the ${c.racesCompared} races compared',
+                textAlign: TextAlign.center, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12)),
+          ]),
+        ),
+      const Gap(Space.md),
+      ResultsTable(
+        columns: [
+          const TableColumn('STAT', flex: 4),
+          TableColumn(a.driver, flex: 3, align: TextAlign.right),
+          TableColumn(b.driver, flex: 3, align: TextAlign.right),
+        ],
+        rows: [
+          for (final (label, va, vb, aBetter) in stats)
+            TableRowData([
+              CellText(label, muted: true),
+              CellText(va, bold: aBetter == true),
+              CellText(vb, bold: aBetter == false),
+            ], semanticsLabel: '$label: ${a.driver} $va, ${b.driver} $vb'),
+        ],
+      ),
+      const Gap(Space.xs),
+      const Text('Bold = better value.', style: TextStyle(color: AppColors.pink, fontSize: 11)),
+      const Gap(Space.md),
+      StatChartCard(
+        title: 'Points progression',
+        subtitle: 'Cumulative Grand Prix points in ${c.season}',
+        legend: ChartLegend(items: [(a.driver, ca, false), (b.driver, cb, sameColour)]),
+        child: SeriesLineChart(
+          minY: 0,
+          valueLabel: (v) => pts(v),
+          xLabel: (r) => a.rounds.firstWhere((x) => x.round == r, orElse: () => b.rounds.firstWhere((x) => x.round == r)).event,
+          series: [
+            ChartSeries(label: a.driver, color: ca, spots: [for (final r in a.rounds) FlSpot(r.round.toDouble(), r.cumulativePoints)]),
+            ChartSeries(
+                label: b.driver,
+                color: cb,
+                dashed: sameColour,
+                spots: [for (final r in b.rounds) FlSpot(r.round.toDouble(), r.cumulativePoints)]),
+          ],
+        ),
+      ),
+    ]);
+  }
+
+  static bool? _better(num a, num b) => a == b ? null : a > b;
+}

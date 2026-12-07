@@ -1,0 +1,149 @@
+// Screen 16: Profile (no login yet). Favourites and default season are stored
+// on the device with shared_preferences.
+// Later: "Sign in" (Firebase Auth) at the top when Fantasy Mode is built.
+import 'package:flutter/material.dart';
+
+import '../../config.dart';
+import '../../models/stats.dart';
+import '../../state/app_state.dart';
+import '../../theme/app_colors.dart';
+import '../../theme/app_spacing.dart';
+import '../../widgets/accordion.dart' show ShortcutRow;
+import '../../widgets/avatars.dart';
+import '../../widgets/common.dart';
+import '../nav.dart';
+import '../predictions/insights_screen.dart';
+import 'about_screen.dart';
+
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final latest = s.latestSeason;
+    return PageScaffold(
+      title: 'Profile',
+      children: [
+        FutureView<(Standings, Standings)>(
+          keys: [latest],
+          load: () async => (await s.api.driverStandings(latest), await s.api.teamStandings(latest)),
+          builder: (context, data) {
+            final (drivers, teams) = data;
+            final favDriverRow = drivers.rows.where((r) => r.driver == s.favouriteDriver).firstOrNull;
+            return Column(children: [
+              _SettingCard(
+                title: 'Favourite driver',
+                value: favDriverRow?.driverName ?? s.favouriteDriver ?? 'None',
+                leading: s.favouriteDriver == null
+                    ? null
+                    : DriverAvatar(code: s.favouriteDriver!, team: favDriverRow?.team, size: 36),
+                options: [
+                  const PopupMenuItem(value: '', child: Text('None', style: TextStyle(color: AppColors.maroon))),
+                  for (final r in drivers.rows)
+                    PopupMenuItem(
+                      value: r.driver,
+                      child: Text('${r.driverName} (${r.team})', style: const TextStyle(color: AppColors.maroon, fontSize: 13)),
+                    ),
+                ],
+                onSelected: (v) => s.setFavouriteDriver(v.isEmpty ? null : v),
+              ),
+              _SettingCard(
+                title: 'Favourite team',
+                value: s.favouriteTeam ?? 'None',
+                leading: s.favouriteTeam == null ? null : TeamBadge(team: s.favouriteTeam!, size: 36),
+                options: [
+                  const PopupMenuItem(value: '', child: Text('None', style: TextStyle(color: AppColors.maroon))),
+                  for (final r in teams.rows)
+                    PopupMenuItem(value: r.team, child: Text(r.team, style: const TextStyle(color: AppColors.maroon))),
+                ],
+                onSelected: (v) => s.setFavouriteTeam(v.isEmpty ? null : v),
+              ),
+            ]);
+          },
+        ),
+        _SettingCard(
+          title: 'Default season',
+          value: s.defaultSeason == null ? 'Latest ($latest)' : '${s.defaultSeason}',
+          options: [
+            const PopupMenuItem(value: '', child: Text('Latest', style: TextStyle(color: AppColors.maroon))),
+            for (final y in s.seasons.reversed)
+              PopupMenuItem(value: '$y', child: Text('$y', style: const TextStyle(color: AppColors.maroon))),
+          ],
+          onSelected: (v) {
+            final y = int.tryParse(v);
+            s.setDefaultSeason(y);
+            s.setSeason(y ?? latest);
+          },
+        ),
+        const Text('Your favourite driver is highlighted in lists and tables. Settings are saved on this device.',
+            style: TextStyle(color: AppColors.pink, fontSize: 12)),
+        const SectionHeading('About'),
+        ShortcutRow(
+          title: 'About the predictions',
+          icon: Icons.lightbulb_rounded,
+          onTap: () => push(context, const InsightsScreen()),
+        ),
+        ShortcutRow(
+          title: 'Data and methodology',
+          icon: Icons.menu_book_rounded,
+          onTap: () => push(context, const AboutScreen()),
+        ),
+        const Gap(Space.sm),
+        BlushCard(
+          radius: Radii.large,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('DATA AND CREDITS', style: Theme.of(context).textTheme.titleSmall),
+            const Gap(Space.xs),
+            Text(
+              'Race data from FastF1, seasons ${s.seasons.isEmpty ? '' : '${s.seasons.first}–${s.seasons.last}'}. '
+              'Grand Prix results only (no sprint races). Not affiliated with Formula 1.',
+              style: const TextStyle(color: AppColors.maroon, fontSize: 13),
+            ),
+            const Gap(Space.sm),
+            Text('App version $appVersion · Server $apiBaseUrl',
+                style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11)),
+          ]),
+        ),
+      ],
+    );
+  }
+}
+
+class _SettingCard extends StatelessWidget {
+  const _SettingCard({required this.title, required this.value, required this.options, required this.onSelected, this.leading});
+  final String title;
+  final String value;
+  final Widget? leading;
+  final List<PopupMenuEntry<String>> options;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: Space.md),
+        child: Material(
+          color: AppColors.blush,
+          borderRadius: Radii.largeRadius,
+          clipBehavior: Clip.antiAlias,
+          child: PopupMenuButton<String>(
+            tooltip: 'Change $title',
+            color: AppColors.blush,
+            onSelected: onSelected,
+            itemBuilder: (_) => options,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: 12),
+              child: Row(children: [
+                if (leading != null) ...[leading!, const Gap(Space.md)],
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(title.toUpperCase(), style: Theme.of(context).textTheme.titleSmall),
+                    Text(value, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 13)),
+                  ]),
+                ),
+                const Icon(Icons.edit_rounded, color: AppColors.maroon, size: 20),
+              ]),
+            ),
+          ),
+        ),
+      );
+}
