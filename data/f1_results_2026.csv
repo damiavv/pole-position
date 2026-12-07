@@ -1,0 +1,507 @@
+season,round,event,driver,driver_name,team,grid_position,race_position,race_points,winner,podium,qualifying_position
+2026,1,Australian Grand Prix,RUS,George Russell,Mercedes,1.0,1.0,25.0,1,1,1.0
+2026,1,Australian Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,2.0,2.0,18.0,0,1,2.0
+2026,1,Australian Grand Prix,LEC,Charles Leclerc,Ferrari,4.0,3.0,15.0,0,1,4.0
+2026,1,Australian Grand Prix,HAM,Lewis Hamilton,Ferrari,7.0,4.0,12.0,0,0,7.0
+2026,1,Australian Grand Prix,NOR,Lando Norris,McLaren,6.0,5.0,10.0,0,0,6.0
+2026,1,Australian Grand Prix,VER,Max Verstappen,Red Bull Racing,20.0,6.0,8.0,0,0,
+2026,1,Australian Grand Prix,BEA,Oliver Bearman,Haas F1 Team,12.0,7.0,6.0,0,0,12.0
+2026,1,Australian Grand Prix,LIN,Arvid Lindblad,Racing Bulls,9.0,8.0,4.0,0,0,9.0
+2026,1,Australian Grand Prix,BOR,Gabriel Bortoleto,Audi,10.0,9.0,2.0,0,0,10.0
+2026,1,Australian Grand Prix,GAS,Pierre Gasly,Alpine,14.0,10.0,1.0,0,0,14.0
+2026,1,Australian Grand Prix,OCO,Esteban Ocon,Haas F1 Team,13.0,11.0,0.0,0,0,13.0
+2026,1,Australian Grand Prix,ALB,Alexander Albon,Williams,15.0,12.0,0.0,0,0,15.0
+2026,1,Australian Grand Prix,LAW,Liam Lawson,Racing Bulls,8.0,13.0,0.0,0,0,8.0
+2026,1,Australian Grand Prix,COL,Franco Colapinto,Alpine,16.0,14.0,0.0,0,0,16.0
+2026,1,Australian Grand Prix,SAI,Carlos Sainz,Williams,21.0,15.0,0.0,0,0,
+2026,1,Australian Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,18.0,16.0,0.0,0,0,18.0
+2026,1,Australian Grand Prix,STR,Lance Stroll,Aston Martin,22.0,17.0,0.0,0,0,
+2026,1,Australian Grand Prix,ALO,Fernando Alonso,Aston Martin,17.0,18.0,0.0,0,0,17.0
+2026,1,Australian Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,19.0,19.0,0.0,0,0,19.0
+2026,1,Australian Grand Prix,HAD,Isack Hadjar,Red Bull Racing,3.0,20.0,0.0,0,0,3.0
+2026,1,Australian Grand Prix,PIA,Oscar Piastri,McLaren,5.0,21.0,0.0,0,0,5.0
+2026,1,Australian Grand Prix,HUL,Nico Hülkenberg,Audi,11.0,22.0,0.0,0,0,11.0
+2026,2,Chinese Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,1.0,1.0,25.0,1,1,1.0
+2026,2,Chinese Grand Prix,RUS,George Russell,Mercedes,2.0,2.0,18.0,0,1,2.0
+2026,2,Chinese Grand Prix,HAM,Lewis Hamilton,Ferrari,3.0,3.0,15.0,0,1,3.0
+2026,2,Chinese Grand Prix,LEC,Charles Leclerc,Ferrari,4.0,4.0,12.0,0,0,4.0
+2026,2,Chinese Grand Prix,BEA,Oliver Bearman,Haas F1 Team,10.0,5.0,10.0,0,0,10.0
+2026,2,Chinese Grand Prix,GAS,Pierre Gasly,Alpine,7.0,6.0,8.0,0,0,7.0
+2026,2,Chinese Grand Prix,LAW,Liam Lawson,Racing Bulls,14.0,7.0,6.0,0,0,14.0
+2026,2,Chinese Grand Prix,HAD,Isack Hadjar,Red Bull Racing,9.0,8.0,4.0,0,0,9.0
+2026,2,Chinese Grand Prix,SAI,Carlos Sainz,Williams,17.0,9.0,2.0,0,0,17.0
+2026,2,Chinese Grand Prix,COL,Franco Colapinto,Alpine,12.0,10.0,1.0,0,0,12.0
+2026,2,Chinese Grand Prix,HUL,Nico Hülkenberg,Audi,11.0,11.0,0.0,0,0,11.0
+2026,2,Chinese Grand Prix,LIN,Arvid Lindblad,Racing Bulls,15.0,12.0,0.0,0,0,15.0
+2026,2,Chinese Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,19.0,13.0,0.0,0,0,20.0
+2026,2,Chinese Grand Prix,OCO,Esteban Ocon,Haas F1 Team,13.0,14.0,0.0,0,0,13.0
+2026,2,Chinese Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,21.0,15.0,0.0,0,0,22.0
+2026,2,Chinese Grand Prix,VER,Max Verstappen,Red Bull Racing,8.0,16.0,0.0,0,0,8.0
+2026,2,Chinese Grand Prix,ALO,Fernando Alonso,Aston Martin,18.0,17.0,0.0,0,0,19.0
+2026,2,Chinese Grand Prix,STR,Lance Stroll,Aston Martin,20.0,18.0,0.0,0,0,21.0
+2026,2,Chinese Grand Prix,PIA,Oscar Piastri,McLaren,5.0,19.0,0.0,0,0,5.0
+2026,2,Chinese Grand Prix,NOR,Lando Norris,McLaren,6.0,20.0,0.0,0,0,6.0
+2026,2,Chinese Grand Prix,BOR,Gabriel Bortoleto,Audi,16.0,21.0,0.0,0,0,16.0
+2026,2,Chinese Grand Prix,ALB,Alexander Albon,Williams,22.0,22.0,0.0,0,0,18.0
+2026,3,Japanese Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,1.0,1.0,25.0,1,1,1.0
+2026,3,Japanese Grand Prix,PIA,Oscar Piastri,McLaren,3.0,2.0,18.0,0,1,3.0
+2026,3,Japanese Grand Prix,LEC,Charles Leclerc,Ferrari,4.0,3.0,15.0,0,1,4.0
+2026,3,Japanese Grand Prix,RUS,George Russell,Mercedes,2.0,4.0,12.0,0,0,2.0
+2026,3,Japanese Grand Prix,NOR,Lando Norris,McLaren,5.0,5.0,10.0,0,0,5.0
+2026,3,Japanese Grand Prix,HAM,Lewis Hamilton,Ferrari,6.0,6.0,8.0,0,0,6.0
+2026,3,Japanese Grand Prix,GAS,Pierre Gasly,Alpine,7.0,7.0,6.0,0,0,7.0
+2026,3,Japanese Grand Prix,VER,Max Verstappen,Red Bull Racing,11.0,8.0,4.0,0,0,11.0
+2026,3,Japanese Grand Prix,LAW,Liam Lawson,Racing Bulls,14.0,9.0,2.0,0,0,14.0
+2026,3,Japanese Grand Prix,OCO,Esteban Ocon,Haas F1 Team,12.0,10.0,1.0,0,0,12.0
+2026,3,Japanese Grand Prix,HUL,Nico Hülkenberg,Audi,13.0,11.0,0.0,0,0,13.0
+2026,3,Japanese Grand Prix,HAD,Isack Hadjar,Red Bull Racing,8.0,12.0,0.0,0,0,8.0
+2026,3,Japanese Grand Prix,BOR,Gabriel Bortoleto,Audi,9.0,13.0,0.0,0,0,9.0
+2026,3,Japanese Grand Prix,LIN,Arvid Lindblad,Racing Bulls,10.0,14.0,0.0,0,0,10.0
+2026,3,Japanese Grand Prix,SAI,Carlos Sainz,Williams,16.0,15.0,0.0,0,0,16.0
+2026,3,Japanese Grand Prix,COL,Franco Colapinto,Alpine,15.0,16.0,0.0,0,0,15.0
+2026,3,Japanese Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,19.0,17.0,0.0,0,0,19.0
+2026,3,Japanese Grand Prix,ALO,Fernando Alonso,Aston Martin,21.0,18.0,0.0,0,0,21.0
+2026,3,Japanese Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,20.0,19.0,0.0,0,0,20.0
+2026,3,Japanese Grand Prix,ALB,Alexander Albon,Williams,17.0,20.0,0.0,0,0,17.0
+2026,3,Japanese Grand Prix,STR,Lance Stroll,Aston Martin,22.0,21.0,0.0,0,0,22.0
+2026,3,Japanese Grand Prix,BEA,Oliver Bearman,Haas F1 Team,18.0,22.0,0.0,0,0,18.0
+2026,4,Miami Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,1.0,1.0,25.0,1,1,1.0
+2026,4,Miami Grand Prix,NOR,Lando Norris,McLaren,4.0,2.0,18.0,0,1,4.0
+2026,4,Miami Grand Prix,PIA,Oscar Piastri,McLaren,7.0,3.0,15.0,0,1,7.0
+2026,4,Miami Grand Prix,RUS,George Russell,Mercedes,5.0,4.0,12.0,0,0,5.0
+2026,4,Miami Grand Prix,VER,Max Verstappen,Red Bull Racing,2.0,5.0,10.0,0,0,2.0
+2026,4,Miami Grand Prix,HAM,Lewis Hamilton,Ferrari,6.0,6.0,8.0,0,0,6.0
+2026,4,Miami Grand Prix,COL,Franco Colapinto,Alpine,8.0,7.0,6.0,0,0,8.0
+2026,4,Miami Grand Prix,LEC,Charles Leclerc,Ferrari,3.0,8.0,4.0,0,0,3.0
+2026,4,Miami Grand Prix,SAI,Carlos Sainz,Williams,13.0,9.0,2.0,0,0,13.0
+2026,4,Miami Grand Prix,ALB,Alexander Albon,Williams,15.0,10.0,1.0,0,0,15.0
+2026,4,Miami Grand Prix,BEA,Oliver Bearman,Haas F1 Team,12.0,11.0,0.0,0,0,12.0
+2026,4,Miami Grand Prix,BOR,Gabriel Bortoleto,Audi,21.0,12.0,0.0,0,0,21.0
+2026,4,Miami Grand Prix,OCO,Esteban Ocon,Haas F1 Team,14.0,13.0,0.0,0,0,14.0
+2026,4,Miami Grand Prix,LIN,Arvid Lindblad,Racing Bulls,16.0,14.0,0.0,0,0,16.0
+2026,4,Miami Grand Prix,ALO,Fernando Alonso,Aston Martin,17.0,15.0,0.0,0,0,17.0
+2026,4,Miami Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,20.0,16.0,0.0,0,0,20.0
+2026,4,Miami Grand Prix,STR,Lance Stroll,Aston Martin,18.0,17.0,0.0,0,0,18.0
+2026,4,Miami Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,19.0,18.0,0.0,0,0,19.0
+2026,4,Miami Grand Prix,HUL,Nico Hülkenberg,Audi,10.0,19.0,0.0,0,0,10.0
+2026,4,Miami Grand Prix,LAW,Liam Lawson,Racing Bulls,11.0,20.0,0.0,0,0,11.0
+2026,4,Miami Grand Prix,GAS,Pierre Gasly,Alpine,9.0,21.0,0.0,0,0,9.0
+2026,4,Miami Grand Prix,HAD,Isack Hadjar,Red Bull Racing,22.0,22.0,0.0,0,0,22.0
+2026,5,Canadian Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,2.0,1.0,25.0,1,1,2.0
+2026,5,Canadian Grand Prix,HAM,Lewis Hamilton,Ferrari,5.0,2.0,18.0,0,1,5.0
+2026,5,Canadian Grand Prix,VER,Max Verstappen,Red Bull Racing,6.0,3.0,15.0,0,1,6.0
+2026,5,Canadian Grand Prix,LEC,Charles Leclerc,Ferrari,8.0,4.0,12.0,0,0,8.0
+2026,5,Canadian Grand Prix,HAD,Isack Hadjar,Red Bull Racing,7.0,5.0,10.0,0,0,7.0
+2026,5,Canadian Grand Prix,COL,Franco Colapinto,Alpine,10.0,6.0,8.0,0,0,10.0
+2026,5,Canadian Grand Prix,LAW,Liam Lawson,Racing Bulls,12.0,7.0,6.0,0,0,12.0
+2026,5,Canadian Grand Prix,GAS,Pierre Gasly,Alpine,14.0,8.0,4.0,0,0,14.0
+2026,5,Canadian Grand Prix,SAI,Carlos Sainz,Williams,15.0,9.0,2.0,0,0,15.0
+2026,5,Canadian Grand Prix,BEA,Oliver Bearman,Haas F1 Team,16.0,10.0,1.0,0,0,16.0
+2026,5,Canadian Grand Prix,PIA,Oscar Piastri,McLaren,4.0,11.0,0.0,0,0,4.0
+2026,5,Canadian Grand Prix,HUL,Nico Hülkenberg,Audi,11.0,12.0,0.0,0,0,11.0
+2026,5,Canadian Grand Prix,BOR,Gabriel Bortoleto,Audi,13.0,13.0,0.0,0,0,13.0
+2026,5,Canadian Grand Prix,OCO,Esteban Ocon,Haas F1 Team,17.0,14.0,0.0,0,0,17.0
+2026,5,Canadian Grand Prix,STR,Lance Stroll,Aston Martin,22.0,15.0,0.0,0,0,21.0
+2026,5,Canadian Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,21.0,16.0,0.0,0,0,22.0
+2026,5,Canadian Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,20.0,17.0,0.0,0,0,20.0
+2026,5,Canadian Grand Prix,NOR,Lando Norris,McLaren,3.0,18.0,0.0,0,0,3.0
+2026,5,Canadian Grand Prix,RUS,George Russell,Mercedes,1.0,19.0,0.0,0,0,1.0
+2026,5,Canadian Grand Prix,ALO,Fernando Alonso,Aston Martin,19.0,20.0,0.0,0,0,19.0
+2026,5,Canadian Grand Prix,ALB,Alexander Albon,Williams,18.0,21.0,0.0,0,0,18.0
+2026,5,Canadian Grand Prix,LIN,Arvid Lindblad,Racing Bulls,9.0,22.0,0.0,0,0,9.0
+2026,6,Monaco Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,1.0,1.0,25.0,1,1,1.0
+2026,6,Monaco Grand Prix,HAM,Lewis Hamilton,Ferrari,3.0,2.0,18.0,0,1,3.0
+2026,6,Monaco Grand Prix,HAD,Isack Hadjar,Red Bull Racing,5.0,3.0,15.0,0,1,5.0
+2026,6,Monaco Grand Prix,PIA,Oscar Piastri,McLaren,7.0,4.0,12.0,0,0,7.0
+2026,6,Monaco Grand Prix,LAW,Liam Lawson,Racing Bulls,10.0,5.0,10.0,0,0,10.0
+2026,6,Monaco Grand Prix,LIN,Arvid Lindblad,Racing Bulls,15.0,6.0,8.0,0,0,15.0
+2026,6,Monaco Grand Prix,GAS,Pierre Gasly,Alpine,9.0,7.0,6.0,0,0,9.0
+2026,6,Monaco Grand Prix,ALB,Alexander Albon,Williams,11.0,8.0,4.0,0,0,11.0
+2026,6,Monaco Grand Prix,OCO,Esteban Ocon,Haas F1 Team,17.0,9.0,2.0,0,0,17.0
+2026,6,Monaco Grand Prix,ALO,Fernando Alonso,Aston Martin,21.0,10.0,1.0,0,0,21.0
+2026,6,Monaco Grand Prix,BOR,Gabriel Bortoleto,Audi,16.0,11.0,0.0,0,0,16.0
+2026,6,Monaco Grand Prix,RUS,George Russell,Mercedes,6.0,12.0,0.0,0,0,6.0
+2026,6,Monaco Grand Prix,HUL,Nico Hülkenberg,Audi,13.0,13.0,0.0,0,0,13.0
+2026,6,Monaco Grand Prix,COL,Franco Colapinto,Alpine,14.0,14.0,0.0,0,0,14.0
+2026,6,Monaco Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,18.0,15.0,0.0,0,0,18.0
+2026,6,Monaco Grand Prix,SAI,Carlos Sainz,Williams,12.0,16.0,0.0,0,0,12.0
+2026,6,Monaco Grand Prix,LEC,Charles Leclerc,Ferrari,4.0,17.0,0.0,0,0,4.0
+2026,6,Monaco Grand Prix,STR,Lance Stroll,Aston Martin,22.0,18.0,0.0,0,0,22.0
+2026,6,Monaco Grand Prix,NOR,Lando Norris,McLaren,8.0,19.0,0.0,0,0,8.0
+2026,6,Monaco Grand Prix,BEA,Oliver Bearman,Haas F1 Team,19.0,20.0,0.0,0,0,19.0
+2026,6,Monaco Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,20.0,21.0,0.0,0,0,20.0
+2026,6,Monaco Grand Prix,VER,Max Verstappen,Red Bull Racing,2.0,22.0,0.0,0,0,2.0
+2026,7,Barcelona Grand Prix,HAM,Lewis Hamilton,Ferrari,2.0,1.0,25.0,1,1,2.0
+2026,7,Barcelona Grand Prix,RUS,George Russell,Mercedes,1.0,2.0,18.0,0,1,1.0
+2026,7,Barcelona Grand Prix,NOR,Lando Norris,McLaren,4.0,3.0,15.0,0,1,4.0
+2026,7,Barcelona Grand Prix,VER,Max Verstappen,Red Bull Racing,5.0,4.0,12.0,0,0,5.0
+2026,7,Barcelona Grand Prix,PIA,Oscar Piastri,McLaren,7.0,5.0,10.0,0,0,7.0
+2026,7,Barcelona Grand Prix,HAD,Isack Hadjar,Red Bull Racing,6.0,6.0,8.0,0,0,6.0
+2026,7,Barcelona Grand Prix,GAS,Pierre Gasly,Alpine,14.0,7.0,6.0,0,0,14.0
+2026,7,Barcelona Grand Prix,LAW,Liam Lawson,Racing Bulls,8.0,8.0,4.0,0,0,8.0
+2026,7,Barcelona Grand Prix,LIN,Arvid Lindblad,Racing Bulls,11.0,9.0,2.0,0,0,11.0
+2026,7,Barcelona Grand Prix,COL,Franco Colapinto,Alpine,13.0,10.0,1.0,0,0,13.0
+2026,7,Barcelona Grand Prix,BOR,Gabriel Bortoleto,Audi,12.0,11.0,0.0,0,0,12.0
+2026,7,Barcelona Grand Prix,SAI,Carlos Sainz,Williams,16.0,12.0,0.0,0,0,16.0
+2026,7,Barcelona Grand Prix,OCO,Esteban Ocon,Haas F1 Team,17.0,13.0,0.0,0,0,17.0
+2026,7,Barcelona Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,19.0,14.0,0.0,0,0,19.0
+2026,7,Barcelona Grand Prix,LEC,Charles Leclerc,Ferrari,10.0,15.0,0.0,0,0,10.0
+2026,7,Barcelona Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,3.0,16.0,0.0,0,0,3.0
+2026,7,Barcelona Grand Prix,BEA,Oliver Bearman,Haas F1 Team,15.0,17.0,0.0,0,0,15.0
+2026,7,Barcelona Grand Prix,ALB,Alexander Albon,Williams,18.0,18.0,0.0,0,0,18.0
+2026,7,Barcelona Grand Prix,ALO,Fernando Alonso,Aston Martin,22.0,19.0,0.0,0,0,22.0
+2026,7,Barcelona Grand Prix,HUL,Nico Hülkenberg,Audi,9.0,20.0,0.0,0,0,9.0
+2026,7,Barcelona Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,20.0,21.0,0.0,0,0,20.0
+2026,7,Barcelona Grand Prix,STR,Lance Stroll,Aston Martin,21.0,22.0,0.0,0,0,21.0
+2026,8,Austrian Grand Prix,RUS,George Russell,Mercedes,1.0,1.0,25.0,1,1,1.0
+2026,8,Austrian Grand Prix,VER,Max Verstappen,Red Bull Racing,5.0,2.0,18.0,0,1,5.0
+2026,8,Austrian Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,4.0,3.0,15.0,0,1,4.0
+2026,8,Austrian Grand Prix,PIA,Oscar Piastri,McLaren,7.0,4.0,12.0,0,0,7.0
+2026,8,Austrian Grand Prix,HAM,Lewis Hamilton,Ferrari,3.0,5.0,10.0,0,0,3.0
+2026,8,Austrian Grand Prix,HAD,Isack Hadjar,Red Bull Racing,8.0,6.0,8.0,0,0,8.0
+2026,8,Austrian Grand Prix,NOR,Lando Norris,McLaren,6.0,7.0,6.0,0,0,6.0
+2026,8,Austrian Grand Prix,LEC,Charles Leclerc,Ferrari,2.0,8.0,4.0,0,0,2.0
+2026,8,Austrian Grand Prix,LAW,Liam Lawson,Racing Bulls,9.0,9.0,2.0,0,0,9.0
+2026,8,Austrian Grand Prix,LIN,Arvid Lindblad,Racing Bulls,10.0,10.0,1.0,0,0,10.0
+2026,8,Austrian Grand Prix,BOR,Gabriel Bortoleto,Audi,12.0,11.0,0.0,0,0,12.0
+2026,8,Austrian Grand Prix,HUL,Nico Hülkenberg,Audi,14.0,12.0,0.0,0,0,14.0
+2026,8,Austrian Grand Prix,GAS,Pierre Gasly,Alpine,11.0,13.0,0.0,0,0,11.0
+2026,8,Austrian Grand Prix,BEA,Oliver Bearman,Haas F1 Team,13.0,14.0,0.0,0,0,13.0
+2026,8,Austrian Grand Prix,COL,Franco Colapinto,Alpine,16.0,15.0,0.0,0,0,16.0
+2026,8,Austrian Grand Prix,OCO,Esteban Ocon,Haas F1 Team,15.0,16.0,0.0,0,0,15.0
+2026,8,Austrian Grand Prix,ALB,Alexander Albon,Williams,18.0,17.0,0.0,0,0,18.0
+2026,8,Austrian Grand Prix,ALO,Fernando Alonso,Aston Martin,21.0,18.0,0.0,0,0,21.0
+2026,8,Austrian Grand Prix,STR,Lance Stroll,Aston Martin,22.0,19.0,0.0,0,0,22.0
+2026,8,Austrian Grand Prix,SAI,Carlos Sainz,Williams,17.0,20.0,0.0,0,0,17.0
+2026,8,Austrian Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,19.0,21.0,0.0,0,0,19.0
+2026,8,Austrian Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,20.0,22.0,0.0,0,0,20.0
+2026,9,British Grand Prix,LEC,Charles Leclerc,Ferrari,2.0,1.0,25.0,1,1,2.0
+2026,9,British Grand Prix,RUS,George Russell,Mercedes,4.0,2.0,18.0,0,1,4.0
+2026,9,British Grand Prix,HAM,Lewis Hamilton,Ferrari,3.0,3.0,15.0,0,1,3.0
+2026,9,British Grand Prix,NOR,Lando Norris,McLaren,6.0,4.0,12.0,0,0,6.0
+2026,9,British Grand Prix,HAD,Isack Hadjar,Red Bull Racing,5.0,5.0,10.0,0,0,5.0
+2026,9,British Grand Prix,LAW,Liam Lawson,Racing Bulls,10.0,6.0,8.0,0,0,10.0
+2026,9,British Grand Prix,LIN,Arvid Lindblad,Racing Bulls,9.0,7.0,6.0,0,0,9.0
+2026,9,British Grand Prix,BOR,Gabriel Bortoleto,Audi,11.0,8.0,4.0,0,0,11.0
+2026,9,British Grand Prix,COL,Franco Colapinto,Alpine,19.0,9.0,2.0,0,0,19.0
+2026,9,British Grand Prix,GAS,Pierre Gasly,Alpine,15.0,10.0,1.0,0,0,12.0
+2026,9,British Grand Prix,PIA,Oscar Piastri,McLaren,8.0,11.0,0.0,0,0,8.0
+2026,9,British Grand Prix,BEA,Oliver Bearman,Haas F1 Team,13.0,12.0,0.0,0,0,14.0
+2026,9,British Grand Prix,OCO,Esteban Ocon,Haas F1 Team,17.0,13.0,0.0,0,0,17.0
+2026,9,British Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,20.0,14.0,0.0,0,0,20.0
+2026,9,British Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,1.0,15.0,0.0,0,0,1.0
+2026,9,British Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,18.0,16.0,0.0,0,0,18.0
+2026,9,British Grand Prix,SAI,Carlos Sainz,Williams,14.0,17.0,0.0,0,0,15.0
+2026,9,British Grand Prix,ALO,Fernando Alonso,Aston Martin,21.0,18.0,0.0,0,0,22.0
+2026,9,British Grand Prix,STR,Lance Stroll,Aston Martin,22.0,19.0,0.0,0,0,21.0
+2026,9,British Grand Prix,VER,Max Verstappen,Red Bull Racing,7.0,20.0,0.0,0,0,7.0
+2026,9,British Grand Prix,ALB,Alexander Albon,Williams,16.0,21.0,0.0,0,0,16.0
+2026,9,British Grand Prix,HUL,Nico Hülkenberg,Audi,12.0,22.0,0.0,0,0,13.0
+2026,10,Belgian Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,1.0,1.0,25.0,1,1,1.0
+2026,10,Belgian Grand Prix,LEC,Charles Leclerc,Ferrari,4.0,2.0,18.0,0,1,5.0
+2026,10,Belgian Grand Prix,VER,Max Verstappen,Red Bull Racing,2.0,3.0,15.0,0,1,2.0
+2026,10,Belgian Grand Prix,HAM,Lewis Hamilton,Ferrari,5.0,4.0,12.0,0,0,6.0
+2026,10,Belgian Grand Prix,PIA,Oscar Piastri,McLaren,6.0,5.0,10.0,0,0,7.0
+2026,10,Belgian Grand Prix,HAD,Isack Hadjar,Red Bull Racing,21.0,6.0,8.0,0,0,10.0
+2026,10,Belgian Grand Prix,NOR,Lando Norris,McLaren,13.0,7.0,6.0,0,0,3.0
+2026,10,Belgian Grand Prix,BOR,Gabriel Bortoleto,Audi,8.0,8.0,4.0,0,0,9.0
+2026,10,Belgian Grand Prix,LIN,Arvid Lindblad,Racing Bulls,7.0,9.0,2.0,0,0,8.0
+2026,10,Belgian Grand Prix,COL,Franco Colapinto,Alpine,11.0,10.0,1.0,0,0,13.0
+2026,10,Belgian Grand Prix,GAS,Pierre Gasly,Alpine,10.0,11.0,0.0,0,0,12.0
+2026,10,Belgian Grand Prix,LAW,Liam Lawson,Racing Bulls,9.0,12.0,0.0,0,0,11.0
+2026,10,Belgian Grand Prix,HUL,Nico Hülkenberg,Audi,12.0,13.0,0.0,0,0,14.0
+2026,10,Belgian Grand Prix,BEA,Oliver Bearman,Haas F1 Team,14.0,14.0,0.0,0,0,16.0
+2026,10,Belgian Grand Prix,ALB,Alexander Albon,Williams,15.0,15.0,0.0,0,0,17.0
+2026,10,Belgian Grand Prix,SAI,Carlos Sainz,Williams,19.0,16.0,0.0,0,0,15.0
+2026,10,Belgian Grand Prix,OCO,Esteban Ocon,Haas F1 Team,16.0,17.0,0.0,0,0,18.0
+2026,10,Belgian Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,17.0,18.0,0.0,0,0,19.0
+2026,10,Belgian Grand Prix,ALO,Fernando Alonso,Aston Martin,22.0,19.0,0.0,0,0,21.0
+2026,10,Belgian Grand Prix,STR,Lance Stroll,Aston Martin,20.0,20.0,0.0,0,0,22.0
+2026,10,Belgian Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,18.0,21.0,0.0,0,0,20.0
+2026,10,Belgian Grand Prix,RUS,George Russell,Mercedes,3.0,22.0,0.0,0,0,4.0
+2026,11,Hungarian Grand Prix,NOR,Lando Norris,McLaren,1.0,1.0,25.0,1,1,1.0
+2026,11,Hungarian Grand Prix,VER,Max Verstappen,Red Bull Racing,4.0,2.0,18.0,0,1,6.0
+2026,11,Hungarian Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,7.0,3.0,15.0,0,1,4.0
+2026,11,Hungarian Grand Prix,LEC,Charles Leclerc,Ferrari,2.0,4.0,12.0,0,0,3.0
+2026,11,Hungarian Grand Prix,HAM,Lewis Hamilton,Ferrari,5.0,5.0,10.0,0,0,2.0
+2026,11,Hungarian Grand Prix,HAD,Isack Hadjar,Red Bull Racing,8.0,6.0,8.0,0,0,8.0
+2026,11,Hungarian Grand Prix,RUS,George Russell,Mercedes,6.0,7.0,6.0,0,0,7.0
+2026,11,Hungarian Grand Prix,LAW,Liam Lawson,Racing Bulls,11.0,8.0,4.0,0,0,11.0
+2026,11,Hungarian Grand Prix,HUL,Nico Hülkenberg,Audi,10.0,9.0,2.0,0,0,10.0
+2026,11,Hungarian Grand Prix,LIN,Arvid Lindblad,Racing Bulls,9.0,10.0,1.0,0,0,9.0
+2026,11,Hungarian Grand Prix,BOR,Gabriel Bortoleto,Audi,14.0,11.0,0.0,0,0,14.0
+2026,11,Hungarian Grand Prix,GAS,Pierre Gasly,Alpine,12.0,12.0,0.0,0,0,12.0
+2026,11,Hungarian Grand Prix,STR,Lance Stroll,Aston Martin,20.0,13.0,0.0,0,0,20.0
+2026,11,Hungarian Grand Prix,ALO,Fernando Alonso,Aston Martin,16.0,14.0,0.0,0,0,16.0
+2026,11,Hungarian Grand Prix,COL,Franco Colapinto,Alpine,13.0,15.0,0.0,0,0,13.0
+2026,11,Hungarian Grand Prix,OCO,Esteban Ocon,Haas F1 Team,15.0,16.0,0.0,0,0,15.0
+2026,11,Hungarian Grand Prix,ALB,Alexander Albon,Williams,19.0,17.0,0.0,0,0,19.0
+2026,11,Hungarian Grand Prix,SAI,Carlos Sainz,Williams,18.0,18.0,0.0,0,0,18.0
+2026,11,Hungarian Grand Prix,BEA,Oliver Bearman,Haas F1 Team,17.0,19.0,0.0,0,0,17.0
+2026,11,Hungarian Grand Prix,PIA,Oscar Piastri,McLaren,3.0,20.0,0.0,0,0,5.0
+2026,11,Hungarian Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,22.0,21.0,0.0,0,0,22.0
+2026,11,Hungarian Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,21.0,22.0,0.0,0,0,21.0
+2026,12,Dutch Grand Prix,NOR,Lando Norris,McLaren,1.0,1.0,25.0,1,1,1.0
+2026,12,Dutch Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,3.0,2.0,18.0,0,1,3.0
+2026,12,Dutch Grand Prix,RUS,George Russell,Mercedes,2.0,3.0,15.0,0,1,2.0
+2026,12,Dutch Grand Prix,HAM,Lewis Hamilton,Ferrari,5.0,4.0,12.0,0,0,5.0
+2026,12,Dutch Grand Prix,LEC,Charles Leclerc,Ferrari,6.0,5.0,10.0,0,0,6.0
+2026,12,Dutch Grand Prix,PIA,Oscar Piastri,McLaren,4.0,6.0,8.0,0,0,4.0
+2026,12,Dutch Grand Prix,LAW,Liam Lawson,Red Bull Racing,8.0,7.0,6.0,0,0,8.0
+2026,12,Dutch Grand Prix,HUL,Nico Hülkenberg,Audi,13.0,8.0,4.0,0,0,13.0
+2026,12,Dutch Grand Prix,ALO,Fernando Alonso,Aston Martin,18.0,9.0,2.0,0,0,18.0
+2026,12,Dutch Grand Prix,GAS,Pierre Gasly,Alpine,11.0,10.0,1.0,0,0,11.0
+2026,12,Dutch Grand Prix,TSU,Yuki Tsunoda,Racing Bulls,12.0,11.0,0.0,0,0,12.0
+2026,12,Dutch Grand Prix,LIN,Arvid Lindblad,Racing Bulls,10.0,12.0,0.0,0,0,10.0
+2026,12,Dutch Grand Prix,BOR,Gabriel Bortoleto,Audi,9.0,13.0,0.0,0,0,9.0
+2026,12,Dutch Grand Prix,COL,Franco Colapinto,Alpine,14.0,14.0,0.0,0,0,14.0
+2026,12,Dutch Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,22.0,15.0,0.0,0,0,22.0
+2026,12,Dutch Grand Prix,SAI,Carlos Sainz,Williams,17.0,16.0,0.0,0,0,17.0
+2026,12,Dutch Grand Prix,ALB,Alexander Albon,Williams,16.0,17.0,0.0,0,0,16.0
+2026,12,Dutch Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,21.0,18.0,0.0,0,0,21.0
+2026,12,Dutch Grand Prix,OCO,Esteban Ocon,Haas F1 Team,15.0,19.0,0.0,0,0,15.0
+2026,12,Dutch Grand Prix,STR,Lance Stroll,Aston Martin,19.0,20.0,0.0,0,0,19.0
+2026,12,Dutch Grand Prix,BEA,Oliver Bearman,Haas F1 Team,20.0,21.0,0.0,0,0,20.0
+2026,12,Dutch Grand Prix,VER,Max Verstappen,Red Bull Racing,7.0,22.0,0.0,0,0,7.0
+2026,13,Italian Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,19.0,1.0,25.0,1,1,7.0
+2026,13,Italian Grand Prix,RUS,George Russell,Mercedes,2.0,2.0,18.0,0,1,2.0
+2026,13,Italian Grand Prix,VER,Max Verstappen,Red Bull Racing,5.0,3.0,15.0,0,1,6.0
+2026,13,Italian Grand Prix,NOR,Lando Norris,McLaren,8.0,4.0,12.0,0,0,9.0
+2026,13,Italian Grand Prix,PIA,Oscar Piastri,McLaren,6.0,5.0,10.0,0,0,3.0
+2026,13,Italian Grand Prix,HAM,Lewis Hamilton,Ferrari,4.0,6.0,8.0,0,0,5.0
+2026,13,Italian Grand Prix,GAS,Pierre Gasly,Alpine,1.0,7.0,6.0,0,0,1.0
+2026,13,Italian Grand Prix,LIN,Arvid Lindblad,Racing Bulls,9.0,8.0,4.0,0,0,10.0
+2026,13,Italian Grand Prix,COL,Franco Colapinto,Alpine,7.0,9.0,2.0,0,0,8.0
+2026,13,Italian Grand Prix,TSU,Yuki Tsunoda,Racing Bulls,15.0,10.0,1.0,0,0,17.0
+2026,13,Italian Grand Prix,BOR,Gabriel Bortoleto,Audi,10.0,11.0,0.0,0,0,11.0
+2026,13,Italian Grand Prix,HUL,Nico Hülkenberg,Audi,12.0,12.0,0.0,0,0,13.0
+2026,13,Italian Grand Prix,SAI,Carlos Sainz,Williams,13.0,13.0,0.0,0,0,15.0
+2026,13,Italian Grand Prix,LAW,Liam Lawson,Red Bull Racing,22.0,14.0,0.0,0,0,14.0
+2026,13,Italian Grand Prix,BEA,Oliver Bearman,Haas F1 Team,11.0,15.0,0.0,0,0,12.0
+2026,13,Italian Grand Prix,OCO,Esteban Ocon,Haas F1 Team,14.0,16.0,0.0,0,0,16.0
+2026,13,Italian Grand Prix,ALB,Alexander Albon,Williams,20.0,17.0,0.0,0,0,18.0
+2026,13,Italian Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,17.0,18.0,0.0,0,0,20.0
+2026,13,Italian Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,16.0,19.0,0.0,0,0,19.0
+2026,13,Italian Grand Prix,STR,Lance Stroll,Aston Martin,18.0,20.0,0.0,0,0,22.0
+2026,13,Italian Grand Prix,ALO,Fernando Alonso,Aston Martin,21.0,21.0,0.0,0,0,21.0
+2026,13,Italian Grand Prix,LEC,Charles Leclerc,Ferrari,3.0,22.0,0.0,0,0,4.0
+2026,14,Spanish Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,2.0,1.0,25.0,1,1,2.0
+2026,14,Spanish Grand Prix,VER,Max Verstappen,Red Bull Racing,3.0,2.0,18.0,0,1,3.0
+2026,14,Spanish Grand Prix,NOR,Lando Norris,McLaren,1.0,3.0,15.0,0,1,1.0
+2026,14,Spanish Grand Prix,LEC,Charles Leclerc,Ferrari,5.0,4.0,12.0,0,0,5.0
+2026,14,Spanish Grand Prix,RUS,George Russell,Mercedes,6.0,5.0,10.0,0,0,6.0
+2026,14,Spanish Grand Prix,LAW,Liam Lawson,Red Bull Racing,8.0,6.0,8.0,0,0,8.0
+2026,14,Spanish Grand Prix,COL,Franco Colapinto,Alpine,9.0,7.0,6.0,0,0,9.0
+2026,14,Spanish Grand Prix,PIA,Oscar Piastri,McLaren,7.0,8.0,4.0,0,0,7.0
+2026,14,Spanish Grand Prix,LIN,Arvid Lindblad,Racing Bulls,10.0,9.0,2.0,0,0,10.0
+2026,14,Spanish Grand Prix,HUL,Nico Hülkenberg,Audi,11.0,10.0,1.0,0,0,11.0
+2026,14,Spanish Grand Prix,OCO,Esteban Ocon,Haas F1 Team,13.0,11.0,0.0,0,0,13.0
+2026,14,Spanish Grand Prix,GAS,Pierre Gasly,Alpine,14.0,12.0,0.0,0,0,14.0
+2026,14,Spanish Grand Prix,BOR,Gabriel Bortoleto,Audi,12.0,13.0,0.0,0,0,12.0
+2026,14,Spanish Grand Prix,TSU,Yuki Tsunoda,Racing Bulls,15.0,14.0,0.0,0,0,15.0
+2026,14,Spanish Grand Prix,ALB,Alexander Albon,Williams,16.0,15.0,0.0,0,0,16.0
+2026,14,Spanish Grand Prix,BEA,Oliver Bearman,Haas F1 Team,22.0,16.0,0.0,0,0,
+2026,14,Spanish Grand Prix,ALO,Fernando Alonso,Aston Martin,17.0,17.0,0.0,0,0,18.0
+2026,14,Spanish Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,19.0,18.0,0.0,0,0,20.0
+2026,14,Spanish Grand Prix,SAI,Carlos Sainz,Williams,20.0,19.0,0.0,0,0,17.0
+2026,14,Spanish Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,18.0,20.0,0.0,0,0,19.0
+2026,14,Spanish Grand Prix,STR,Lance Stroll,Aston Martin,21.0,21.0,0.0,0,0,
+2026,14,Spanish Grand Prix,HAM,Lewis Hamilton,Ferrari,4.0,22.0,0.0,0,0,4.0
+2026,15,Azerbaijan Grand Prix,RUS,George Russell,Mercedes,1.0,1.0,25.0,1,1,1.0
+2026,15,Azerbaijan Grand Prix,VER,Max Verstappen,Red Bull Racing,8.0,2.0,18.0,0,1,8.0
+2026,15,Azerbaijan Grand Prix,HAD,Isack Hadjar,Red Bull Racing,4.0,3.0,15.0,0,1,4.0
+2026,15,Azerbaijan Grand Prix,LEC,Charles Leclerc,Ferrari,2.0,4.0,12.0,0,0,2.0
+2026,15,Azerbaijan Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,16.0,5.0,10.0,0,0,16.0
+2026,15,Azerbaijan Grand Prix,HAM,Lewis Hamilton,Ferrari,6.0,6.0,8.0,0,0,6.0
+2026,15,Azerbaijan Grand Prix,LIN,Arvid Lindblad,Racing Bulls,15.0,7.0,6.0,0,0,15.0
+2026,15,Azerbaijan Grand Prix,OCO,Esteban Ocon,Haas F1 Team,13.0,8.0,4.0,0,0,14.0
+2026,15,Azerbaijan Grand Prix,BEA,Oliver Bearman,Haas F1 Team,10.0,9.0,2.0,0,0,11.0
+2026,15,Azerbaijan Grand Prix,SAI,Carlos Sainz,Williams,14.0,10.0,1.0,0,0,9.0
+2026,15,Azerbaijan Grand Prix,HUL,Nico Hülkenberg,Audi,18.0,11.0,0.0,0,0,18.0
+2026,15,Azerbaijan Grand Prix,LAW,Liam Lawson,Racing Bulls,11.0,12.0,0.0,0,0,12.0
+2026,15,Azerbaijan Grand Prix,PIA,Oscar Piastri,McLaren,3.0,13.0,0.0,0,0,3.0
+2026,15,Azerbaijan Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,20.0,14.0,0.0,0,0,20.0
+2026,15,Azerbaijan Grand Prix,BOR,Gabriel Bortoleto,Audi,17.0,15.0,0.0,0,0,17.0
+2026,15,Azerbaijan Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,19.0,16.0,0.0,0,0,22.0
+2026,15,Azerbaijan Grand Prix,COL,Franco Colapinto,Alpine,9.0,17.0,0.0,0,0,10.0
+2026,15,Azerbaijan Grand Prix,GAS,Pierre Gasly,Alpine,7.0,18.0,0.0,0,0,7.0
+2026,15,Azerbaijan Grand Prix,NOR,Lando Norris,McLaren,5.0,19.0,0.0,0,0,5.0
+2026,15,Azerbaijan Grand Prix,ALB,Alexander Albon,Williams,12.0,20.0,0.0,0,0,13.0
+2026,15,Azerbaijan Grand Prix,ALO,Fernando Alonso,Aston Martin,21.0,21.0,0.0,0,0,19.0
+2026,15,Azerbaijan Grand Prix,STR,Lance Stroll,Aston Martin,22.0,22.0,0.0,0,0,21.0
+2026,16,Bahrain Grand Prix,VER,Max Verstappen,Red Bull Racing,1.0,1.0,25.0,1,1,1.0
+2026,16,Bahrain Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,3.0,2.0,18.0,0,1,4.0
+2026,16,Bahrain Grand Prix,HAM,Lewis Hamilton,Ferrari,2.0,3.0,15.0,0,1,2.0
+2026,16,Bahrain Grand Prix,LEC,Charles Leclerc,Ferrari,4.0,4.0,12.0,0,0,5.0
+2026,16,Bahrain Grand Prix,HAD,Isack Hadjar,Red Bull Racing,8.0,5.0,10.0,0,0,3.0
+2026,16,Bahrain Grand Prix,PIA,Oscar Piastri,McLaren,6.0,6.0,8.0,0,0,7.0
+2026,16,Bahrain Grand Prix,LAW,Liam Lawson,Racing Bulls,11.0,7.0,6.0,0,0,11.0
+2026,16,Bahrain Grand Prix,ALO,Fernando Alonso,Aston Martin,12.0,8.0,4.0,0,0,12.0
+2026,16,Bahrain Grand Prix,NOR,Lando Norris,McLaren,5.0,9.0,2.0,0,0,6.0
+2026,16,Bahrain Grand Prix,LIN,Arvid Lindblad,Racing Bulls,22.0,10.0,1.0,0,0,16.0
+2026,16,Bahrain Grand Prix,HUL,Nico Hülkenberg,Audi,15.0,11.0,0.0,0,0,17.0
+2026,16,Bahrain Grand Prix,STR,Lance Stroll,Aston Martin,14.0,12.0,0.0,0,0,14.0
+2026,16,Bahrain Grand Prix,COL,Franco Colapinto,Alpine,21.0,13.0,0.0,0,0,15.0
+2026,16,Bahrain Grand Prix,BEA,Oliver Bearman,Haas F1 Team,16.0,14.0,0.0,0,0,18.0
+2026,16,Bahrain Grand Prix,OCO,Esteban Ocon,Haas F1 Team,17.0,15.0,0.0,0,0,19.0
+2026,16,Bahrain Grand Prix,GAS,Pierre Gasly,Alpine,9.0,16.0,0.0,0,0,9.0
+2026,16,Bahrain Grand Prix,SAI,Carlos Sainz,Williams,13.0,17.0,0.0,0,0,13.0
+2026,16,Bahrain Grand Prix,BOR,Gabriel Bortoleto,Audi,10.0,18.0,0.0,0,0,10.0
+2026,16,Bahrain Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,20.0,19.0,0.0,0,0,22.0
+2026,16,Bahrain Grand Prix,RUS,George Russell,Mercedes,7.0,20.0,0.0,0,0,8.0
+2026,16,Bahrain Grand Prix,ALB,Alexander Albon,Williams,18.0,21.0,0.0,0,0,20.0
+2026,16,Bahrain Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,19.0,22.0,0.0,0,0,21.0
+2026,17,Singapore Grand Prix,VER,Max Verstappen,Red Bull Racing,1.0,1.0,25.0,1,1,1.0
+2026,17,Singapore Grand Prix,LEC,Charles Leclerc,Ferrari,2.0,2.0,18.0,0,1,2.0
+2026,17,Singapore Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,4.0,3.0,15.0,0,1,4.0
+2026,17,Singapore Grand Prix,NOR,Lando Norris,McLaren,5.0,4.0,12.0,0,0,5.0
+2026,17,Singapore Grand Prix,PIA,Oscar Piastri,McLaren,6.0,5.0,10.0,0,0,7.0
+2026,17,Singapore Grand Prix,HAM,Lewis Hamilton,Ferrari,3.0,6.0,8.0,0,0,3.0
+2026,17,Singapore Grand Prix,LAW,Liam Lawson,Racing Bulls,8.0,7.0,6.0,0,0,9.0
+2026,17,Singapore Grand Prix,HUL,Nico Hülkenberg,Audi,10.0,8.0,4.0,0,0,11.0
+2026,17,Singapore Grand Prix,RUS,George Russell,Mercedes,19.0,9.0,2.0,0,0,6.0
+2026,17,Singapore Grand Prix,HAD,Isack Hadjar,Red Bull Racing,22.0,10.0,1.0,0,0,22.0
+2026,17,Singapore Grand Prix,GAS,Pierre Gasly,Alpine,7.0,11.0,0.0,0,0,8.0
+2026,17,Singapore Grand Prix,BEA,Oliver Bearman,Haas F1 Team,11.0,12.0,0.0,0,0,12.0
+2026,17,Singapore Grand Prix,OCO,Esteban Ocon,Haas F1 Team,12.0,13.0,0.0,0,0,13.0
+2026,17,Singapore Grand Prix,SAI,Carlos Sainz,Williams,13.0,14.0,0.0,0,0,14.0
+2026,17,Singapore Grand Prix,LIN,Arvid Lindblad,Racing Bulls,9.0,15.0,0.0,0,0,10.0
+2026,17,Singapore Grand Prix,ALO,Fernando Alonso,Aston Martin,20.0,16.0,0.0,0,0,17.0
+2026,17,Singapore Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,17.0,17.0,0.0,0,0,20.0
+2026,17,Singapore Grand Prix,ALB,Alexander Albon,Williams,16.0,18.0,0.0,0,0,18.0
+2026,17,Singapore Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,18.0,19.0,0.0,0,0,21.0
+2026,17,Singapore Grand Prix,STR,Lance Stroll,Aston Martin,21.0,20.0,0.0,0,0,19.0
+2026,17,Singapore Grand Prix,COL,Franco Colapinto,Alpine,15.0,21.0,0.0,0,0,16.0
+2026,17,Singapore Grand Prix,BOR,Gabriel Bortoleto,Audi,14.0,22.0,0.0,0,0,15.0
+2026,18,United States Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,1.0,1.0,25.0,1,1,1.0
+2026,18,United States Grand Prix,LEC,Charles Leclerc,Ferrari,4.0,2.0,18.0,0,1,4.0
+2026,18,United States Grand Prix,VER,Max Verstappen,Red Bull Racing,2.0,3.0,15.0,0,1,2.0
+2026,18,United States Grand Prix,HAM,Lewis Hamilton,Ferrari,5.0,4.0,12.0,0,0,5.0
+2026,18,United States Grand Prix,NOR,Lando Norris,McLaren,8.0,5.0,10.0,0,0,8.0
+2026,18,United States Grand Prix,HAD,Isack Hadjar,Red Bull Racing,3.0,6.0,8.0,0,0,3.0
+2026,18,United States Grand Prix,PIA,Oscar Piastri,McLaren,7.0,7.0,6.0,0,0,7.0
+2026,18,United States Grand Prix,RUS,George Russell,Mercedes,6.0,8.0,4.0,0,0,6.0
+2026,18,United States Grand Prix,LAW,Liam Lawson,Racing Bulls,9.0,9.0,2.0,0,0,10.0
+2026,18,United States Grand Prix,GAS,Pierre Gasly,Alpine,10.0,10.0,1.0,0,0,11.0
+2026,18,United States Grand Prix,HUL,Nico Hülkenberg,Audi,11.0,11.0,0.0,0,0,12.0
+2026,18,United States Grand Prix,LIN,Arvid Lindblad,Racing Bulls,14.0,12.0,0.0,0,0,9.0
+2026,18,United States Grand Prix,BOR,Gabriel Bortoleto,Audi,21.0,13.0,0.0,0,0,13.0
+2026,18,United States Grand Prix,OCO,Esteban Ocon,Haas F1 Team,15.0,14.0,0.0,0,0,17.0
+2026,18,United States Grand Prix,STR,Lance Stroll,Aston Martin,22.0,15.0,0.0,0,0,18.0
+2026,18,United States Grand Prix,ALO,Fernando Alonso,Aston Martin,12.0,16.0,0.0,0,0,15.0
+2026,18,United States Grand Prix,ALB,Alexander Albon,Williams,17.0,17.0,0.0,0,0,20.0
+2026,18,United States Grand Prix,SAI,Carlos Sainz,Williams,16.0,18.0,0.0,0,0,19.0
+2026,18,United States Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,18.0,19.0,0.0,0,0,21.0
+2026,18,United States Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,19.0,20.0,0.0,0,0,22.0
+2026,18,United States Grand Prix,COL,Franco Colapinto,Alpine,20.0,21.0,0.0,0,0,14.0
+2026,18,United States Grand Prix,BEA,Oliver Bearman,Haas F1 Team,13.0,22.0,0.0,0,0,16.0
+2026,19,Mexico City Grand Prix,VER,Max Verstappen,Red Bull Racing,5.0,1.0,25.0,1,1,4.0
+2026,19,Mexico City Grand Prix,HAM,Lewis Hamilton,Ferrari,1.0,2.0,18.0,0,1,1.0
+2026,19,Mexico City Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,4.0,3.0,15.0,0,1,5.0
+2026,19,Mexico City Grand Prix,LEC,Charles Leclerc,Ferrari,3.0,4.0,12.0,0,0,3.0
+2026,19,Mexico City Grand Prix,NOR,Lando Norris,McLaren,6.0,5.0,10.0,0,0,6.0
+2026,19,Mexico City Grand Prix,RUS,George Russell,Mercedes,2.0,6.0,8.0,0,0,2.0
+2026,19,Mexico City Grand Prix,LAW,Liam Lawson,Racing Bulls,22.0,7.0,6.0,0,0,22.0
+2026,19,Mexico City Grand Prix,BOR,Gabriel Bortoleto,Audi,13.0,8.0,4.0,0,0,13.0
+2026,19,Mexico City Grand Prix,HAD,Isack Hadjar,Red Bull Racing,7.0,9.0,2.0,0,0,7.0
+2026,19,Mexico City Grand Prix,HIR,Ryo Hirakawa,Haas F1 Team,18.0,10.0,1.0,0,0,18.0
+2026,19,Mexico City Grand Prix,ALB,Alexander Albon,Williams,16.0,11.0,0.0,0,0,16.0
+2026,19,Mexico City Grand Prix,SAI,Carlos Sainz,Williams,15.0,12.0,0.0,0,0,15.0
+2026,19,Mexico City Grand Prix,PIA,Oscar Piastri,McLaren,12.0,13.0,0.0,0,0,12.0
+2026,19,Mexico City Grand Prix,HUL,Nico Hülkenberg,Audi,10.0,14.0,0.0,0,0,10.0
+2026,19,Mexico City Grand Prix,COL,Franco Colapinto,Alpine,11.0,15.0,0.0,0,0,11.0
+2026,19,Mexico City Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,20.0,16.0,0.0,0,0,20.0
+2026,19,Mexico City Grand Prix,GAS,Pierre Gasly,Alpine,9.0,17.0,0.0,0,0,9.0
+2026,19,Mexico City Grand Prix,LIN,Arvid Lindblad,Racing Bulls,8.0,18.0,0.0,0,0,8.0
+2026,19,Mexico City Grand Prix,BEA,Oliver Bearman,Haas F1 Team,14.0,19.0,0.0,0,0,14.0
+2026,19,Mexico City Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,21.0,20.0,0.0,0,0,21.0
+2026,19,Mexico City Grand Prix,STR,Lance Stroll,Aston Martin,19.0,21.0,0.0,0,0,19.0
+2026,19,Mexico City Grand Prix,ALO,Fernando Alonso,Aston Martin,17.0,22.0,0.0,0,0,17.0
+2026,20,São Paulo Grand Prix,NOR,Lando Norris,McLaren,1.0,1.0,25.0,1,1,1.0
+2026,20,São Paulo Grand Prix,VER,Max Verstappen,Red Bull Racing,21.0,2.0,18.0,0,1,16.0
+2026,20,São Paulo Grand Prix,HAD,Isack Hadjar,Red Bull Racing,5.0,3.0,15.0,0,1,7.0
+2026,20,São Paulo Grand Prix,RUS,George Russell,Mercedes,7.0,4.0,12.0,0,0,2.0
+2026,20,São Paulo Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,2.0,5.0,10.0,0,0,3.0
+2026,20,São Paulo Grand Prix,PIA,Oscar Piastri,McLaren,10.0,6.0,8.0,0,0,12.0
+2026,20,São Paulo Grand Prix,LAW,Liam Lawson,Racing Bulls,3.0,7.0,6.0,0,0,5.0
+2026,20,São Paulo Grand Prix,LEC,Charles Leclerc,Ferrari,14.0,8.0,4.0,0,0,4.0
+2026,20,São Paulo Grand Prix,HAM,Lewis Hamilton,Ferrari,20.0,9.0,2.0,0,0,11.0
+2026,20,São Paulo Grand Prix,HUL,Nico Hülkenberg,Audi,4.0,10.0,1.0,0,0,6.0
+2026,20,São Paulo Grand Prix,LIN,Arvid Lindblad,Racing Bulls,18.0,11.0,0.0,0,0,14.0
+2026,20,São Paulo Grand Prix,ALO,Fernando Alonso,Aston Martin,8.0,12.0,0.0,0,0,9.0
+2026,20,São Paulo Grand Prix,COL,Franco Colapinto,Alpine,13.0,13.0,0.0,0,0,17.0
+2026,20,São Paulo Grand Prix,GAS,Pierre Gasly,Alpine,15.0,14.0,0.0,0,0,18.0
+2026,20,São Paulo Grand Prix,ALB,Alexander Albon,Williams,9.0,15.0,0.0,0,0,10.0
+2026,20,São Paulo Grand Prix,BOR,Gabriel Bortoleto,Audi,19.0,16.0,0.0,0,0,22.0
+2026,20,São Paulo Grand Prix,BEA,Oliver Bearman,Haas F1 Team,6.0,17.0,0.0,0,0,8.0
+2026,20,São Paulo Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,22.0,18.0,0.0,0,0,21.0
+2026,20,São Paulo Grand Prix,SAI,Carlos Sainz,Williams,12.0,19.0,0.0,0,0,15.0
+2026,20,São Paulo Grand Prix,CAM,Rafael Camara,Haas F1 Team,11.0,20.0,0.0,0,0,13.0
+2026,20,São Paulo Grand Prix,STR,Lance Stroll,Aston Martin,16.0,21.0,0.0,0,0,19.0
+2026,20,São Paulo Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,17.0,22.0,0.0,0,0,20.0
+2026,21,Las Vegas Grand Prix,VER,Max Verstappen,Red Bull Racing,1.0,1.0,25.0,1,1,2.0
+2026,21,Las Vegas Grand Prix,NOR,Lando Norris,McLaren,3.0,2.0,18.0,0,1,4.0
+2026,21,Las Vegas Grand Prix,PIA,Oscar Piastri,McLaren,17.0,3.0,15.0,0,1,7.0
+2026,21,Las Vegas Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,6.0,4.0,12.0,0,0,1.0
+2026,21,Las Vegas Grand Prix,GAS,Pierre Gasly,Alpine,8.0,5.0,10.0,0,0,9.0
+2026,21,Las Vegas Grand Prix,COL,Franco Colapinto,Alpine,9.0,6.0,8.0,0,0,10.0
+2026,21,Las Vegas Grand Prix,HAM,Lewis Hamilton,Ferrari,11.0,7.0,6.0,0,0,12.0
+2026,21,Las Vegas Grand Prix,SAI,Carlos Sainz,Williams,20.0,8.0,4.0,0,0,14.0
+2026,21,Las Vegas Grand Prix,RUS,George Russell,Mercedes,2.0,9.0,2.0,0,0,3.0
+2026,21,Las Vegas Grand Prix,LEC,Charles Leclerc,Ferrari,10.0,10.0,1.0,0,0,11.0
+2026,21,Las Vegas Grand Prix,HUL,Nico Hülkenberg,Audi,12.0,11.0,0.0,0,0,13.0
+2026,21,Las Vegas Grand Prix,BOR,Gabriel Bortoleto,Audi,13.0,12.0,0.0,0,0,15.0
+2026,21,Las Vegas Grand Prix,BEA,Oliver Bearman,Haas F1 Team,22.0,13.0,0.0,0,0,22.0
+2026,21,Las Vegas Grand Prix,LAW,Liam Lawson,Racing Bulls,7.0,14.0,0.0,0,0,8.0
+2026,21,Las Vegas Grand Prix,HAD,Isack Hadjar,Red Bull Racing,4.0,15.0,0.0,0,0,5.0
+2026,21,Las Vegas Grand Prix,CAM,Rafael Camara,Haas F1 Team,15.0,16.0,0.0,0,0,17.0
+2026,21,Las Vegas Grand Prix,STR,Lance Stroll,Aston Martin,21.0,17.0,0.0,0,0,20.0
+2026,21,Las Vegas Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,19.0,18.0,0.0,0,0,21.0
+2026,21,Las Vegas Grand Prix,ALO,Fernando Alonso,Aston Martin,18.0,19.0,0.0,0,0,19.0
+2026,21,Las Vegas Grand Prix,LIN,Arvid Lindblad,Racing Bulls,5.0,20.0,0.0,0,0,6.0
+2026,21,Las Vegas Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,16.0,21.0,0.0,0,0,18.0
+2026,21,Las Vegas Grand Prix,ALB,Alexander Albon,Williams,14.0,22.0,0.0,0,0,16.0
+2026,22,Qatar Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,2.0,1.0,25.0,1,1,2.0
+2026,22,Qatar Grand Prix,RUS,George Russell,Mercedes,1.0,2.0,18.0,0,1,1.0
+2026,22,Qatar Grand Prix,PIA,Oscar Piastri,McLaren,4.0,3.0,15.0,0,1,4.0
+2026,22,Qatar Grand Prix,VER,Max Verstappen,Red Bull Racing,6.0,4.0,12.0,0,0,6.0
+2026,22,Qatar Grand Prix,NOR,Lando Norris,McLaren,3.0,5.0,10.0,0,0,3.0
+2026,22,Qatar Grand Prix,HAM,Lewis Hamilton,Ferrari,9.0,6.0,8.0,0,0,9.0
+2026,22,Qatar Grand Prix,LEC,Charles Leclerc,Ferrari,7.0,7.0,6.0,0,0,7.0
+2026,22,Qatar Grand Prix,HAD,Isack Hadjar,Red Bull Racing,5.0,8.0,4.0,0,0,5.0
+2026,22,Qatar Grand Prix,LAW,Liam Lawson,Racing Bulls,10.0,9.0,2.0,0,0,10.0
+2026,22,Qatar Grand Prix,BOR,Gabriel Bortoleto,Audi,13.0,10.0,1.0,0,0,13.0
+2026,22,Qatar Grand Prix,BEA,Oliver Bearman,Haas F1 Team,11.0,11.0,0.0,0,0,11.0
+2026,22,Qatar Grand Prix,HUL,Nico Hülkenberg,Audi,15.0,12.0,0.0,0,0,16.0
+2026,22,Qatar Grand Prix,COL,Franco Colapinto,Alpine,14.0,13.0,0.0,0,0,14.0
+2026,22,Qatar Grand Prix,GAS,Pierre Gasly,Alpine,12.0,14.0,0.0,0,0,12.0
+2026,22,Qatar Grand Prix,SAI,Carlos Sainz,Williams,16.0,15.0,0.0,0,0,17.0
+2026,22,Qatar Grand Prix,CAM,Rafael Camara,Haas F1 Team,18.0,16.0,0.0,0,0,15.0
+2026,22,Qatar Grand Prix,ALB,Alexander Albon,Williams,17.0,17.0,0.0,0,0,18.0
+2026,22,Qatar Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,22.0,18.0,0.0,0,0,22.0
+2026,22,Qatar Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,21.0,19.0,0.0,0,0,21.0
+2026,22,Qatar Grand Prix,ALO,Fernando Alonso,Aston Martin,19.0,20.0,0.0,0,0,19.0
+2026,22,Qatar Grand Prix,STR,Lance Stroll,Aston Martin,20.0,21.0,0.0,0,0,20.0
+2026,22,Qatar Grand Prix,LIN,Arvid Lindblad,Racing Bulls,8.0,22.0,0.0,0,0,8.0
+2026,23,Abu Dhabi Grand Prix,VER,Max Verstappen,Red Bull Racing,4.0,1.0,25.0,1,1,4.0
+2026,23,Abu Dhabi Grand Prix,PIA,Oscar Piastri,McLaren,5.0,2.0,18.0,0,1,5.0
+2026,23,Abu Dhabi Grand Prix,ANT,Andrea Kimi Antonelli,Mercedes,2.0,3.0,15.0,0,1,2.0
+2026,23,Abu Dhabi Grand Prix,RUS,George Russell,Mercedes,3.0,4.0,12.0,0,0,3.0
+2026,23,Abu Dhabi Grand Prix,NOR,Lando Norris,McLaren,7.0,5.0,10.0,0,0,7.0
+2026,23,Abu Dhabi Grand Prix,HAM,Lewis Hamilton,Ferrari,6.0,6.0,8.0,0,0,6.0
+2026,23,Abu Dhabi Grand Prix,LEC,Charles Leclerc,Ferrari,8.0,7.0,6.0,0,0,8.0
+2026,23,Abu Dhabi Grand Prix,HAD,Isack Hadjar,Red Bull Racing,1.0,8.0,4.0,0,0,1.0
+2026,23,Abu Dhabi Grand Prix,GAS,Pierre Gasly,Alpine,11.0,9.0,2.0,0,0,11.0
+2026,23,Abu Dhabi Grand Prix,BEA,Oliver Bearman,Haas F1 Team,14.0,10.0,1.0,0,0,14.0
+2026,23,Abu Dhabi Grand Prix,COL,Franco Colapinto,Alpine,13.0,11.0,0.0,0,0,13.0
+2026,23,Abu Dhabi Grand Prix,HUL,Nico Hülkenberg,Audi,12.0,12.0,0.0,0,0,12.0
+2026,23,Abu Dhabi Grand Prix,LAW,Liam Lawson,Racing Bulls,10.0,13.0,0.0,0,0,10.0
+2026,23,Abu Dhabi Grand Prix,SAI,Carlos Sainz,Williams,15.0,14.0,0.0,0,0,15.0
+2026,23,Abu Dhabi Grand Prix,CAM,Rafael Camara,Haas F1 Team,18.0,15.0,0.0,0,0,18.0
+2026,23,Abu Dhabi Grand Prix,ALO,Fernando Alonso,Aston Martin,19.0,16.0,0.0,0,0,19.0
+2026,23,Abu Dhabi Grand Prix,ALB,Alexander Albon,Williams,17.0,17.0,0.0,0,0,17.0
+2026,23,Abu Dhabi Grand Prix,STR,Lance Stroll,Aston Martin,20.0,18.0,0.0,0,0,20.0
+2026,23,Abu Dhabi Grand Prix,PER,Sergio Pérez,Cadillac F1 Team,22.0,19.0,0.0,0,0,22.0
+2026,23,Abu Dhabi Grand Prix,BOR,Gabriel Bortoleto,Audi,16.0,20.0,0.0,0,0,16.0
+2026,23,Abu Dhabi Grand Prix,BOT,Valtteri Bottas,Cadillac F1 Team,21.0,21.0,0.0,0,0,21.0
+2026,23,Abu Dhabi Grand Prix,LIN,Arvid Lindblad,Racing Bulls,9.0,22.0,0.0,0,0,9.0

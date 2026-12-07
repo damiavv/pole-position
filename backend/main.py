@@ -456,7 +456,7 @@ def driver_details(code: str, season: int | None = None):
 # Teams that changed name in the dataset (same team, different names over time)
 TEAM_LINEAGE = [
     ["AlphaTauri", "RB", "Racing Bulls"],
-    ["Alfa Romeo Racing", "Alfa Romeo", "Kick Sauber"],
+    ["Alfa Romeo Racing", "Alfa Romeo", "Kick Sauber", "Audi"],
 ]
 
 
