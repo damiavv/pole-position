@@ -1,0 +1,24 @@
+round,event,predicted_winner,win_chance,pick_finished,actual_winner,winner_grid,correct,grid_baseline_correct
+1,Australian Grand Prix,George Russell,0.4898177283168543,1.0,George Russell,1.0,True,True
+2,Chinese Grand Prix,Andrea Kimi Antonelli,0.4466667917669929,1.0,Andrea Kimi Antonelli,1.0,True,True
+3,Japanese Grand Prix,Andrea Kimi Antonelli,0.42459682962869605,1.0,Andrea Kimi Antonelli,1.0,True,True
+4,Miami Grand Prix,Andrea Kimi Antonelli,0.437128615635704,1.0,Andrea Kimi Antonelli,1.0,True,True
+5,Canadian Grand Prix,George Russell,0.4788477838869886,19.0,Andrea Kimi Antonelli,2.0,False,False
+6,Monaco Grand Prix,Andrea Kimi Antonelli,0.6173091301583317,1.0,Andrea Kimi Antonelli,1.0,True,True
+7,Barcelona Grand Prix,George Russell,0.3268137246335365,2.0,Lewis Hamilton,2.0,False,False
+8,Austrian Grand Prix,Lewis Hamilton,0.40545125727188636,5.0,George Russell,1.0,False,True
+9,British Grand Prix,Andrea Kimi Antonelli,0.4004383810027142,15.0,Charles Leclerc,2.0,False,False
+10,Belgian Grand Prix,Andrea Kimi Antonelli,0.4675903039488829,1.0,Andrea Kimi Antonelli,1.0,True,True
+11,Hungarian Grand Prix,Lando Norris,0.35191026152148,1.0,Lando Norris,1.0,True,True
+12,Dutch Grand Prix,Lando Norris,0.4930259749808892,1.0,Lando Norris,1.0,True,True
+13,Italian Grand Prix,Pierre Gasly,0.4120004672423749,7.0,Andrea Kimi Antonelli,19.0,False,False
+14,Spanish Grand Prix,Lando Norris,0.46809977710789097,3.0,Andrea Kimi Antonelli,2.0,False,False
+15,Azerbaijan Grand Prix,George Russell,0.5375602943871327,1.0,George Russell,1.0,True,True
+16,Bahrain Grand Prix,Max Verstappen,0.36432853447083835,1.0,Max Verstappen,1.0,True,True
+17,Singapore Grand Prix,Max Verstappen,0.46012852400069776,1.0,Max Verstappen,1.0,True,True
+18,United States Grand Prix,Andrea Kimi Antonelli,0.3482993761549661,1.0,Andrea Kimi Antonelli,1.0,True,True
+19,Mexico City Grand Prix,Lewis Hamilton,0.30438414271669956,2.0,Max Verstappen,5.0,False,False
+20,São Paulo Grand Prix,Lando Norris,0.31738034169260654,1.0,Lando Norris,1.0,True,True
+21,Las Vegas Grand Prix,Andrea Kimi Antonelli,0.3040831537702407,4.0,Max Verstappen,1.0,False,True
+22,Qatar Grand Prix,Andrea Kimi Antonelli,0.2500009358840713,1.0,Andrea Kimi Antonelli,2.0,True,False
+23,Abu Dhabi Grand Prix,Andrea Kimi Antonelli,0.3090993829665842,3.0,Max Verstappen,4.0,False,False
