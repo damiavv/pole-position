@@ -12,6 +12,9 @@
 # Step 12: team details across seasons (GET /teams/{team}).
 # Step 13: prediction insights (inputs per driver in predictions + GET /model/info).
 # Step 14: prediction history (predictions saved before the race, compared with the actual result).
+# Step 0.3 (2026): pre-race predictions for every race of an unseen season are saved automatically
+#   at startup (source "backfilled", using only pre-race information); predictions sent through
+#   POST /predict/upcoming are saved with source "before_race".
 
 from datetime import datetime, timezone
 from pathlib import Path
@@ -219,7 +222,7 @@ def predict_upcoming(race_in: UpcomingRace, save: bool = True):
     drivers = rank_drivers(race)
 
     # Step 14: store the prediction as it is now (before the race)
-    saved = save_prediction(season, round_number, race_in.event, drivers) if save else None
+    saved = save_prediction(season, round_number, race_in.event, drivers, source="before_race") if save else None
 
     return {
         "season": season,
@@ -611,7 +614,7 @@ def utc_iso(dt):
         dt = dt.replace(tzinfo=timezone.utc)
     return dt.isoformat()
 
-def save_prediction(season, round_number, event, drivers):
+def save_prediction(season, round_number, event, drivers, source="before_race"):
     """Store a pre-race prediction exactly as it was shown. It is never recalculated later."""
     seasons = [int(s) for s in winner_bundle["trained_seasons"]]
     with SessionLocal() as session:
@@ -620,6 +623,8 @@ def save_prediction(season, round_number, event, drivers):
             created_at=datetime.now(timezone.utc),
             winner_model=winner_bundle["model_name"], podium_model=podium_bundle["model_name"],
             trained_seasons=f"{min(seasons)}-{max(seasons)}",
+            source=source,
+            unseen_season=season not in TRAINED_SEASONS,
             entries=[
                 PredictionEntry(
                     rank=d["rank"], driver=d["driver"], driver_name=d["driver_name"], team=d["team"],
@@ -632,6 +637,38 @@ def save_prediction(season, round_number, event, drivers):
         session.add(prediction)
         session.commit()
         return {"id": prediction.id, "created_at": utc_iso(prediction.created_at)}
+
+
+def pre_race_features(season, round_number):
+    """Features for one race using only what was known before it: all earlier races, plus this
+    race's entry list, qualifying and grid. Its own results are removed (NaN), exactly like a
+    race sent to POST /predict/upcoming."""
+    earlier = raw_df[(raw_df["season"] < season) | ((raw_df["season"] == season) & (raw_df["round"] < round_number))]
+    race = raw_df[(raw_df["season"] == season) & (raw_df["round"] == round_number)].copy()
+    race[["race_position", "race_points", "winner", "podium"]] = np.nan
+    combined = build_features(pd.concat([earlier, race], ignore_index=True))
+    return combined[(combined["season"] == season) & (combined["round"] == round_number)]
+
+
+def save_missing_predictions():
+    """Step 0.3: every race of a season the models never saw (e.g. 2026) gets one saved pre-race
+    prediction. Runs at startup, so races added to the database later are covered automatically.
+    Races that already have a saved prediction (e.g. sent before the race) are left unchanged."""
+    unseen = raw_df[~raw_df["season"].isin(TRAINED_SEASONS)][["season", "round", "event"]].drop_duplicates()
+    with SessionLocal() as session:
+        done = set(session.execute(select(Prediction.season, Prediction.round)).all())
+    added = 0
+    for r in unseen.itertuples():
+        if (int(r.season), int(r.round)) in done:
+            continue
+        drivers = rank_drivers(pre_race_features(r.season, r.round))
+        save_prediction(int(r.season), int(r.round), r.event, drivers, source="backfilled")
+        added += 1
+    if added:
+        print(f"Saved {added} pre-race predictions for unseen-season races")
+
+
+save_missing_predictions()
 
 
 @app.get("/predictions/history/{season}")
@@ -676,6 +713,8 @@ def prediction_history(season: int):
                 "winner_model": p.winner_model,
                 "podium_model": p.podium_model,
                 "trained_seasons": p.trained_seasons,
+                "source": p.source,                     # "before_race" or "backfilled" (Step 0.3)
+                "unseen_season": p.unseen_season,
                 "times_predicted": sum(1 for q in saved if q.round == rnd),
                 "predicted_winner": {"driver": predicted_winner.driver, "driver_name": predicted_winner.driver_name,
                                      "winner_chance": predicted_winner.winner_chance},
@@ -687,6 +726,7 @@ def prediction_history(season: int):
     finished = [r for r in races if r["result"] is not None]
     return {
         "season": season,
+        "unseen_season": season not in TRAINED_SEASONS,
         "races": races,
         "summary": {
             "races_predicted": len(races),
@@ -695,5 +735,7 @@ def prediction_history(season: int):
             "podium_hits": sum(r["result"]["podium_hits"] for r in finished),
             "podium_possible": 3 * len(finished),
         },
-        "note": "Only predictions saved before the race are shown. Past races are not re-predicted with the current model.",
+        "note": ("Each prediction is stored once and never recalculated. Predictions for an unseen season "
+                 "use only information available before each race (earlier results, qualifying and grid); "
+                 "'backfilled' ones were generated after the race from that pre-race information."),
     }

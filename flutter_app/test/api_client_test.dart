@@ -139,4 +139,30 @@ void main() {
     expect(sent.url.queryParameters['save'], 'false');
     expect(jsonDecode(sent.body)['round'], 25);
   });
+
+  test('history reads source and unseen season', () async {
+    final api = ApiClient(
+      baseUrl: 'http://test',
+      client: MockClient((_) async => jsonResponse({
+            'season': 2026,
+            'unseen_season': true,
+            'races': [
+              {
+                'round': 1, 'event': 'Australian Grand Prix', 'predicted_at': '2026-12-07T13:00:00+00:00',
+                'times_predicted': 1, 'source': 'backfilled', 'unseen_season': true,
+                'predicted_winner': {'driver': 'RUS', 'driver_name': 'George Russell', 'winner_chance': 0.49},
+                'predicted_podium': [{'driver': 'RUS'}, {'driver': 'ANT'}, {'driver': 'HAD'}],
+                'result': {'actual_winner': 'RUS', 'actual_podium': ['ANT', 'LEC', 'RUS'], 'winner_correct': true, 'podium_hits': 2},
+              },
+            ],
+            'summary': {'races_predicted': 1, 'races_with_result': 1, 'winner_correct': 1, 'podium_hits': 2, 'podium_possible': 3},
+            'note': '',
+          })),
+    );
+    final h = await api.history(2026);
+    expect(h.unseenSeason, isTrue);
+    expect(h.races.single.backfilled, isTrue);
+    expect(h.races.single.unseenSeason, isTrue);
+    expect(h.races.single.podiumHits, 2);
+  });
 }

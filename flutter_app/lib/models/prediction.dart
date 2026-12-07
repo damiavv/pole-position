@@ -196,6 +196,8 @@ class HistoryRace {
     this.actualPodium = const [],
     this.winnerCorrect,
     this.podiumHits,
+    this.source = 'before_race',
+    this.unseenSeason = false,
   });
   final int round;
   final String event;
@@ -209,8 +211,11 @@ class HistoryRace {
   final List<String> actualPodium;
   final bool? winnerCorrect;
   final int? podiumHits;
+  final String source; // 'before_race' (saved when qualifying was sent) or 'backfilled' (generated later from pre-race data)
+  final bool unseenSeason; // season not used to train the models
 
   bool get hasResult => winnerCorrect != null;
+  bool get backfilled => source == 'backfilled';
 
   factory HistoryRace.fromJson(Json j) {
     final w = j['predicted_winner'] as Json;
@@ -228,13 +233,16 @@ class HistoryRace {
       actualPodium: (r?['actual_podium'] as List? ?? const []).cast<String>(),
       winnerCorrect: r?['winner_correct'] as bool?,
       podiumHits: asInt(r?['podium_hits']),
+      source: j['source'] as String? ?? 'before_race',
+      unseenSeason: j['unseen_season'] as bool? ?? false,
     );
   }
 }
 
 class PredictionHistory {
-  const PredictionHistory({required this.season, required this.races, required this.summary, required this.note});
+  const PredictionHistory({required this.season, required this.races, required this.summary, required this.note, this.unseenSeason = false});
   final int season;
+  final bool unseenSeason;
   final List<HistoryRace> races;
   final Map<String, int> summary;
   final String note;
@@ -244,5 +252,6 @@ class PredictionHistory {
         races: asList(j['races']).map(HistoryRace.fromJson).toList(),
         summary: (j['summary'] as Json).map((k, v) => MapEntry(k, asInt(v) ?? 0)),
         note: j['note'] as String? ?? '',
+        unseenSeason: j['unseen_season'] as bool? ?? false,
       );
 }

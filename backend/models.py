@@ -3,7 +3,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
@@ -45,6 +45,12 @@ class Prediction(Base):
     winner_model: Mapped[str] = mapped_column(String(50))                   # model names at the time
     podium_model: Mapped[str] = mapped_column(String(50))
     trained_seasons: Mapped[str] = mapped_column(String(50))                # e.g. "2021-2025"
+    # Step 0.3 (2026): how the prediction was made.
+    # "before_race" = saved when the race's qualifying data was sent (POST /predict/upcoming);
+    # "backfilled"  = generated later, using only pre-race information (earlier rounds + that
+    #                 race's qualifying and grid), for races already in the database.
+    source: Mapped[str] = mapped_column(String(20), default="before_race")
+    unseen_season: Mapped[bool] = mapped_column(Boolean, default=False)     # season not used in training
 
     entries: Mapped[list["PredictionEntry"]] = relationship(
         back_populates="prediction", cascade="all, delete-orphan", order_by="PredictionEntry.rank"

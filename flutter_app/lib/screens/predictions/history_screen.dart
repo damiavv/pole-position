@@ -34,14 +34,21 @@ class _HistoryScreenState extends State<HistoryScreen> {
           load: () => s.api.history(_season),
           builder: (context, h) {
             if (h.races.isEmpty) {
-              return const EmptyView(
+              return EmptyView(
                 icon: Icons.history_rounded,
-                message: 'No saved predictions for this season yet. Predictions made before a race will appear here.',
+                message: h.unseenSeason
+                    ? 'No saved predictions for this season yet. Predictions made before a race will appear here.'
+                    : 'No saved predictions for ${h.season}. The models were trained on 2021–2025 races, so these '
+                        'seasons are not used to test them. See an unseen season (2026 onwards) instead.',
               );
             }
             final sm = h.summary;
             final done = sm['races_with_result'] ?? 0;
             return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              if (h.unseenSeason) ...[
+                _UnseenBanner(season: h.season),
+                const Gap(Space.md),
+              ],
               StatGrid(items: [
                 ('Races predicted', '${sm['races_predicted'] ?? 0}'),
                 ('Winner correct', done == 0 ? '–' : '${sm['winner_correct']}/$done'),
@@ -58,6 +65,37 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 }
 
+/// Explains that this season was not used to train the models.
+class _UnseenBanner extends StatelessWidget {
+  const _UnseenBanner({required this.season});
+  final int season;
+  @override
+  Widget build(BuildContext context) => BlushCard(
+        radius: Radii.large,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const _Badge(),
+          const Gap(Space.sm),
+          Text(
+            'The models were trained on 2021–2025 and never saw $season races. Each prediction uses only '
+            'information available before the race: earlier results, qualifying and the starting grid. '
+            'It was stored once and is never recalculated.',
+            style: const TextStyle(color: AppColors.maroon, fontSize: 13),
+          ),
+        ]),
+      );
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge();
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        decoration: BoxDecoration(color: AppColors.coral, borderRadius: BorderRadius.circular(999)),
+        child: const Text('UNSEEN SEASON',
+            style: TextStyle(color: AppColors.maroon, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+      );
+}
+
 class _HistoryCard extends StatelessWidget {
   const _HistoryCard({required this.r});
   final HistoryRace r;
@@ -65,14 +103,19 @@ class _HistoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final at = r.predictedAt;
-    final when = at == null
+    final date = at == null
         ? ''
-        : 'Predicted ${at.day.toString().padLeft(2, '0')}/${at.month.toString().padLeft(2, '0')}/${at.year} '
+        : '${at.day.toString().padLeft(2, '0')}/${at.month.toString().padLeft(2, '0')}/${at.year} '
             '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
+    // Backfilled predictions were generated after the race, from pre-race information only.
+    final when = r.backfilled ? 'From pre-race data · generated $date' : 'Saved before the race · $date';
     return BlushCard(
       radius: Radii.large,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('R${r.round} · ${r.event.toUpperCase()}', style: Theme.of(context).textTheme.titleSmall),
+        Row(children: [
+          Expanded(child: Text('R${r.round} · ${r.event.toUpperCase()}', style: Theme.of(context).textTheme.titleSmall)),
+          if (r.unseenSeason) const _Badge(),
+        ]),
         Text(when, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11)),
         const Gap(Space.sm),
         _line('Predicted winner', '${r.winnerDriver} (${pct(r.winnerChance)})', r.winnerCorrect),
