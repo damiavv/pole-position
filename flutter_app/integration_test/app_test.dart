@@ -129,6 +129,7 @@ void main() {
     await tester.tap(find.text('Predict'));
     await settle(tester, until: find.text('PREDICTED CHANCES'));
     expect(find.text('PREDICTED CHANCES'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('MOST LIKELY PODIUM'), 300, scrollable: find.byType(Scrollable).last);
     expect(find.text('MOST LIKELY PODIUM'), findsOneWidget);
 
     final savedAfter = (await server.history(season)).summary['races_predicted'];
