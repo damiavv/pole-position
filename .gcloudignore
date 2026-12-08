@@ -1,0 +1,15 @@
+# Files uploaded by "gcloud run deploy --source ." (same list as .dockerignore).
+*
+!Dockerfile
+!.dockerignore
+!backend/
+!backend/**
+!models/
+!models/*.joblib
+!outputs/
+!outputs/*.csv
+!data/
+!data/*.csv
+backend/tests/
+**/__pycache__/
+**/.pytest_cache/

@@ -1,0 +1,9 @@
+# Only these files go into the server image (everything else is ignored).
+*
+!backend/
+!models/*.joblib
+!outputs/*.csv
+!data/*.csv
+backend/tests/
+**/__pycache__/
+**/.pytest_cache/

@@ -1,0 +1,14 @@
+# Packages for the backend server (FastAPI), used by the Dockerfile for Cloud Run.
+# Versions match the local .venv. scikit-learn MUST stay 1.9.1: the saved models were
+# trained and saved with it.
+fastapi==0.141.1
+uvicorn==0.52.3
+pydantic==2.13.4
+pandas==2.3.3
+numpy==2.5.2
+scikit-learn==1.9.1
+joblib==1.5.3
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.10   # PostgreSQL driver (Cloud SQL)
+google-auth==2.63.3       # checks Firebase login tokens (Fantasy Mode)
+requests==2.34.2          # used by google-auth to fetch Google's public keys

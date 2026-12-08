@@ -15,7 +15,8 @@ DEFAULT_SQLITE_PATH = BASE_DIR / "data" / "pole_position.db"
 
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DEFAULT_SQLITE_PATH.as_posix()}")
 
-engine = create_engine(DATABASE_URL)
+# pool_pre_ping: test a pooled connection before use (Cloud SQL closes idle connections)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine)
 
 

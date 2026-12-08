@@ -19,6 +19,7 @@
 #   (GET /predict/qualifying/{season}/{round}, POST /predict/qualifying/upcoming).
 # Feature 2 (Fantasy Mode): single-player fantasy game with Firebase login (/fantasy/...).
 
+import os
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -83,13 +84,15 @@ def avg_grid(d):
 
 app = FastAPI(title="Pole Position API")
 
-# CORS: allow the Flutter app to call this API.
-# "*" (any origin) is fine during development; restrict it before deployment.
+# CORS: allow the Flutter app to call this API from a browser (the Android app does not need CORS).
+# CORS_ORIGINS = comma-separated list of allowed web origins; "*" (any origin, the default)
+# is for local development. On Cloud Run it is set to the web origins actually used.
+CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "*").split(",") if o.strip()]
 # GET for reading; POST for sending qualifying results to /predict/upcoming;
 # PUT for saving a Fantasy Mode team (with the login token in the Authorization header).
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=CORS_ORIGINS,
     allow_methods=["GET", "POST", "PUT"],
     allow_headers=["*"],
 )
