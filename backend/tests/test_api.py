@@ -230,3 +230,90 @@ def test_cors_allows_the_app(client):
     pre = client.options("/predict/upcoming", headers={
         "Origin": "http://localhost:5000", "Access-Control-Request-Method": "POST"})
     assert pre.status_code == 200 and "POST" in pre.headers.get("access-control-allow-methods", "")
+
+
+# ---------- Feature 1: qualifying prediction (before qualifying) ----------
+
+def lineup(*codes_teams):
+    return [{"driver": c, "driver_name": c, "team": t} for c, t in codes_teams]
+
+
+def test_health_lists_qualifying_models(client):
+    d = client.get("/").json()
+    assert d["pole_model"] == "Logistic Regression" and d["top10_model"] == "Logistic Regression"
+
+
+@pytest.mark.parametrize("season,rnd,unseen", [(2025, 24, False), (2026, 3, True)])
+def test_qualifying_prediction(client, season, rnd, unseen):
+    d = client.get(f"/predict/qualifying/{season}/{rnd}").json()
+    drivers = d["drivers"]
+    assert d["unseen_season"] is unseen
+    assert sum(x["pole_chance"] for x in drivers) == pytest.approx(1, abs=0.01)
+    assert all(0 <= x["top10_chance"] <= 1 for x in drivers)
+    assert sum(x["top10_chance"] for x in drivers) <= 10.01
+    chances = [x["pole_chance"] for x in drivers]
+    assert chances == sorted(chances, reverse=True)
+    assert set(drivers[0]["inputs"]) >= {"previous_quali", "recent_avg_quali", "circuit_avg_quali"}
+
+
+def test_qualifying_matches_the_notebook(client):
+    # ml/qualifying_models.ipynb, 2026 race by race: Japanese GP top pick ANT, 17.5%, took pole
+    top = client.get("/predict/qualifying/2026/3").json()["drivers"][0]
+    assert top["driver"] == "ANT" and top["pole_chance"] == pytest.approx(0.175, abs=5e-4)
+    assert top["actual_qualifying_position"] == 1
+
+
+def test_qualifying_ignores_the_same_session(client, main_module, monkeypatch):
+    """Changing the race's own qualifying and race results must not change its qualifying prediction."""
+    before = client.get("/predict/qualifying/2026/23").json()["drivers"]
+    raw = main_module.raw_df.copy()
+    race = (raw.season == 2026) & (raw["round"] == 23)
+    raw.loc[race, "qualifying_position"] = raw.loc[race, "qualifying_position"].values[::-1]
+    raw.loc[race, "race_position"] = raw.loc[race, "race_position"].values[::-1]
+    monkeypatch.setattr(main_module, "quali_features_df", main_module.build_quali_features(raw))
+    after = client.get("/predict/qualifying/2026/23").json()["drivers"]
+    assert [(d["driver"], d["pole_chance"], d["top10_chance"]) for d in after] == \
+           [(d["driver"], d["pole_chance"], d["top10_chance"]) for d in before]
+
+
+def test_qualifying_unknown_race(client):
+    assert client.get("/predict/qualifying/2026/99").status_code == 404
+
+
+def test_upcoming_qualifying_matches_prediction_from_data(client, main_module, monkeypatch):
+    """Hide 2026 round 23 and send only its line-up: same prediction as GET (nothing from the race is needed)."""
+    real = client.get("/predict/qualifying/2026/23").json()["drivers"]
+    raw = main_module.raw_df
+    monkeypatch.setattr(main_module, "raw_df", raw[~((raw.season == 2026) & (raw["round"] == 23))])
+    body = {"season": 2026, "round": 23, "event": "Abu Dhabi Grand Prix",
+            "entries": [{"driver": d["driver"], "driver_name": d["driver_name"], "team": d["team"]} for d in real]}
+    sent = client.post("/predict/qualifying/upcoming", json=body).json()["drivers"]
+    assert [(d["driver"], d["pole_chance"], d["top10_chance"]) for d in sent] == \
+           [(d["driver"], d["pole_chance"], d["top10_chance"]) for d in real]
+    assert all(d["actual_qualifying_position"] is None for d in sent)
+
+
+def test_upcoming_qualifying_is_not_saved(client, main_module):
+    before = count_predictions(main_module)
+    body = {"season": 2026, "round": UPCOMING_ROUND_2026, "event": "Abu Dhabi Grand Prix",
+            "entries": lineup(("ANT", "Mercedes"), ("VER", "Red Bull Racing"), ("NOR", "McLaren"))}
+    r = client.post("/predict/qualifying/upcoming", json=body)
+    assert r.status_code == 200 and len(r.json()["drivers"]) == 3
+    assert count_predictions(main_module) == before
+
+
+@pytest.mark.parametrize("body,status", [
+    ({"season": 2026, "round": 23, "event": "x", "entries": lineup(("ANT", "Mercedes"), ("VER", "Red Bull Racing"))}, 409),
+    ({"season": 2026, "round": 26, "event": "x", "entries": lineup(("ANT", "Mercedes"), ("VER", "Red Bull Racing"))}, 400),
+    ({"season": 2026, "round": 24, "event": "x", "entries": lineup(("ANT", "Mercedes"), ("ANT", "Mercedes"))}, 400),
+    ({"season": 2026, "round": 24, "event": "x", "entries": lineup(("ANT", "Mercedes"))}, 422),
+])
+def test_upcoming_qualifying_errors(client, body, status):
+    assert client.post("/predict/qualifying/upcoming", json=body).status_code == status
+
+
+def test_model_info_has_qualifying(client):
+    q = client.get("/model/info").json()["qualifying"]
+    assert q["pole_model"] == "Logistic Regression" and len(q["features"]) == 10
+    assert {r["correct"] for r in q["test_2025"]["pole"]} == {"5 / 24", "4 / 24"}
+    assert {r["correct"] for r in q["test_2026_unseen"]["top10"]} == {"192 / 230", "186 / 230"}

@@ -15,6 +15,8 @@
 # Step 0.3 (2026): pre-race predictions for every race of an unseen season are saved automatically
 #   at startup (source "backfilled", using only pre-race information); predictions sent through
 #   POST /predict/upcoming are saved with source "before_race".
+# Feature 1 (qualifying): pole and top-10 predictions made BEFORE qualifying
+#   (GET /predict/qualifying/{season}/{round}, POST /predict/qualifying/upcoming).
 
 from datetime import datetime, timezone
 from pathlib import Path
@@ -29,7 +31,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from database import Base, SessionLocal, engine
-from features import build_features
+from features import build_features, build_quali_features
 from models import Prediction, PredictionEntry, RaceResult
 
 # Create any missing tables (e.g. predictions); existing tables and data are not changed
@@ -42,6 +44,9 @@ MODELS_DIR = BASE_DIR / "models"
 # Load both model bundles once, when the server starts
 winner_bundle = joblib.load(MODELS_DIR / "winner_model.joblib")
 podium_bundle = joblib.load(MODELS_DIR / "podium_model.joblib")
+# Qualifying models (ml/qualifying_models.ipynb): pole position and top 10, before qualifying
+pole_bundle = joblib.load(MODELS_DIR / "pole_model.joblib")
+top10_bundle = joblib.load(MODELS_DIR / "top10_model.joblib")
 
 
 def load_results() -> pd.DataFrame:
@@ -56,6 +61,8 @@ def load_results() -> pd.DataFrame:
 raw_df = load_results()
 # features_df: model features, built with the same logic as the notebook
 features_df = build_features(raw_df)
+# quali_features_df: race features + pre-qualifying features (qualifying models)
+quali_features_df = build_quali_features(raw_df)
 
 
 def to_int(value):
@@ -89,6 +96,8 @@ def health_check():
         "status": "ok",
         "winner_model": winner_bundle["model_name"],
         "podium_model": podium_bundle["model_name"],
+        "pole_model": pole_bundle["model_name"],
+        "top10_model": top10_bundle["model_name"],
         "features": winner_bundle["features"],
         "database": engine.url.get_backend_name(),
         "rows": len(raw_df),
@@ -230,6 +239,113 @@ def predict_upcoming(race_in: UpcomingRace, save: bool = True):
         "event": race_in.event,
         "saved_prediction": saved,
         "drivers": drivers,
+    }
+
+
+# ---------- Feature 1: qualifying prediction (before qualifying) ----------
+
+def rank_qualifying(race):
+    """Pole and top-10 chances for one race, from pre-qualifying information only."""
+    race = race.copy()
+    p_pole = predict_proba(pole_bundle, race)
+    p_top10 = predict_proba(top10_bundle, race)
+
+    # Normalise within the race for display (same idea as winner/podium):
+    # pole chance sums to 100%; top-10 chance = min(10p / sum(p), 1)
+    race["pole_chance"] = p_pole / p_pole.sum()
+    race["top10_chance"] = np.minimum(10 * p_top10 / p_top10.sum(), 1)
+    race = race.sort_values("pole_chance", ascending=False, kind="stable")
+
+    def num(value, digits=2):
+        return None if pd.isna(value) else round(float(value), digits)
+
+    return [
+        {
+            "rank": i + 1,
+            "driver": r.driver,
+            "driver_name": r.driver_name,
+            "team": r.team,
+            "pole_chance": round(float(r.pole_chance), 4),
+            "top10_chance": round(float(r.top10_chance), 4),
+            # Actual result, only for races that already happened (None before qualifying)
+            "actual_qualifying_position": to_int(r.qualifying_position),
+            # Pre-qualifying values the models used (None = no history; the training median is used)
+            "inputs": {
+                "previous_quali": to_int(r.previous_quali),
+                "recent_avg_quali": num(r.recent_avg_quali),          # average of the previous 3 races
+                "circuit_avg_quali": num(r.circuit_avg_quali),        # same circuit, earlier seasons
+                "driver_points_before": num(r.driver_points_before, 1),
+                "constructor_points_before": num(r.constructor_points_before, 1),
+                "previous_finish": to_int(r.previous_finish),
+                "recent_avg_finish": num(r.recent_avg_finish),
+            },
+        }
+        for i, r in enumerate(race.itertuples())
+    ]
+
+
+@app.get("/predict/qualifying/{season}/{round_number}")
+def predict_qualifying(season: int, round_number: int):
+    """Qualifying prediction for a race in the database, using only information from
+    before that qualifying session (its own qualifying and race results are not used)."""
+    race = quali_features_df[(quali_features_df["season"] == season) & (quali_features_df["round"] == round_number)]
+    if race.empty:
+        raise HTTPException(status_code=404, detail=f"No race found for season {season}, round {round_number}")
+    return {
+        "season": season,
+        "round": round_number,
+        "event": race["event"].iloc[0],
+        "unseen_season": season not in TRAINED_SEASONS,
+        "drivers": rank_qualifying(race),
+    }
+
+
+class LineupEntry(BaseModel):
+    driver: str = Field(min_length=3, max_length=3)            # driver code, e.g. NOR
+    driver_name: str
+    team: str                                                  # use the same team names as the dataset
+
+
+class UpcomingQualifying(BaseModel):
+    season: int
+    round: int = Field(ge=1)
+    event: str                                                 # used for the circuit history
+    entries: list[LineupEntry] = Field(min_length=2)
+
+
+@app.post("/predict/qualifying/upcoming")
+def predict_qualifying_upcoming(race_in: UpcomingQualifying):
+    """Qualifying prediction for a race that is not in the database yet, from the line-up only.
+    Not saved (qualifying predictions have no history yet)."""
+    season, round_number = race_in.season, race_in.round
+    if ((raw_df["season"] == season) & (raw_df["round"] == round_number)).any():
+        raise HTTPException(status_code=409, detail=f"Season {season}, round {round_number} is already in the database")
+    done = set(raw_df.loc[raw_df["season"] == season, "round"])
+    missing = [r for r in range(1, round_number) if r not in done]
+    if missing:
+        raise HTTPException(status_code=400, detail=f"Results missing for earlier rounds of {season}: {missing}")
+    codes = [e.driver.upper() for e in race_in.entries]
+    if len(set(codes)) != len(codes):
+        raise HTTPException(status_code=400, detail="Each driver can appear only once")
+
+    # New rows: line-up only; qualifying and race results are unknown (NaN)
+    new_rows = pd.DataFrame([
+        {
+            "season": season, "round": round_number, "event": race_in.event,
+            "driver": e.driver.upper(), "driver_name": e.driver_name, "team": e.team,
+            "grid_position": np.nan, "race_position": np.nan, "race_points": np.nan,
+            "winner": np.nan, "podium": np.nan, "qualifying_position": np.nan,
+        }
+        for e in race_in.entries
+    ])
+    combined = build_quali_features(pd.concat([raw_df, new_rows], ignore_index=True))
+    race = combined[(combined["season"] == season) & (combined["round"] == round_number)]
+    return {
+        "season": season,
+        "round": round_number,
+        "event": race_in.event,
+        "unseen_season": season not in TRAINED_SEASONS,
+        "drivers": rank_qualifying(race),
     }
 
 
@@ -588,6 +704,44 @@ def load_test_results():
 
 TEST_RESULTS = load_test_results()
 
+# Qualifying models: permutation importance on 2025 (ml/qualifying_models.ipynb, section 12),
+# most important first; features after these had (almost) no effect.
+QUALI_FEATURE_IMPORTANCE_ORDER = {
+    "pole": ["recent_avg_quali", "driver_points_before", "circuit_avg_quali", "previous_quali",
+             "constructor_points_before"],
+    "top10": ["recent_avg_quali", "circuit_avg_quali", "no_recent_history", "no_previous_finish",
+              "driver_points_before"],
+}
+QUALI_TEST_FILES = {
+    "test_2025": BASE_DIR / "outputs" / "test_2025_quali_model_comparison.csv",
+    "test_2026_unseen": BASE_DIR / "outputs" / "test_2026_quali_unseen_season.csv",
+}
+
+
+def load_quali_test_results(path):
+    """Test results of the deployed qualifying model type and the previous-race baseline."""
+    if not path.exists():
+        return None
+    df = pd.read_csv(path)
+    results = {}
+    for target, label, bundle, metric in (("pole", "Pole position", pole_bundle, "top-1 pole hit rate"),
+                                          ("top10", "Top 10", top10_bundle, "top-10 precision")):
+        rows = df[(df["Target"] == label) & (df["Model"].isin([bundle["model_name"], "Previous-race baseline"]))]
+        results[target] = [
+            {
+                "model": r["Model"],
+                "metric": metric,
+                "correct": r["Correct / total"],
+                "rate": round(float(r["Race-level (top-k)"]), 3),
+                "roc_auc": None if pd.isna(r.get("ROC-AUC")) else round(float(r["ROC-AUC"]), 3),
+            }
+            for _, r in rows.iterrows()
+        ]
+    return results
+
+
+QUALI_TEST_RESULTS = {name: load_quali_test_results(path) for name, path in QUALI_TEST_FILES.items()}
+
 
 @app.get("/model/info")
 def model_info():
@@ -603,6 +757,20 @@ def model_info():
             "The deployed models were then retrained on 2021-2025 with the same settings."
         ),
         "disclaimer": "Predictions are estimates based on 2021-2025 results, not guarantees.",
+        # Feature 1: qualifying models (predictions made before qualifying)
+        "qualifying": {
+            "pole_model": pole_bundle["model_name"],
+            "top10_model": top10_bundle["model_name"],
+            "trained_seasons": [int(s) for s in pole_bundle["trained_seasons"]],
+            "features": pole_bundle["features"],
+            "feature_importance_order": QUALI_FEATURE_IMPORTANCE_ORDER,
+            **QUALI_TEST_RESULTS,
+            "test_note": (
+                "Tested on 2025 (models trained on 2021-2024) and on the unseen 2026 season (deployed models). "
+                "Baseline: the order of the previous race's qualifying. Pole position is hard to predict before "
+                "qualifying; the top-10 prediction is more reliable."
+            ),
+        },
     }
 
 
