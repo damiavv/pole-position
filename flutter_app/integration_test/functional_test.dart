@@ -105,7 +105,7 @@ void main() {
     await openTab(tester, 'Predictions');
     expect(find.text('MOST LIKELY WINNER'), findsOneWidget); // page kept when switching tabs
     await back(tester);
-    expect(find.text('WHAT-IF TOOL'), findsOneWidget);
+    expect(find.text('RACE OUTCOME'), findsOneWidget);
     await back(tester);
     expect(find.text('PREDICTED WINNER'), findsOneWidget); // back on Home
   });
@@ -278,12 +278,15 @@ void main() {
 
     final down = find.byWidgetPredicate((w) => w is IconButton && (w.tooltip ?? '').endsWith(' down') &&
         (w.tooltip ?? '').startsWith('Move ') && w.onPressed != null);
+    await scrollTo(tester, down.first);
     await tester.tap(down.first);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Predict'), -300, scrollable: pageList); // back up
     await tester.tap(find.text('Predict'));
     await settle(tester, until: find.text('PREDICTED CHANCES'));
     expect(find.text('PREDICTED CHANCES'), findsOneWidget);
 
+    await scrollTo(tester, find.text('Reset'));
     await tester.tap(find.text('Reset'));
     await settle(tester);
     expect(find.text('PREDICTED CHANCES'), findsNothing);

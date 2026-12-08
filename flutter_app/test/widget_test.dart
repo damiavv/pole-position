@@ -86,16 +86,52 @@ void main() {
 
     await tester.tap(find.text('Predictions'));
     await tester.pumpAndSettle();
-    expect(find.text('WHAT-IF TOOL'), findsOneWidget);
+    expect(find.text('RACE OUTCOME'), findsOneWidget);
     await tapText(tester, 'RACE WINNER');
     expect(find.text('MOST LIKELY WINNER'), findsOneWidget);
 
     await pressBack(tester); // closes the pushed page, stays on the tab
     expect(find.text('MOST LIKELY WINNER'), findsNothing);
-    expect(find.text('WHAT-IF TOOL'), findsOneWidget);
+    expect(find.text('RACE OUTCOME'), findsOneWidget);
 
     await pressBack(tester); // from another tab, back goes to Home
     expect(find.text('PREDICTED WINNER'), findsOneWidget);
+  });
+
+  testWidgets('qualifying prediction (stage 1): pole and top 10 with the real qualifying result', (tester) async {
+    final backend = await startApp(tester);
+    await tester.tap(find.text('Predictions'));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'QUALIFYING');
+    await tapText(tester, 'POLE POSITION');
+    expect(backend.requests.map((u) => u.path), contains('/predict/qualifying/2026/23'));
+    expect(find.textContaining('Stage 1 · before qualifying'), findsOneWidget);
+    expect(find.text('MOST LIKELY POLE'), findsOneWidget);
+    expect(find.text('LANDO NORRIS'), findsOneWidget);
+    expect(find.text('18.3%'), findsOneWidget);
+    expect(find.text('Qualified P7'), findsWidgets);
+    expect(find.text('Result: Isack Hadjar took pole (ranked 7 here).'), findsOneWidget);
+    expect(find.textContaining('Unseen season'), findsOneWidget);
+
+    await tester.tap(find.text('Top 10'));
+    await tester.pumpAndSettle();
+    expect(find.text('PREDICTED TOP 10'), findsOneWidget);
+    expect(find.text('Result: 9 of the predicted top 10 qualified in the top 10.'), findsOneWidget);
+    expect(find.text('91.9%'), findsOneWidget); // ANT, highest top-10 chance
+
+    // Accuracy from /model/info (2025 test and unseen 2026).
+    await tester.scrollUntilVisible(find.text('2026 unseen season'), 300, scrollable: find.byType(Scrollable).last);
+    expect(find.text('192 / 230 (83.5%)'), findsOneWidget);
+    expect(find.text('186 / 230 (80.9%)'), findsOneWidget);
+  });
+
+  testWidgets('race prediction pages are marked as stage 2 (after qualifying)', (tester) async {
+    await startApp(tester);
+    await tester.tap(find.text('Predictions'));
+    await tester.pumpAndSettle();
+    expect(find.text('Stage 2: uses the qualifying result'), findsNWidgets(2));
+    await tapText(tester, 'RACE WINNER');
+    expect(find.textContaining('Stage 2 · after qualifying'), findsOneWidget);
   });
 
   testWidgets('race winner screen marks 2026 as an unseen season and shows the disclaimer', (tester) async {

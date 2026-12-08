@@ -127,6 +127,31 @@ class ApiClient {
     return RacePrediction.fromJson(j as Json);
   }
 
+  /// Qualifying prediction (pole / top 10) from information before qualifying.
+  Future<QualifyingPrediction> predictQualifying(int season, int round) async =>
+      QualifyingPrediction.fromJson(await _get('/predict/qualifying/$season/$round') as Json);
+
+  /// POST /predict/qualifying/upcoming: line-up only, never saved by the backend.
+  Future<QualifyingPrediction> predictQualifyingUpcoming({
+    required int season,
+    required int round,
+    required String event,
+    required List<LineupEntry> entries,
+  }) async {
+    final body = jsonEncode({
+      'season': season,
+      'round': round,
+      'event': event,
+      'entries': entries.map((e) => e.toJson()).toList(),
+    });
+    final j = await _send(() => _client.post(
+          _uri('/predict/qualifying/upcoming'),
+          headers: {'Content-Type': 'application/json'},
+          body: body,
+        ));
+    return QualifyingPrediction.fromJson(j as Json);
+  }
+
   Future<ModelInfo> modelInfo() async => ModelInfo.fromJson(await _get('/model/info') as Json);
 
   Future<PredictionHistory> history(int season) async =>

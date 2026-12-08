@@ -47,6 +47,18 @@ Future<void> tapText(WidgetTester tester, String text) async {
   await settle(tester);
 }
 
+/// Scrolls [f] into view, then taps it (the what-if page is longer than the screen).
+/// Negative [delta] scrolls up (for widgets above the current position).
+/// Uses the page's own vertical list (not the drag-to-reorder list inside it).
+Finder get pageList =>
+    find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).hitTestable().first;
+
+Future<void> tapVisible(WidgetTester tester, Finder f, {double delta = 200}) async {
+  await tester.scrollUntilVisible(f, delta, scrollable: pageList);
+  await tester.tap(f);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -124,13 +136,44 @@ void main() {
     // Move the pole sitter down one place, then predict.
     final down = find.byWidgetPredicate((w) => w is IconButton && (w.tooltip ?? '').startsWith('Move ') &&
         w.tooltip!.endsWith(' down') && w.onPressed != null);
-    await tester.tap(down.first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Predict'));
+    await tapVisible(tester, down.first);
+    await tapVisible(tester, find.text('Predict'), delta: -200); // back up from the order list
     await settle(tester, until: find.text('PREDICTED CHANCES'));
     expect(find.text('PREDICTED CHANCES'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('MOST LIKELY PODIUM'), 300, scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(find.text('MOST LIKELY PODIUM'), 300, scrollable: pageList);
     expect(find.text('MOST LIKELY PODIUM'), findsOneWidget);
+
+    final savedAfter = (await server.history(season)).summary['races_predicted'];
+    expect(savedAfter, savedBefore, reason: 'what-if predictions must not be saved');
+  });
+
+  testWidgets('qualifying prediction (stage 1) matches the server; what-if goes from stage 1 to stage 2', (tester) async {
+    final season = (await server.seasons()).last;
+    final last = (await server.races(season)).last;
+    final q = await server.predictQualifying(season, last.round);
+    final savedBefore = (await server.history(season)).summary['races_predicted'];
+
+    await startApp(tester);
+    await openTab(tester, 'Predictions');
+    await tapText(tester, 'QUALIFYING');
+    await tapText(tester, 'POLE POSITION');
+    await settle(tester, until: find.text('MOST LIKELY POLE'));
+    expect(find.text('MOST LIKELY POLE'), findsOneWidget);
+    expect(find.text(q.drivers.first.driverName.toUpperCase()), findsWidgets);
+    expect(find.text(pct(q.drivers.first.poleChance)), findsWidgets);
+
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    await tapText(tester, 'WHAT-IF TOOL');
+    await tapText(tester, 'WHAT-IF GRID');
+    await settle(tester, until: find.text('Predict qualifying'));
+    await tapVisible(tester, find.text('Predict qualifying'));
+    await settle(tester, until: find.text('Use predicted order as qualifying order'));
+    expect(find.textContaining('Most likely pole:'), findsOneWidget);
+    await tapVisible(tester, find.text('Use predicted order as qualifying order'));
+    await tapVisible(tester, find.text('Predict'));
+    await settle(tester, until: find.text('PREDICTED CHANCES'));
+    expect(find.text('PREDICTED CHANCES'), findsOneWidget);
 
     final savedAfter = (await server.history(season)).summary['races_predicted'];
     expect(savedAfter, savedBefore, reason: 'what-if predictions must not be saved');

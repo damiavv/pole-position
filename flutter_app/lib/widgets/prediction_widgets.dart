@@ -16,19 +16,21 @@ class ProbabilityBarRow extends StatelessWidget {
     this.maxValue = 1,
     this.highlight = false,
     this.onTap,
+    this.caption,
   });
   final int rank;
-  final PredictedDriver driver;
+  final DriverLike driver; // race or qualifying prediction
   final double value; // 0–1
   final double maxValue; // scale bars to the largest value in the list
   final bool highlight;
   final VoidCallback? onTap;
+  final String? caption; // short note next to the name, e.g. "Qualified P3"
 
   @override
   Widget build(BuildContext context) {
     final fraction = maxValue <= 0 ? 0.0 : (value / maxValue).clamp(0.0, 1.0);
     return Semantics(
-      label: '$rank. ${driver.driverName}, ${driver.team}, ${pct(value)}',
+      label: '$rank. ${driver.driverName}, ${driver.team}, ${pct(value)}${caption == null ? '' : ', $caption'}',
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
@@ -44,11 +46,19 @@ class ProbabilityBarRow extends StatelessWidget {
             const Gap(Space.md),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(driver.driverName.toUpperCase(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
+                Row(children: [
+                  Expanded(
+                    child: Text(driver.driverName.toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
+                  ),
+                  if (caption != null) ...[
+                    const Gap(Space.sm),
+                    Text(caption!, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11)),
+                  ],
+                ]),
                 const Gap(Space.xs),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(999),

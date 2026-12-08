@@ -75,5 +75,113 @@
   ]
  },
  "test_note": "Test results come from models trained on 2021-2024 and tested on the 24 races of 2025. The deployed models were then retrained on 2021-2025 with the same settings.",
- "disclaimer": "Predictions are estimates based on 2021-2025 results, not guarantees."
+ "disclaimer": "Predictions are estimates based on 2021-2025 results, not guarantees.",
+ "qualifying": {
+  "pole_model": "Logistic Regression",
+  "top10_model": "Logistic Regression",
+  "trained_seasons": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "features": [
+   "previous_quali",
+   "recent_avg_quali",
+   "driver_points_before",
+   "constructor_points_before",
+   "previous_finish",
+   "recent_avg_finish",
+   "no_previous_finish",
+   "no_recent_history",
+   "circuit_avg_quali",
+   "no_circuit_history"
+  ],
+  "feature_importance_order": {
+   "pole": [
+    "recent_avg_quali",
+    "driver_points_before",
+    "circuit_avg_quali",
+    "previous_quali",
+    "constructor_points_before"
+   ],
+   "top10": [
+    "recent_avg_quali",
+    "circuit_avg_quali",
+    "no_recent_history",
+    "no_previous_finish",
+    "driver_points_before"
+   ]
+  },
+  "test_2025": {
+   "pole": [
+    {
+     "model": "Previous-race baseline",
+     "metric": "top-1 pole hit rate",
+     "correct": "4 / 24",
+     "rate": 0.167,
+     "roc_auc": null
+    },
+    {
+     "model": "Logistic Regression",
+     "metric": "top-1 pole hit rate",
+     "correct": "5 / 24",
+     "rate": 0.208,
+     "roc_auc": 0.898
+    }
+   ],
+   "top10": [
+    {
+     "model": "Previous-race baseline",
+     "metric": "top-10 precision",
+     "correct": "180 / 240",
+     "rate": 0.75,
+     "roc_auc": null
+    },
+    {
+     "model": "Logistic Regression",
+     "metric": "top-10 precision",
+     "correct": "180 / 240",
+     "rate": 0.75,
+     "roc_auc": 0.845
+    }
+   ]
+  },
+  "test_2026_unseen": {
+   "pole": [
+    {
+     "model": "Previous-race baseline",
+     "metric": "top-1 pole hit rate",
+     "correct": "6 / 23",
+     "rate": 0.261,
+     "roc_auc": null
+    },
+    {
+     "model": "Logistic Regression",
+     "metric": "top-1 pole hit rate",
+     "correct": "3 / 23",
+     "rate": 0.13,
+     "roc_auc": 0.858
+    }
+   ],
+   "top10": [
+    {
+     "model": "Previous-race baseline",
+     "metric": "top-10 precision",
+     "correct": "186 / 230",
+     "rate": 0.809,
+     "roc_auc": null
+    },
+    {
+     "model": "Logistic Regression",
+     "metric": "top-10 precision",
+     "correct": "192 / 230",
+     "rate": 0.835,
+     "roc_auc": 0.926
+    }
+   ]
+  },
+  "test_note": "Tested on 2025 (models trained on 2021-2024) and on the unseen 2026 season (deployed models). Baseline: the order of the previous race's qualifying. Pole position is hard to predict before qualifying; the top-10 prediction is more reliable."
+ }
 }

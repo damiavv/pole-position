@@ -1,0 +1,404 @@
+{
+ "season": 2026,
+ "round": 23,
+ "event": "Abu Dhabi Grand Prix",
+ "unseen_season": true,
+ "drivers": [
+  {
+   "rank": 1,
+   "driver": "NOR",
+   "driver_name": "Lando Norris",
+   "team": "McLaren",
+   "pole_chance": 0.1828,
+   "top10_chance": 0.9124,
+   "actual_qualifying_position": 7,
+   "inputs": {
+    "previous_quali": 3,
+    "recent_avg_quali": 2.67,
+    "circuit_avg_quali": 3.6,
+    "driver_points_before": 241.0,
+    "constructor_points_before": 402.0,
+    "previous_finish": 5,
+    "recent_avg_finish": 2.67
+   }
+  },
+  {
+   "rank": 2,
+   "driver": "ANT",
+   "driver_name": "Andrea Kimi Antonelli",
+   "team": "Mercedes",
+   "pole_chance": 0.1716,
+   "top10_chance": 0.9192,
+   "actual_qualifying_position": 2,
+   "inputs": {
+    "previous_quali": 2,
+    "recent_avg_quali": 2.0,
+    "circuit_avg_quali": 14.0,
+    "driver_points_before": 396.0,
+    "constructor_points_before": 644.0,
+    "previous_finish": 1,
+    "recent_avg_finish": 3.33
+   }
+  },
+  {
+   "rank": 3,
+   "driver": "VER",
+   "driver_name": "Max Verstappen",
+   "team": "Red Bull Racing",
+   "pole_chance": 0.1587,
+   "top10_chance": 0.8861,
+   "actual_qualifying_position": 4,
+   "inputs": {
+    "previous_quali": 6,
+    "recent_avg_quali": 8.0,
+    "circuit_avg_quali": 1.8,
+    "driver_points_before": 296.0,
+    "constructor_points_before": 436.0,
+    "previous_finish": 4,
+    "recent_avg_finish": 2.33
+   }
+  },
+  {
+   "rank": 4,
+   "driver": "RUS",
+   "driver_name": "George Russell",
+   "team": "Mercedes",
+   "pole_chance": 0.158,
+   "top10_chance": 0.9147,
+   "actual_qualifying_position": 3,
+   "inputs": {
+    "previous_quali": 1,
+    "recent_avg_quali": 2.0,
+    "circuit_avg_quali": 7.6,
+    "driver_points_before": 248.0,
+    "constructor_points_before": 644.0,
+    "previous_finish": 2,
+    "recent_avg_finish": 5.0
+   }
+  },
+  {
+   "rank": 5,
+   "driver": "PIA",
+   "driver_name": "Oscar Piastri",
+   "team": "McLaren",
+   "pole_chance": 0.1025,
+   "top10_chance": 0.8515,
+   "actual_qualifying_position": 5,
+   "inputs": {
+    "previous_quali": 4,
+    "recent_avg_quali": 7.67,
+    "circuit_avg_quali": 2.67,
+    "driver_points_before": 161.0,
+    "constructor_points_before": 402.0,
+    "previous_finish": 3,
+    "recent_avg_finish": 4.0
+   }
+  },
+  {
+   "rank": 6,
+   "driver": "LEC",
+   "driver_name": "Charles Leclerc",
+   "team": "Ferrari",
+   "pole_chance": 0.0866,
+   "top10_chance": 0.8377,
+   "actual_qualifying_position": 8,
+   "inputs": {
+    "previous_quali": 7,
+    "recent_avg_quali": 7.33,
+    "circuit_avg_quali": 6.2,
+    "driver_points_before": 222.0,
+    "constructor_points_before": 470.0,
+    "previous_finish": 7,
+    "recent_avg_finish": 8.33
+   }
+  },
+  {
+   "rank": 7,
+   "driver": "HAD",
+   "driver_name": "Isack Hadjar",
+   "team": "Red Bull Racing",
+   "pole_chance": 0.0504,
+   "top10_chance": 0.8041,
+   "actual_qualifying_position": 1,
+   "inputs": {
+    "previous_quali": 5,
+    "recent_avg_quali": 5.67,
+    "circuit_avg_quali": 9.0,
+    "driver_points_before": 126.0,
+    "constructor_points_before": 436.0,
+    "previous_finish": 8,
+    "recent_avg_finish": 8.67
+   }
+  },
+  {
+   "rank": 8,
+   "driver": "LAW",
+   "driver_name": "Liam Lawson",
+   "team": "Racing Bulls",
+   "pole_chance": 0.0247,
+   "top10_chance": 0.6319,
+   "actual_qualifying_position": 10,
+   "inputs": {
+    "previous_quali": 10,
+    "recent_avg_quali": 7.67,
+    "circuit_avg_quali": 12.5,
+    "driver_points_before": 84.0,
+    "constructor_points_before": 108.0,
+    "previous_finish": 9,
+    "recent_avg_finish": 10.0
+   }
+  },
+  {
+   "rank": 9,
+   "driver": "LIN",
+   "driver_name": "Arvid Lindblad",
+   "team": "Racing Bulls",
+   "pole_chance": 0.0243,
+   "top10_chance": 0.3658,
+   "actual_qualifying_position": 9,
+   "inputs": {
+    "previous_quali": 8,
+    "recent_avg_quali": 9.33,
+    "circuit_avg_quali": null,
+    "driver_points_before": 37.0,
+    "constructor_points_before": 108.0,
+    "previous_finish": 22,
+    "recent_avg_finish": 17.67
+   }
+  },
+  {
+   "rank": 10,
+   "driver": "HAM",
+   "driver_name": "Lewis Hamilton",
+   "team": "Ferrari",
+   "pole_chance": 0.0235,
+   "top10_chance": 0.7304,
+   "actual_qualifying_position": 6,
+   "inputs": {
+    "previous_quali": 9,
+    "recent_avg_quali": 10.67,
+    "circuit_avg_quali": 10.4,
+    "driver_points_before": 248.0,
+    "constructor_points_before": 470.0,
+    "previous_finish": 6,
+    "recent_avg_finish": 7.33
+   }
+  },
+  {
+   "rank": 11,
+   "driver": "HUL",
+   "driver_name": "Nico Hülkenberg",
+   "team": "Audi",
+   "pole_chance": 0.0039,
+   "top10_chance": 0.37,
+   "actual_qualifying_position": 12,
+   "inputs": {
+    "previous_quali": 16,
+    "recent_avg_quali": 11.67,
+    "circuit_avg_quali": 10.0,
+    "driver_points_before": 12.0,
+    "constructor_points_before": 27.0,
+    "previous_finish": 12,
+    "recent_avg_finish": 11.0
+   }
+  },
+  {
+   "rank": 12,
+   "driver": "BEA",
+   "driver_name": "Oliver Bearman",
+   "team": "Haas F1 Team",
+   "pole_chance": 0.0028,
+   "top10_chance": 0.2782,
+   "actual_qualifying_position": 14,
+   "inputs": {
+    "previous_quali": 11,
+    "recent_avg_quali": 13.67,
+    "circuit_avg_quali": 11.0,
+    "driver_points_before": 19.0,
+    "constructor_points_before": 27.0,
+    "previous_finish": 11,
+    "recent_avg_finish": 13.67
+   }
+  },
+  {
+   "rank": 13,
+   "driver": "GAS",
+   "driver_name": "Pierre Gasly",
+   "team": "Alpine",
+   "pole_chance": 0.0025,
+   "top10_chance": 0.2844,
+   "actual_qualifying_position": 11,
+   "inputs": {
+    "previous_quali": 12,
+    "recent_avg_quali": 13.0,
+    "circuit_avg_quali": 12.8,
+    "driver_points_before": 50.0,
+    "constructor_points_before": 85.0,
+    "previous_finish": 14,
+    "recent_avg_finish": 11.0
+   }
+  },
+  {
+   "rank": 14,
+   "driver": "CAM",
+   "driver_name": "Rafael Camara",
+   "team": "Haas F1 Team",
+   "pole_chance": 0.0022,
+   "top10_chance": 0.166,
+   "actual_qualifying_position": 18,
+   "inputs": {
+    "previous_quali": 15,
+    "recent_avg_quali": 15.0,
+    "circuit_avg_quali": null,
+    "driver_points_before": 0.0,
+    "constructor_points_before": 27.0,
+    "previous_finish": 16,
+    "recent_avg_finish": 17.33
+   }
+  },
+  {
+   "rank": 15,
+   "driver": "BOR",
+   "driver_name": "Gabriel Bortoleto",
+   "team": "Audi",
+   "pole_chance": 0.0017,
+   "top10_chance": 0.2251,
+   "actual_qualifying_position": 16,
+   "inputs": {
+    "previous_quali": 13,
+    "recent_avg_quali": 16.67,
+    "circuit_avg_quali": 7.0,
+    "driver_points_before": 15.0,
+    "constructor_points_before": 27.0,
+    "previous_finish": 10,
+    "recent_avg_finish": 12.67
+   }
+  },
+  {
+   "rank": 16,
+   "driver": "SAI",
+   "driver_name": "Carlos Sainz",
+   "team": "Williams",
+   "pole_chance": 0.0016,
+   "top10_chance": 0.2113,
+   "actual_qualifying_position": 15,
+   "inputs": {
+    "previous_quali": 17,
+    "recent_avg_quali": 15.33,
+    "circuit_avg_quali": 8.0,
+    "driver_points_before": 11.0,
+    "constructor_points_before": 16.0,
+    "previous_finish": 15,
+    "recent_avg_finish": 14.0
+   }
+  },
+  {
+   "rank": 17,
+   "driver": "ALO",
+   "driver_name": "Fernando Alonso",
+   "team": "Aston Martin",
+   "pole_chance": 0.001,
+   "top10_chance": 0.1511,
+   "actual_qualifying_position": 19,
+   "inputs": {
+    "previous_quali": 19,
+    "recent_avg_quali": 15.67,
+    "circuit_avg_quali": 8.6,
+    "driver_points_before": 7.0,
+    "constructor_points_before": 7.0,
+    "previous_finish": 20,
+    "recent_avg_finish": 17.0
+   }
+  },
+  {
+   "rank": 18,
+   "driver": "COL",
+   "driver_name": "Franco Colapinto",
+   "team": "Alpine",
+   "pole_chance": 0.0004,
+   "top10_chance": 0.1722,
+   "actual_qualifying_position": 13,
+   "inputs": {
+    "previous_quali": 14,
+    "recent_avg_quali": 13.67,
+    "circuit_avg_quali": 19.5,
+    "driver_points_before": 35.0,
+    "constructor_points_before": 85.0,
+    "previous_finish": 13,
+    "recent_avg_finish": 10.67
+   }
+  },
+  {
+   "rank": 19,
+   "driver": "ALB",
+   "driver_name": "Alexander Albon",
+   "team": "Williams",
+   "pole_chance": 0.0004,
+   "top10_chance": 0.1218,
+   "actual_qualifying_position": 17,
+   "inputs": {
+    "previous_quali": 18,
+    "recent_avg_quali": 14.67,
+    "circuit_avg_quali": 16.5,
+    "driver_points_before": 5.0,
+    "constructor_points_before": 16.0,
+    "previous_finish": 17,
+    "recent_avg_finish": 18.0
+   }
+  },
+  {
+   "rank": 20,
+   "driver": "PER",
+   "driver_name": "Sergio Pérez",
+   "team": "Cadillac F1 Team",
+   "pole_chance": 0.0003,
+   "top10_chance": 0.0773,
+   "actual_qualifying_position": 22,
+   "inputs": {
+    "previous_quali": 22,
+    "recent_avg_quali": 20.33,
+    "circuit_avg_quali": 6.25,
+    "driver_points_before": 0.0,
+    "constructor_points_before": 0.0,
+    "previous_finish": 18,
+    "recent_avg_finish": 19.0
+   }
+  },
+  {
+   "rank": 21,
+   "driver": "STR",
+   "driver_name": "Lance Stroll",
+   "team": "Aston Martin",
+   "pole_chance": 0.0001,
+   "top10_chance": 0.0456,
+   "actual_qualifying_position": 20,
+   "inputs": {
+    "previous_quali": 20,
+    "recent_avg_quali": 19.67,
+    "circuit_avg_quali": 13.6,
+    "driver_points_before": 0.0,
+    "constructor_points_before": 7.0,
+    "previous_finish": 21,
+    "recent_avg_finish": 19.67
+   }
+  },
+  {
+   "rank": 22,
+   "driver": "BOT",
+   "driver_name": "Valtteri Bottas",
+   "team": "Cadillac F1 Team",
+   "pole_chance": 0.0001,
+   "top10_chance": 0.0434,
+   "actual_qualifying_position": 21,
+   "inputs": {
+    "previous_quali": 21,
+    "recent_avg_quali": 20.67,
+    "circuit_avg_quali": 12.75,
+    "driver_points_before": 0.0,
+    "constructor_points_before": 0.0,
+    "previous_finish": 19,
+    "recent_avg_finish": 19.67
+   }
+  }
+ ]
+}

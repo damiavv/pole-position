@@ -3,6 +3,8 @@
 // is a what-if tool: an extra race after the last race in the data, with the
 // same line-up. Drag drivers to set the qualifying order. What-if predictions
 // are not saved, so they never appear in Prediction history.
+// Two stages: 1) qualifying prediction from the line-up only
+// (POST /predict/qualifying/upcoming), 2) race prediction from the qualifying order.
 import 'package:flutter/material.dart';
 
 import '../../models/prediction.dart';
@@ -46,8 +48,10 @@ class _WhatIf extends StatefulWidget {
 
 class _WhatIfState extends State<_WhatIf> {
   late List<ResultRow> _order;
-  RacePrediction? _prediction;
+  QualifyingPrediction? _quali; // stage 1
+  RacePrediction? _prediction; // stage 2
   String? _error;
+  Future<void> Function()? _retry; // the request that failed
   bool _busy = false;
 
   @override
@@ -83,10 +87,46 @@ class _WhatIfState extends State<_WhatIf> {
       );
       setState(() => _prediction = p);
     } catch (e) {
-      setState(() => _error = '$e');
+      setState(() {
+        _error = '$e';
+        _retry = _predict;
+      });
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<void> _predictQualifying() async {
+    final s = AppScope.read(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final q = await s.api.predictQualifyingUpcoming(
+        season: widget.last.season,
+        round: widget.last.round + 1,
+        event: 'What-if race',
+        entries: [for (final e in _order) LineupEntry(driver: e.driver, driverName: e.driverName, team: e.team)],
+      );
+      setState(() => _quali = q);
+    } catch (e) {
+      setState(() {
+        _error = '$e';
+        _retry = _predictQualifying;
+      });
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Stage 1 -> stage 2: use the predicted qualifying order (by pole chance).
+  void _usePredictedOrder() {
+    final rank = {for (final d in _quali!.drivers) d.driver: d.rank};
+    setState(() {
+      _order.sort((a, b) => (rank[a.driver] ?? 99).compareTo(rank[b.driver] ?? 99));
+      _prediction = null;
+    });
   }
 
   void _move(int from, int to) {
@@ -100,6 +140,13 @@ class _WhatIfState extends State<_WhatIf> {
   @override
   Widget build(BuildContext context) {
     final p = _prediction;
+    final q = _quali;
+    final s = AppScope.of(context);
+    final buttonStyle = OutlinedButton.styleFrom(
+      foregroundColor: AppColors.blush,
+      side: const BorderSide(color: AppColors.blush),
+      shape: const StadiumBorder(),
+    );
     return PageScaffold(
       title: 'What-if grid',
       children: [
@@ -110,9 +157,60 @@ class _WhatIfState extends State<_WhatIf> {
         const Gap(Space.md),
         Text(
           'An extra race after ${widget.last.event} ${widget.last.season}, with the same line-up. '
-          'Drag drivers (or use the arrows) to set the qualifying order; the grid follows it. '
           'Form and points come from the ${widget.last.season} season. What-if results are not saved.',
           style: const TextStyle(color: AppColors.pink, fontSize: 12),
+        ),
+        const SectionHeading('Stage 1 · before qualifying', top: Space.lg),
+        const Text(
+          'Predict qualifying from the line-up only (recent qualifying, form and points).',
+          style: TextStyle(color: AppColors.pink, fontSize: 12),
+        ),
+        const Gap(Space.sm),
+        OutlinedButton.icon(
+          onPressed: _busy ? null : _predictQualifying,
+          style: buttonStyle,
+          icon: const Icon(Icons.timer_outlined),
+          label: const Text('Predict qualifying'),
+        ),
+        if (q != null && q.drivers.isNotEmpty) ...[
+          const Gap(Space.md),
+          Text(
+            'Most likely pole: ${q.drivers.first.driverName} (${pct(q.drivers.first.poleChance)}). '
+            'Pole is hard to predict; the top 10 is more reliable.',
+            style: const TextStyle(color: AppColors.blush, fontSize: 12, fontWeight: FontWeight.w600),
+          ),
+          const Gap(Space.sm),
+          BlushCard(
+            radius: Radii.large,
+            padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              const Padding(
+                padding: EdgeInsets.only(top: Space.sm),
+                child: Text('PREDICTED TOP 10 (TOP-10 CHANCE)',
+                    style: TextStyle(
+                        color: AppColors.mutedOnCard, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+              ),
+              for (final (i, d) in q.byTop10Chance.take(10).indexed)
+                ProbabilityBarRow(
+                  rank: i + 1,
+                  driver: d,
+                  value: d.top10Chance,
+                  highlight: d.driver == s.favouriteDriver,
+                ),
+            ]),
+          ),
+          const Gap(Space.sm),
+          OutlinedButton(
+            onPressed: _busy ? null : _usePredictedOrder,
+            style: buttonStyle,
+            child: const Text('Use predicted order as qualifying order'),
+          ),
+        ],
+        const SectionHeading('Stage 2 · after qualifying', top: Space.lg),
+        const Text(
+          'Drag drivers (or use the arrows) to set the qualifying order; the grid follows it. '
+          'Then predict the race winner and podium.',
+          style: TextStyle(color: AppColors.pink, fontSize: 12),
         ),
         const Gap(Space.md),
         Row(children: [
@@ -128,15 +226,11 @@ class _WhatIfState extends State<_WhatIf> {
           const Gap(Space.sm),
           OutlinedButton(
             onPressed: _busy ? null : () => setState(_reset),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.blush,
-              side: const BorderSide(color: AppColors.blush),
-              shape: const StadiumBorder(),
-            ),
+            style: buttonStyle,
             child: const Text('Reset'),
           ),
         ]),
-        if (_error != null) ...[const Gap(Space.md), ErrorView(message: _error!, onRetry: _predict)],
+        if (_error != null) ...[const Gap(Space.md), ErrorView(message: _error!, onRetry: _retry ?? _predict)],
         if (p != null) ...[
           const SectionHeading('Predicted chances', top: Space.lg),
           WinnerRanking(p: p),

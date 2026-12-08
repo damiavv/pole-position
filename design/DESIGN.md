@@ -237,9 +237,16 @@ Four tabs, as in the prototype: **Home, Analytics, Predictions, Profile**.
 
 **9. Prediction hub** (prototype `6.png`, changed)
 - Race carousel at the top, so the race is chosen once for all prediction screens.
-- Accordion sections: **Race outcome** (Race winner, Podium finish), **Probability visualization**, **Prediction insights**, **Prediction history**, **Upcoming race** (new).
-- **Removed for now**: "Pole position in qualifying" and "Top 10 position in qualifying". There are no models for these yet, so showing them would promise features that don't exist. They are planned as Feature 1 in the CLAUDE.md roadmap (shown before qualifying, as the first stage of a two-stage prediction).
+- Accordion sections: **Qualifying** (Pole position, Top 10 in qualifying; added 2026-12-08), **Race outcome** (Race winner, Podium finish), **Probability visualization**, **Prediction insights**, **Prediction history**, **What-if tool**.
+- **Two-stage prediction** (Feature 1, 2026-12-08): qualifying rows are labelled "Stage 1: predicted before qualifying", race rows "Stage 2: uses the qualifying result". The earlier removal of the prototype's qualifying rows is reversed now that the pole and top-10 models exist.
 - Endpoint: `/seasons/{season}/races`.
+
+**9a. Qualifying prediction** (Feature 1, new screen in the same style)
+- Same layout as the race prediction screens (carousel, disclaimer, unseen-season / in-sample note) plus a "Stage 1 · before qualifying" note. Race prediction screens show a matching "Stage 2 · after qualifying" note.
+- Segmented control **Pole | Top 10**. Pole: large card "Most likely pole" with the pole chance (adds up to 100%), ranked bars for the other drivers, note that pole is hard to predict. Top 10: drivers ordered by top-10 chance (0–100% scale), split into "Predicted top 10" and "Outside the predicted top 10".
+- For past races each row shows "Qualified PN", plus a result line (who took pole and their rank; how many of the predicted top 10 qualified in the top 10).
+- "How accurate is it?" card: 2025 test and unseen 2026 results vs the previous-race baseline, from `GET /model/info` → `qualifying`.
+- Endpoint: `GET /predict/qualifying/{season}/{round}`.
 
 **10. Race winner** (new screen in the same style)
 - Large card for the top driver: avatar, name, team, winner chance as a big number.
@@ -270,11 +277,10 @@ Four tabs, as in the prototype: **Home, Analytics, Predictions, Profile**.
 - Predictions are saved when they are made (before the race) and never recalculated with a newer model, so 2021–2025 races have no history. Empty state: "No saved predictions for this season yet. Predictions made before a race will appear here."
 - Endpoint: `GET /predictions/history/{season}`.
 
-**15. Upcoming race** (new)
-- Shown when qualifying results for the next race are available.
-- Shows the predicted ranking from `POST /predict/upcoming`.
-- Optional "What-if grid" mode: the user drags drivers into a different grid order and sees how the chances change. This suits Fantasy players. What-if requests use `save=false` so they do not appear in Prediction history.
-- Endpoint: `POST /predict/upcoming`. Where the qualifying results come from (entered by an admin, or loaded by the backend from FastF1) is still open.
+**15. Upcoming race** (new) → built as the **What-if grid**
+- There is no source of real upcoming qualifying results yet, so this is a clearly labelled what-if tool: an imaginary extra race after the last race in the data, with the same line-up. Nothing is saved (`save=false`).
+- **Stage 1 · before qualifying**: "Predict qualifying" sends the line-up only to `POST /predict/qualifying/upcoming` and shows the most likely pole sitter and the predicted top 10. "Use predicted order as qualifying order" copies the predicted order (by pole chance) into stage 2.
+- **Stage 2 · after qualifying**: the user drags drivers (or uses the arrows) to set the qualifying order and taps Predict (`POST /predict/upcoming`) to see winner chances and the most likely podium.
 
 #### Profile tab
 

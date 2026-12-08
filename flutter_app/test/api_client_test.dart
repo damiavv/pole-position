@@ -5,8 +5,11 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:pole_position/models/prediction.dart';
 import 'package:pole_position/models/race.dart';
 import 'package:pole_position/services/api_client.dart';
+
+import 'fake_backend.dart';
 
 http.Response jsonResponse(Object body, [int status = 200]) =>
     // Like FastAPI: UTF-8 bytes, content-type without a charset.
@@ -164,5 +167,55 @@ void main() {
     expect(h.races.single.backfilled, isTrue);
     expect(h.races.single.unseenSeason, isTrue);
     expect(h.races.single.podiumHits, 2);
+  });
+
+  test('qualifying prediction parses pole and top-10 chances and the real result', () async {
+    final api = FakeBackend().api;
+    final q = await api.predictQualifying(2026, 23);
+    expect(q.event, 'Abu Dhabi Grand Prix');
+    expect(q.unseenSeason, isTrue);
+    expect(q.drivers.length, 22);
+    expect(q.drivers.first.driver, 'NOR');
+    expect(q.drivers.first.poleChance, 0.1828);
+    expect(q.drivers.first.inputs.circuitAvgQuali, 3.6);
+    expect(q.drivers.fold<double>(0, (t, d) => t + d.poleChance), closeTo(1, 0.01));
+    expect(q.byTop10Chance.first.driver, 'ANT');
+    expect(q.hasResult, isTrue);
+
+    final info = await api.modelInfo();
+    expect(info.qualifying!.poleModel, 'Logistic Regression');
+    expect(info.qualifying!.test2025['pole']!.map((r) => r.correct), ['4 / 24', '5 / 24']);
+    expect(info.qualifying!.test2026['pole']!.first.isBaseline, isTrue);
+  });
+
+  test('upcoming qualifying sends only the line-up', () async {
+    late Map<String, dynamic> sent;
+    final api = ApiClient(
+      baseUrl: 'http://test',
+      client: MockClient((req) async {
+        expect(req.method, 'POST');
+        expect(req.url.path, '/predict/qualifying/upcoming');
+        sent = jsonDecode(req.body) as Map<String, dynamic>;
+        return jsonResponse({
+          'season': 2026, 'round': 24, 'event': 'What-if race', 'unseen_season': true,
+          'drivers': [
+            {'rank': 1, 'driver': 'ANT', 'driver_name': 'Kimi Antonelli', 'team': 'Mercedes',
+             'pole_chance': 0.6, 'top10_chance': 1.0, 'actual_qualifying_position': null, 'inputs': {}},
+            {'rank': 2, 'driver': 'VER', 'driver_name': 'Max Verstappen', 'team': 'Red Bull Racing',
+             'pole_chance': 0.4, 'top10_chance': 1.0, 'actual_qualifying_position': null, 'inputs': {}},
+          ],
+        });
+      }),
+    );
+    final q = await api.predictQualifyingUpcoming(season: 2026, round: 24, event: 'What-if race', entries: const [
+      LineupEntry(driver: 'ANT', driverName: 'Kimi Antonelli', team: 'Mercedes'),
+      LineupEntry(driver: 'VER', driverName: 'Max Verstappen', team: 'Red Bull Racing'),
+    ]);
+    expect(sent['entries'], [
+      {'driver': 'ANT', 'driver_name': 'Kimi Antonelli', 'team': 'Mercedes'},
+      {'driver': 'VER', 'driver_name': 'Max Verstappen', 'team': 'Red Bull Racing'},
+    ]);
+    expect(q.hasResult, isFalse);
+    expect(q.drivers.first.poleChance, 0.6);
   });
 }

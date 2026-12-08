@@ -30,6 +30,8 @@ PATHS = [
     "/predictions/history/2026",
     "/predictions/history/2025",
     "/model/info",
+    "/predict/qualifying/2026/23",
+    "/predict/qualifying/2025/24",
     "/standings/drivers/2026",
     "/standings/teams/2026",
 ]
