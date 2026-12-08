@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import '../models/fantasy.dart';
 import '../models/json.dart';
 import '../models/prediction.dart';
 import '../models/race.dart';
@@ -156,4 +157,26 @@ class ApiClient {
 
   Future<PredictionHistory> history(int season) async =>
       PredictionHistory.fromJson(await _get('/predictions/history/$season', cache: false) as Json);
+
+  // ---- Fantasy Mode (login token from AuthService.idToken) ----
+  Map<String, String> _auth(String token) => {'Authorization': 'Bearer $token'};
+
+  Future<FantasyRules> fantasyRules() async => FantasyRules.fromJson(await _get('/fantasy/rules') as Json);
+
+  Future<FantasySeason> fantasySeason(int season, String token) async =>
+      FantasySeason.fromJson(await _send(() => _client.get(_uri('/fantasy/$season'), headers: _auth(token))) as Json);
+
+  Future<FantasyRace> fantasyRace(int season, int round, String token) async => FantasyRace.fromJson(
+      await _send(() => _client.get(_uri('/fantasy/$season/$round'), headers: _auth(token))) as Json);
+
+  /// Saves the team. Replay races lock when saved.
+  Future<FantasyRace> saveFantasyTeam(int season, int round, String token,
+      {required List<String> drivers, required String constructor}) async {
+    final j = await _send(() => _client.put(
+          _uri('/fantasy/$season/$round/team'),
+          headers: {..._auth(token), 'Content-Type': 'application/json'},
+          body: jsonEncode({'drivers': drivers, 'constructor': constructor}),
+        ));
+    return FantasyRace.fromJson(j as Json);
+  }
 }

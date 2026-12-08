@@ -148,7 +148,7 @@ Material **rounded** icons (`Icons.*_rounded`), filled, matching the prototype's
 
 ### 1.7 Bottom navigation
 
-Four tabs, as in the prototype: **Home, Analytics, Predictions, Profile**.
+Four tabs in the prototype: **Home, Analytics, Predictions, Profile**. A fifth tab, **Fantasy** (star icon), was added for Feature 2 (2026-12-08), between Predictions and Profile.
 
 - Background `maroonDeep`, height 72 dp.
 - Icons 28 dp (the prototype's icons are about 43 dp, which takes too much space).
@@ -281,6 +281,29 @@ Four tabs, as in the prototype: **Home, Analytics, Predictions, Profile**.
 - There is no source of real upcoming qualifying results yet, so this is a clearly labelled what-if tool: an imaginary extra race after the last race in the data, with the same line-up. Nothing is saved (`save=false`).
 - **Stage 1 · before qualifying**: "Predict qualifying" sends the line-up only to `POST /predict/qualifying/upcoming` and shows the most likely pole sitter and the predicted top 10. "Use predicted order as qualifying order" copies the predicted order (by pole chance) into stage 2.
 - **Stage 2 · after qualifying**: the user drags drivers (or uses the arrows) to set the qualifying order and taps Predict (`POST /predict/upcoming`) to see winner chances and the most likely podium.
+
+#### Fantasy tab (Feature 2, added 2026-12-08)
+
+Name: always **"Fantasy Mode"** (never the official game's name). Single player: no leagues, friends, chat or leaderboards; the user plays against the **suggested team**. Login: Firebase Auth (email + password) only; all data is in the backend database.
+
+**18. Fantasy hub**
+- Signed out: intro card (what Fantasy Mode is, beginner help), **Sign in** / **Create account** buttons, "How it works" row. If Firebase is not set up: a banner says login is not set up, and the rest of the app works as before.
+- Signed in: "Signed in as …" + Sign out, **Season total** card (points, races scored, suggested teams' total and the difference), "How it works", then one card per race (latest first): event, "Round N · Replay/Live", status on the right ("Pick team", "Team saved", "Locked", "Missed", or "N pts" + "suggested N pts").
+- Endpoints: `GET /fantasy/rules` (seasons), `GET /fantasy/{season}`.
+
+**19. Fantasy race (pick team / result)**
+- Header: event, round, mode banner. **Replay** = race already happened: the result stays hidden until saving, and saving locks the team (a confirm dialog explains this). **Live** = picks can change until the race start time (shown in local time). Note on the prediction stage (after qualifying = uses the grid; before qualifying = qualifying model, no places gained).
+- Budget card: "$X of $100M", progress bar (red when over budget), "Drivers n/5 · Constructor n/1 · Predicted N pts", **Suggested team** button (fills the best predicted team within budget) and Clear; the suggested team is also written out.
+- **Drivers** list (predicted order) then **Constructor** list. Each row: avatar/badge, name, team, **one-line reason** (e.g. "Qualified P2, good recent form, won the last race."), price and predicted points, check icon; selected rows use `blushSelected`. A 6th driver shows a SnackBar.
+- Sticky bottom bar: hint ("Pick 2 more drivers and a constructor", "Over budget by $3M") and Save button ("Save and lock team" for replay).
+- Locked: **Your points** card (total, drivers + constructor, predicted, comparison with the suggested team), team rows with "P5 → P2 · 18 for the finish + 3 gained", constructor = both drivers, suggested team card (predicted vs real points). Locked without result: "Points appear after the race result is added".
+- Endpoints: `GET /fantasy/{season}/{round}`, `PUT /fantasy/{season}/{round}/team`.
+
+**20. How it works** (scoring guide): cards for team/budget, prices, scoring (with the P1–P10 points chips and a worked example), locking, predicted points and the suggested team; banner "not the official F1 game, no money or prizes". Endpoint: `GET /fantasy/rules`.
+
+**21. Sign in / Create account**: email + password fields, error text in plain words, "Forgot password?" (reset email), switch between sign in and create account. Light-coloured text buttons (they sit on the maroon background).
+
+Profile (screen 16) has an **Account (Fantasy Mode)** card at the top: email or "Not signed in" with Sign in / Sign out.
 
 #### Profile tab
 
@@ -433,7 +456,7 @@ ThemeData buildAppTheme() {
 | `SegmentedTabs` | Pill segmented control (Winner/Podium, Drivers/Teams, Qualifying/Race) | Several |
 | `DisclaimerBanner` | Small `blush` banner with info icon and text | Prediction screens, Prediction history |
 | `LoadingView` / `ErrorView` / `EmptyView` | Standard states | All data screens |
-| `AppBottomNav` | `NavigationBar` with the 4 tabs, one navigation stack per tab | App shell |
+| `AppBottomNav` | `NavigationBar` with the 5 tabs (4 + Fantasy), one navigation stack per tab | App shell |
 
 ### 3.5 Build order (suggested)
 

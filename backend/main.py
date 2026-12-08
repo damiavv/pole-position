@@ -17,22 +17,26 @@
 #   POST /predict/upcoming are saved with source "before_race".
 # Feature 1 (qualifying): pole and top-10 predictions made BEFORE qualifying
 #   (GET /predict/qualifying/{season}/{round}, POST /predict/qualifying/upcoming).
+# Feature 2 (Fantasy Mode): single-player fantasy game with Firebase login (/fantasy/...).
 
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
+import fantasy
+from auth import current_user
 from database import Base, SessionLocal, engine
 from features import build_features, build_quali_features
-from models import Prediction, PredictionEntry, RaceResult
+from models import FantasyTeam, Prediction, PredictionEntry, RaceResult, RaceSchedule, RaceScore, TeamPick
 
 # Create any missing tables (e.g. predictions); existing tables and data are not changed
 Base.metadata.create_all(engine)
@@ -81,11 +85,12 @@ app = FastAPI(title="Pole Position API")
 
 # CORS: allow the Flutter app to call this API.
 # "*" (any origin) is fine during development; restrict it before deployment.
-# GET for reading; POST for sending qualifying results to /predict/upcoming.
+# GET for reading; POST for sending qualifying results to /predict/upcoming;
+# PUT for saving a Fantasy Mode team (with the login token in the Authorization header).
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PUT"],
     allow_headers=["*"],
 )
 
@@ -907,3 +912,346 @@ def prediction_history(season: int):
                  "use only information available before each race (earlier results, qualifying and grid); "
                  "'backfilled' ones were generated after the race from that pre-race information."),
     }
+
+
+# ---------- Feature 2: Fantasy Mode ----------
+# Single player: pick 5 drivers + 1 constructor within the budget for a race, see predicted
+# points from the models, get scored after the real race. Rules and formulas are in fantasy.py.
+# Only seasons the models never saw in training (2026 onwards) are playable, so the predicted
+# points are a fair estimate.
+#   - "replay" races: already in the database with results; the results stay hidden until the
+#     team is saved, and saving locks the team (one try per race).
+#   - "live" race: the next race in race_schedule that is not in the database yet; picks can be
+#     changed until the race start time and are scored once the results are added.
+
+
+def now_utc():
+    return datetime.now(timezone.utc)
+
+
+def as_utc(dt):
+    """SQLite drops the timezone; all stored times are UTC."""
+    if dt is None:
+        return None
+    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt
+
+
+def load_schedule():
+    with SessionLocal() as session:
+        rows = session.execute(select(RaceSchedule)).scalars().all()
+        return {(r.season, r.round): (r.event, as_utc(r.start_time)) for r in rows}
+
+
+def fantasy_seasons():
+    db_seasons = {int(s) for s in raw_df["season"].unique()}
+    sched = {s for s, _ in load_schedule()}
+    return sorted(s for s in db_seasons | sched if s not in TRAINED_SEASONS)
+
+
+def live_race(season):
+    """The next race of a season that is in the schedule but not in the database yet (or None)."""
+    done = sorted(int(r) for r in raw_df.loc[raw_df["season"] == season, "round"].unique())
+    next_round = (done[-1] + 1) if done else 1
+    if done != list(range(1, next_round)):
+        return None
+    entry = load_schedule().get((season, next_round))
+    if entry is None:
+        return None
+    return {"round": next_round, "event": entry[0], "start_time": entry[1]}
+
+
+def race_in_db(season, round_number):
+    return bool(((raw_df["season"] == season) & (raw_df["round"] == round_number)).any())
+
+
+def previous_season_points(season):
+    prev = raw_df[raw_df["season"] == season - 1]
+    return prev.groupby("driver")["race_points"].sum().to_dict(), prev.groupby("team")["race_points"].sum().to_dict()
+
+
+@lru_cache(maxsize=256)
+def fantasy_market(season, round_number):
+    """Prices, predicted points, reasons and the suggested team for one race (no results).
+    Cached: it only depends on data that is fixed once the server has started."""
+    if race_in_db(season, round_number):
+        mode = "replay"
+        race = features_df[(features_df["season"] == season) & (features_df["round"] == round_number)]
+        event = race["event"].iloc[0]
+        preds = rank_drivers(race)
+        order = sorted(preds, key=lambda d: (-d["podium_chance"], -d["winner_chance"], d["driver"]))
+        stage = "after_qualifying"
+    else:
+        live = live_race(season)
+        if live is None or live["round"] != round_number:
+            raise HTTPException(status_code=404, detail=f"Season {season}, round {round_number} is not open in Fantasy Mode")
+        mode, event = "live", live["event"]
+        # Line-up of the latest race in the database (the real line-up is not known in advance)
+        last = raw_df[raw_df["season"] == raw_df["season"].max()]
+        last = last[last["round"] == last["round"].max()]
+        new_rows = last[["driver", "driver_name", "team"]].assign(
+            season=season, round=round_number, event=event, grid_position=np.nan, race_position=np.nan,
+            race_points=np.nan, winner=np.nan, podium=np.nan, qualifying_position=np.nan)
+        combined = build_quali_features(pd.concat([raw_df, new_rows], ignore_index=True))
+        race = combined[(combined["season"] == season) & (combined["round"] == round_number)]
+        preds = rank_qualifying(race)
+        order = sorted(preds, key=lambda d: (-d["top10_chance"], -d["pole_chance"], d["driver"]))
+        stage = "before_qualifying"
+
+    # Points before this race (the price basis); before round 1, last season's points
+    if round_number == 1:
+        drv_pts, team_pts = previous_season_points(season)
+    else:
+        drv_pts = {d["driver"]: d["inputs"]["driver_points_before"] or 0 for d in preds}
+        team_pts = {d["team"]: d["inputs"]["constructor_points_before"] or 0 for d in preds}
+    teams_in_race = sorted({d["team"] for d in preds})
+    driver_leader = max([drv_pts.get(d["driver"], 0) for d in preds] + [0])
+    team_leader = max([team_pts.get(t, 0) for t in teams_in_race] + [0])
+
+    drivers = []
+    for place, d in enumerate(order, start=1):
+        grid = d["inputs"].get("grid_position") if stage == "after_qualifying" else None
+        drivers.append({
+            "driver": d["driver"],
+            "driver_name": d["driver_name"],
+            "team": d["team"],
+            "price": fantasy.price_for(drv_pts.get(d["driver"], 0), driver_leader),
+            "points_before": round(float(drv_pts.get(d["driver"], 0)), 1),
+            "predicted_place": place,
+            "predicted_points": fantasy.predicted_score(place, grid),
+            "reason": (fantasy.reason_after_qualifying(d["inputs"]) if stage == "after_qualifying"
+                       else fantasy.reason_before_qualifying(d["inputs"])),
+        })
+    constructors = []
+    for t in teams_in_race:
+        members = [d for d in drivers if d["team"] == t]
+        constructors.append({
+            "team": t,
+            "price": fantasy.price_for(team_pts.get(t, 0), team_leader),
+            "points_before": round(float(team_pts.get(t, 0)), 1),
+            "drivers": [d["driver"] for d in members],
+            "predicted_points": sum(d["predicted_points"] for d in members),
+        })
+    constructors.sort(key=lambda c: (-c["predicted_points"], c["team"]))
+    return {
+        "season": season,
+        "round": round_number,
+        "event": event,
+        "mode": mode,
+        "prediction_stage": stage,
+        "budget": fantasy.BUDGET,
+        "drivers": drivers,
+        "constructors": constructors,
+        "suggested_team": fantasy.suggest_team(drivers, constructors),
+    }
+
+
+def market_for(season, round_number):
+    if season not in fantasy_seasons():
+        raise HTTPException(status_code=404, detail=f"Fantasy Mode is not available for {season}")
+    return fantasy_market(season, round_number)
+
+
+def race_start(season, round_number):
+    entry = load_schedule().get((season, round_number))
+    return entry[1] if entry else None
+
+
+def actual_scores(season, round_number):
+    """Real fantasy points per driver, and each driver's team, for a race with results."""
+    race = raw_df[(raw_df["season"] == season) & (raw_df["round"] == round_number)]
+    field = len(race)
+    scores, teams = {}, {}
+    for r in race.itertuples():
+        sc = fantasy.driver_score(to_int(r.race_position), to_int(r.grid_position), field)
+        sc.update(finish=to_int(r.race_position), grid=to_int(r.grid_position))
+        scores[r.driver] = sc
+        teams[r.driver] = r.team
+    return scores, teams
+
+
+def score_team(drivers, constructor, scores, teams):
+    driver_pts = sum(scores.get(d, {"points": 0})["points"] for d in drivers)
+    cons_pts = sum(sc["points"] for d, sc in scores.items() if teams[d] == constructor)
+    return driver_pts, cons_pts
+
+
+def team_locked(team):
+    if team.mode == "replay":
+        return team.locked_at is not None
+    start = race_start(team.season, team.round)
+    return start is not None and now_utc() >= start
+
+
+def ensure_score(session, team):
+    """Store the team's real points once the race result is in the database (never recalculated)."""
+    if team.score is not None or not race_in_db(team.season, team.round) or not team_locked(team):
+        return team.score
+    scores, teams = actual_scores(team.season, team.round)
+    drivers = [p.code for p in team.picks if p.kind == "driver"]
+    constructor = next(p.code for p in team.picks if p.kind == "constructor")
+    d_pts, c_pts = score_team(drivers, constructor, scores, teams)
+    sugg = market_for(team.season, team.round)["suggested_team"]
+    s_pts = sum(score_team(sugg["drivers"], sugg["constructor"], scores, teams)) if sugg else 0
+    team.score = RaceScore(driver_points=d_pts, constructor_points=c_pts, total_points=d_pts + c_pts,
+                           suggested_points=s_pts, scored_at=now_utc())
+    session.commit()
+    return team.score
+
+
+def find_team(session, user_id, season, round_number):
+    return session.execute(
+        select(FantasyTeam).options(selectinload(FantasyTeam.picks), selectinload(FantasyTeam.score))
+        .where(FantasyTeam.user_id == user_id, FantasyTeam.season == season, FantasyTeam.round == round_number)
+    ).scalar_one_or_none()
+
+
+def team_status(team, market_open):
+    if team is None:
+        return "open" if market_open else "missed"
+    if team.score is not None:
+        return "scored"
+    return "locked" if team_locked(team) else "saved"
+
+
+def race_view(session, user, season, round_number):
+    """Everything the Fantasy race screen needs. Results only after the team is locked."""
+    market = market_for(season, round_number)
+    start = race_start(season, round_number)
+    market_open = market["mode"] == "replay" or start is None or now_utc() < start
+    team = find_team(session, user["id"], season, round_number)
+    if team is not None:
+        ensure_score(session, team)
+    view = dict(market, start_time=utc_iso(start) if start else None, open=market_open,
+                status=team_status(team, market_open), team=None, result=None)
+    if team is None:
+        return view
+    price = {d["driver"]: d for d in market["drivers"]}
+    drivers = [p.code for p in team.picks if p.kind == "driver"]
+    constructor = next(p.code for p in team.picks if p.kind == "constructor")
+    view["team"] = {
+        "drivers": drivers,
+        "constructor": constructor,
+        "budget_used": team.budget_used,
+        "predicted_points": sum(price[d]["predicted_points"] for d in drivers if d in price)
+        + next((c["predicted_points"] for c in market["constructors"] if c["team"] == constructor), 0),
+        "mode": team.mode,
+        "locked": team_locked(team),
+        "saved_at": utc_iso(as_utc(team.updated_at)),
+    }
+    if team.score is not None:
+        scores, teams = actual_scores(season, round_number)
+        sugg = market["suggested_team"]
+        view["result"] = {
+            "total_points": team.score.total_points,
+            "driver_points": team.score.driver_points,
+            "constructor_points": team.score.constructor_points,
+            "suggested_points": team.score.suggested_points,
+            "drivers": [
+                dict(driver=d, **scores.get(d, {"finish": None, "grid": None, "finish_points": 0,
+                                                "places_gained": 0, "points": 0}))
+                for d in drivers
+            ],
+            "suggested_team": sugg,
+        }
+    return view
+
+
+@app.get("/fantasy/rules")
+def fantasy_rules():
+    """Rules, price formula and scoring guide (no login needed)."""
+    return dict(fantasy.RULES, seasons=fantasy_seasons())
+
+
+@app.get("/fantasy/me")
+def fantasy_me(user: dict = Depends(current_user)):
+    return {"uid": user["uid"], "email": user["email"]}
+
+
+@app.get("/fantasy/{season}")
+def fantasy_season(season: int, user: dict = Depends(current_user)):
+    """The user's Fantasy season: one row per race (status, points, suggested team's points) and totals."""
+    if season not in fantasy_seasons():
+        raise HTTPException(status_code=404, detail=f"Fantasy Mode is not available for {season}")
+    races = (raw_df[raw_df["season"] == season][["round", "event"]].drop_duplicates()
+             .sort_values("round").itertuples(index=False))
+    rows = [{"round": int(r.round), "event": r.event, "mode": "replay", "start_time": None} for r in races]
+    live = live_race(season)
+    if live:
+        rows.append({"round": live["round"], "event": live["event"], "mode": "live",
+                     "start_time": utc_iso(live["start_time"])})
+    out, total, sugg_total, played = [], 0, 0, 0
+    with SessionLocal() as session:
+        for r in rows:
+            team = find_team(session, user["id"], season, r["round"])
+            if team is not None:
+                ensure_score(session, team)
+            start = race_start(season, r["round"])
+            market_open = r["mode"] == "replay" or start is None or now_utc() < start
+            score = team.score if team is not None else None
+            if score is not None:
+                total += score.total_points
+                sugg_total += score.suggested_points
+                played += 1
+            out.append(dict(r, status=team_status(team, market_open),
+                            points=score.total_points if score else None,
+                            suggested_points=score.suggested_points if score else None))
+    return {
+        "season": season,
+        "races": out,
+        "summary": {"races_scored": played, "total_points": total, "suggested_total_points": sugg_total},
+    }
+
+
+@app.get("/fantasy/{season}/{round_number}")
+def fantasy_race(season: int, round_number: int, user: dict = Depends(current_user)):
+    with SessionLocal() as session:
+        return race_view(session, user, season, round_number)
+
+
+class FantasyTeamIn(BaseModel):
+    drivers: list[str] = Field(min_length=fantasy.TEAM_DRIVERS, max_length=fantasy.TEAM_DRIVERS)
+    constructor: str
+
+
+@app.put("/fantasy/{season}/{round_number}/team")
+def save_fantasy_team(season: int, round_number: int, team_in: FantasyTeamIn, user: dict = Depends(current_user)):
+    """Save (or, for a live race before the start, change) the user's team.
+    Replay races lock when saved and are scored straight away."""
+    market = market_for(season, round_number)
+    codes = [c.strip().upper() for c in team_in.drivers]
+    if len(set(codes)) != len(codes):
+        raise HTTPException(status_code=400, detail="Pick 5 different drivers")
+    by_code = {d["driver"]: d for d in market["drivers"]}
+    unknown = [c for c in codes if c not in by_code]
+    if unknown:
+        raise HTTPException(status_code=400, detail=f"Not in this race: {', '.join(unknown)}")
+    con = next((c for c in market["constructors"] if c["team"].lower() == team_in.constructor.strip().lower()), None)
+    if con is None:
+        raise HTTPException(status_code=400, detail=f"Unknown constructor for this race: {team_in.constructor}")
+    cost = round(sum(by_code[c]["price"] for c in codes) + con["price"], 1)
+    if cost > market["budget"] + 1e-9:
+        raise HTTPException(status_code=400, detail=f"Team costs ${cost:g}M, over the ${market['budget']:g}M budget")
+
+    start = race_start(season, round_number)
+    now = now_utc()
+    if market["mode"] == "live" and start is not None and now >= start:
+        raise HTTPException(status_code=409, detail="Picks are locked: the race has started")
+    with SessionLocal() as session:
+        team = find_team(session, user["id"], season, round_number)
+        if team is not None and team_locked(team):
+            raise HTTPException(status_code=409, detail="Your team for this race is locked")
+        if team is None:
+            team = FantasyTeam(user_id=user["id"], season=season, round=round_number, mode=market["mode"],
+                               created_at=now)
+            session.add(team)
+        team.budget_used = cost
+        team.updated_at = now
+        team.picks = (
+            [TeamPick(kind="driver", code=c, price=by_code[c]["price"]) for c in codes]
+            + [TeamPick(kind="constructor", code=con["team"], price=con["price"])]
+        )
+        if market["mode"] == "replay":
+            team.locked_at = now
+        session.commit()
+        return race_view(session, user, season, round_number)
+

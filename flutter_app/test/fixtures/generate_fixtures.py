@@ -13,6 +13,7 @@ OUT = Path(__file__).resolve().parent
 tmp = Path(tempfile.mkdtemp()) / "fixtures.db"
 shutil.copy(ROOT / "data" / "pole_position.db", tmp)
 os.environ["DATABASE_URL"] = f"sqlite:///{tmp.as_posix()}"
+os.environ["FANTASY_DEV_AUTH"] = "1"  # Fantasy Mode test login ("dev:<name>"), temporary database only
 sys.path.insert(0, str(ROOT / "backend"))
 os.chdir(ROOT / "backend")
 
@@ -47,3 +48,22 @@ with TestClient(main.app) as client:
         assert r.status_code == 200, (p, r.status_code)
         (OUT / file_name(p)).write_text(json.dumps(r.json(), ensure_ascii=False, indent=1), encoding="utf-8")
         print("saved", file_name(p))
+
+    # Fantasy Mode (test user): open race market, save the suggested team (replay: locks and
+    # scores it), then the season summary with one scored race.
+    auth = {"Authorization": "Bearer dev:fixture"}
+    fan = [("/fantasy/rules", None)]
+    market = client.get("/fantasy/2026/23", headers=auth)
+    assert market.status_code == 200
+    (OUT / "fantasy_2026_23.json").write_text(json.dumps(market.json(), ensure_ascii=False, indent=1), encoding="utf-8")
+    sugg = market.json()["suggested_team"]
+    saved = client.put("/fantasy/2026/23/team", headers=auth,
+                       json={"drivers": sugg["drivers"], "constructor": sugg["constructor"]})
+    assert saved.status_code == 200
+    (OUT / "fantasy_2026_23_team.json").write_text(json.dumps(saved.json(), ensure_ascii=False, indent=1), encoding="utf-8")
+    for path in ["/fantasy/rules", "/fantasy/2026"]:
+        r = client.get(path, headers=auth)
+        assert r.status_code == 200, (path, r.status_code)
+        (OUT / file_name(path)).write_text(json.dumps(r.json(), ensure_ascii=False, indent=1), encoding="utf-8")
+    print("saved fantasy fixtures")
+

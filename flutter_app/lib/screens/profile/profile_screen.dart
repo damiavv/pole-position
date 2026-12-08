@@ -1,6 +1,5 @@
-// Screen 16: Profile (no login yet). Favourites and default season are stored
-// on the device with shared_preferences.
-// Later: "Sign in" (Firebase Auth) at the top when Fantasy Mode is built.
+// Screen 16: Profile. Favourites and default season are stored on the device with
+// shared_preferences. The account card (Fantasy Mode login, Firebase Auth) is at the top.
 import 'package:flutter/material.dart';
 
 import '../../config.dart';
@@ -11,6 +10,7 @@ import '../../theme/app_spacing.dart';
 import '../../widgets/accordion.dart' show ShortcutRow;
 import '../../widgets/avatars.dart';
 import '../../widgets/common.dart';
+import '../fantasy/sign_in_screen.dart';
 import '../nav.dart';
 import '../predictions/insights_screen.dart';
 import 'about_screen.dart';
@@ -25,6 +25,37 @@ class ProfileScreen extends StatelessWidget {
     return PageScaffold(
       title: 'Profile',
       children: [
+        ListenableBuilder(
+          listenable: s.auth,
+          builder: (context, _) => Padding(
+            padding: const EdgeInsets.only(bottom: Space.md),
+            child: BlushCard(
+              radius: Radii.large,
+              child: Row(children: [
+                const Icon(Icons.account_circle_rounded, color: AppColors.maroon, size: 32),
+                const Gap(Space.md),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    const Text('ACCOUNT (FANTASY MODE)',
+                        style: TextStyle(color: AppColors.mutedOnCard, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+                    Text(
+                      !s.auth.available ? 'Login not set up' : (s.auth.userLabel ?? 'Not signed in'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: AppColors.maroon, fontSize: 14, fontWeight: FontWeight.w600),
+                    ),
+                  ]),
+                ),
+                if (s.auth.available)
+                  TextButton(
+                    style: TextButton.styleFrom(foregroundColor: AppColors.maroon),
+                    onPressed: s.auth.signedIn ? s.auth.signOut : () => push(context, const SignInScreen()),
+                    child: Text(s.auth.signedIn ? 'Sign out' : 'Sign in'),
+                  ),
+              ]),
+            ),
+          ),
+        ),
         FutureView<(Standings, Standings)>(
           keys: [latest],
           load: () async => (await s.api.driverStandings(latest), await s.api.teamStandings(latest)),

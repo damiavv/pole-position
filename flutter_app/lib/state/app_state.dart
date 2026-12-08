@@ -5,10 +5,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/race.dart';
 import '../services/api_client.dart';
+import '../services/auth_service.dart';
 
 class AppState extends ChangeNotifier {
-  AppState(this.api);
+  AppState(this.api, {AuthService? auth}) : auth = auth ?? UnavailableAuthService();
   final ApiClient api;
+
+  /// Fantasy Mode login (Firebase, test login, or not set up).
+  final AuthService auth;
+
+  /// Login token for the Fantasy endpoints; throws when signed out.
+  Future<String> fantasyToken() async {
+    final t = await auth.idToken();
+    if (t == null) throw ApiException('Please sign in to use Fantasy Mode.');
+    return t;
+  }
 
   List<int> seasons = [];
   int? season;

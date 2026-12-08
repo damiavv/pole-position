@@ -1,0 +1,25 @@
+{
+ "budget": 100.0,
+ "team_drivers": 5,
+ "min_price": 5.0,
+ "max_price": 30.0,
+ "finish_points": {
+  "1": 25,
+  "2": 18,
+  "3": 15,
+  "4": 12,
+  "5": 10,
+  "6": 8,
+  "7": 6,
+  "8": 4,
+  "9": 2,
+  "10": 1
+ },
+ "price_rule": "Prices are fixed for each race and based on championship points before that race: $5M for no points, up to $30M for the leader (rounded to $0.5M). Before the first race of a season, last season's points are used.",
+ "scoring_rule": "After the race each driver scores points for the finishing position (25, 18, 15, 12, 10, 8, 6, 4, 2, 1 for P1 to P10) plus 1 point for every place gained from the starting grid. Lost places cost nothing. A driver who does not start scores 0. Your constructor scores the total of both of its drivers.",
+ "lock_rule": "Picks lock when the race starts. Replay races (races that already happened) lock as soon as you save your team; their results stay hidden until then.",
+ "prediction_rule": "Predicted points come from our prediction models: drivers are put in order of their predicted chances and each gets the points for that place. Before qualifying the qualifying model is used and places gained are not counted. Predictions are estimates, not guarantees.",
+ "seasons": [
+  2026
+ ]
+}

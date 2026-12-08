@@ -218,4 +218,21 @@ void main() {
     expect(q.hasResult, isFalse);
     expect(q.drivers.first.poleChance, 0.6);
   });
+
+  test('Fantasy requests send the login token and parse the race', () async {
+    final backend = FakeBackend();
+    final race = await backend.api.fantasyRace(2026, 23, 'dev:tester');
+    expect(backend.authHeaders.single, 'Bearer dev:tester');
+    expect(race.isReplay, isTrue);
+    expect(race.canEdit, isTrue);
+    expect(race.drivers.length, 22);
+    expect(race.suggested!.cost, 100);
+    expect(race.driverByCode('ANT')!.price, 30);
+    final saved = await backend.api
+        .saveFantasyTeam(2026, 23, 'dev:tester', drivers: race.suggested!.drivers, constructor: race.suggested!.constructor);
+    expect(saved.canEdit, isFalse);
+    expect(saved.result!.totalPoints, 67);
+    expect(saved.result!.drivers.length, 5);
+  });
 }
+

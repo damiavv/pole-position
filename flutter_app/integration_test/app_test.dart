@@ -7,11 +7,13 @@
 //              --target=integration_test/app_test.dart -d web-server
 //              --dart-define=API_BASE_URL=http://127.0.0.1:8001   (chromedriver on port 4444)
 //   Phone:   flutter test integration_test/app_test.dart --dart-define=API_BASE_URL=...
+// The Fantasy Mode test uses the local test login: start the backend with FANTASY_DEV_AUTH=1.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:pole_position/main.dart';
 import 'package:pole_position/services/api_client.dart';
+import 'package:pole_position/services/auth_service.dart';
 import 'package:pole_position/widgets/common.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -29,9 +31,9 @@ Future<void> settle(WidgetTester tester, {Finder? until}) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> startApp(WidgetTester tester) async {
+Future<void> startApp(WidgetTester tester, {AuthService? auth}) async {
   SharedPreferences.setMockInitialValues({});
-  await tester.pumpWidget(const PolePositionApp());
+  await tester.pumpWidget(PolePositionApp(auth: auth));
   await settle(tester, until: find.byType(NavigationBar));
 }
 
@@ -177,5 +179,36 @@ void main() {
 
     final savedAfter = (await server.history(season)).summary['races_predicted'];
     expect(savedAfter, savedBefore, reason: 'what-if predictions must not be saved');
+  });
+
+  testWidgets('Fantasy Mode: season, suggested team, save and lock, score = server', (tester) async {
+    // A new test user every run, so a reused database copy still starts empty for this user
+    final user = 'it${DateTime.now().millisecondsSinceEpoch}';
+    final token = 'dev:$user';
+    final season = (await server.fantasyRules()).seasons.last;
+    final races = (await server.fantasySeason(season, token)).races;
+    final round = races.last.round;
+    final market = await server.fantasyRace(season, round, token);
+
+    await startApp(tester, auth: DevAuthService(user, true));
+    await openTab(tester, 'Fantasy');
+    await settle(tester, until: find.text('SEASON TOTAL'));
+    expect(find.text('0 pts'), findsOneWidget);
+    await tapText(tester, races.last.event);
+    await settle(tester, until: find.text('Suggested team'));
+    expect(find.text('Drivers 0/5 · Constructor 0/1 · Predicted 0 pts'), findsOneWidget);
+
+    await tapVisible(tester, find.text('Suggested team'));
+    expect(find.text('Drivers 5/5 · Constructor 1/1 · Predicted ${market.suggested!.predictedPoints} pts'), findsOneWidget);
+    await tester.tap(find.text('Save and lock team'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Save and lock'));
+    await settle(tester, until: find.text('YOUR POINTS'));
+
+    final saved = await server.fantasyRace(season, round, token);
+    expect(saved.result, isNotNull);
+    expect(find.text('${saved.result!.totalPoints} pts'), findsWidgets);
+    expect(saved.team!.drivers.toSet(), market.suggested!.drivers.toSet());
+    expect((await server.fantasySeason(season, token)).totalPoints, saved.result!.totalPoints);
   });
 }

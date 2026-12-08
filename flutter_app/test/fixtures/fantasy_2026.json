@@ -1,0 +1,217 @@
+{
+ "season": 2026,
+ "races": [
+  {
+   "round": 1,
+   "event": "Australian Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 2,
+   "event": "Chinese Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 3,
+   "event": "Japanese Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 4,
+   "event": "Miami Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 5,
+   "event": "Canadian Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 6,
+   "event": "Monaco Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 7,
+   "event": "Barcelona Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 8,
+   "event": "Austrian Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 9,
+   "event": "British Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 10,
+   "event": "Belgian Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 11,
+   "event": "Hungarian Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 12,
+   "event": "Dutch Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 13,
+   "event": "Italian Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 14,
+   "event": "Spanish Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 15,
+   "event": "Azerbaijan Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 16,
+   "event": "Bahrain Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 17,
+   "event": "Singapore Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 18,
+   "event": "United States Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 19,
+   "event": "Mexico City Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 20,
+   "event": "São Paulo Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 21,
+   "event": "Las Vegas Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 22,
+   "event": "Qatar Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "open",
+   "points": null,
+   "suggested_points": null
+  },
+  {
+   "round": 23,
+   "event": "Abu Dhabi Grand Prix",
+   "mode": "replay",
+   "start_time": null,
+   "status": "scored",
+   "points": 67,
+   "suggested_points": 67
+  }
+ ],
+ "summary": {
+  "races_scored": 1,
+  "total_points": 67,
+  "suggested_total_points": 67
+ }
+}
