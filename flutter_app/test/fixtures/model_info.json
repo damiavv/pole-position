@@ -1,0 +1,79 @@
+{
+ "winner_model": "Gradient Boosting",
+ "podium_model": "Logistic Regression",
+ "trained_seasons": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "features": [
+  "grid_position",
+  "qualifying_position",
+  "driver_points_before",
+  "constructor_points_before",
+  "previous_finish",
+  "recent_avg_finish",
+  "no_previous_finish",
+  "no_recent_history"
+ ],
+ "feature_importance_order": {
+  "winner": [
+   "qualifying_position",
+   "grid_position",
+   "recent_avg_finish",
+   "previous_finish",
+   "constructor_points_before",
+   "driver_points_before",
+   "no_recent_history",
+   "no_previous_finish"
+  ],
+  "podium": [
+   "qualifying_position",
+   "grid_position",
+   "recent_avg_finish",
+   "previous_finish",
+   "no_recent_history",
+   "no_previous_finish",
+   "driver_points_before",
+   "constructor_points_before"
+  ]
+ },
+ "test_2025": {
+  "winner": [
+   {
+    "model": "Grid-position baseline",
+    "metric": "top-1 winner hit rate",
+    "correct": "16 / 24",
+    "rate": 0.667,
+    "roc_auc": null
+   },
+   {
+    "model": "Gradient Boosting",
+    "metric": "top-1 winner hit rate",
+    "correct": "13 / 24",
+    "rate": 0.542,
+    "roc_auc": 0.968
+   }
+  ],
+  "podium": [
+   {
+    "model": "Grid-position baseline",
+    "metric": "top-3 podium precision",
+    "correct": "54 / 72",
+    "rate": 0.75,
+    "roc_auc": null
+   },
+   {
+    "model": "Logistic Regression",
+    "metric": "top-3 podium precision",
+    "correct": "52 / 72",
+    "rate": 0.722,
+    "roc_auc": 0.938
+   }
+  ]
+ },
+ "test_note": "Test results come from models trained on 2021-2024 and tested on the 24 races of 2025. The deployed models were then retrained on 2021-2025 with the same settings.",
+ "disclaimer": "Predictions are estimates based on 2021-2025 results, not guarantees."
+}

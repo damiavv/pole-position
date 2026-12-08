@@ -48,6 +48,8 @@ class RaceCard extends StatelessWidget {
                             style: Theme.of(context).textTheme.titleSmall!.copyWith(fontSize: 13, height: 1.2)),
                         const Gap(2),
                         Text('Round ${race.round} · ${race.season}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11, fontWeight: FontWeight.w400)),
                       ],
                     ),

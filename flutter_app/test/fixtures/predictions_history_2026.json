@@ -1,0 +1,1003 @@
+{
+ "season": 2026,
+ "unseen_season": true,
+ "races": [
+  {
+   "round": 1,
+   "event": "Australian Grand Prix",
+   "predicted_at": "2026-12-07T13:35:47.185599+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "RUS",
+    "driver_name": "George Russell",
+    "winner_chance": 0.4898
+   },
+   "predicted_podium": [
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.405
+    },
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.3835
+    },
+    {
+     "driver": "HAD",
+     "driver_name": "Isack Hadjar",
+     "podium_chance": 0.3567
+    }
+   ],
+   "result": {
+    "actual_winner": "RUS",
+    "actual_podium": [
+     "ANT",
+     "LEC",
+     "RUS"
+    ],
+    "winner_correct": true,
+    "podium_hits": 2
+   }
+  },
+  {
+   "round": 2,
+   "event": "Chinese Grand Prix",
+   "predicted_at": "2026-12-07T13:35:47.283947+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "ANT",
+    "driver_name": "Andrea Kimi Antonelli",
+    "winner_chance": 0.4467
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.5493
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.5412
+    },
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.4768
+    }
+   ],
+   "result": {
+    "actual_winner": "ANT",
+    "actual_podium": [
+     "ANT",
+     "HAM",
+     "RUS"
+    ],
+    "winner_correct": true,
+    "podium_hits": 3
+   }
+  },
+  {
+   "round": 3,
+   "event": "Japanese Grand Prix",
+   "predicted_at": "2026-12-07T13:35:47.385064+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "ANT",
+    "driver_name": "Andrea Kimi Antonelli",
+    "winner_chance": 0.4246
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.6063
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.5867
+    },
+    {
+     "driver": "LEC",
+     "driver_name": "Charles Leclerc",
+     "podium_chance": 0.4926
+    }
+   ],
+   "result": {
+    "actual_winner": "ANT",
+    "actual_podium": [
+     "ANT",
+     "LEC",
+     "PIA"
+    ],
+    "winner_correct": true,
+    "podium_hits": 2
+   }
+  },
+  {
+   "round": 4,
+   "event": "Miami Grand Prix",
+   "predicted_at": "2026-12-07T13:35:47.472536+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "ANT",
+    "driver_name": "Andrea Kimi Antonelli",
+    "winner_chance": 0.4371
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.5289
+    },
+    {
+     "driver": "LEC",
+     "driver_name": "Charles Leclerc",
+     "podium_chance": 0.4706
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.4193
+    }
+   ],
+   "result": {
+    "actual_winner": "ANT",
+    "actual_podium": [
+     "ANT",
+     "NOR",
+     "PIA"
+    ],
+    "winner_correct": true,
+    "podium_hits": 1
+   }
+  },
+  {
+   "round": 5,
+   "event": "Canadian Grand Prix",
+   "predicted_at": "2026-12-07T13:35:47.568515+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "RUS",
+    "driver_name": "George Russell",
+    "winner_chance": 0.4788
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.5305
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.5245
+    },
+    {
+     "driver": "NOR",
+     "driver_name": "Lando Norris",
+     "podium_chance": 0.4333
+    }
+   ],
+   "result": {
+    "actual_winner": "ANT",
+    "actual_podium": [
+     "ANT",
+     "HAM",
+     "VER"
+    ],
+    "winner_correct": false,
+    "podium_hits": 1
+   }
+  },
+  {
+   "round": 6,
+   "event": "Monaco Grand Prix",
+   "predicted_at": "2026-12-07T13:35:47.672546+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "ANT",
+    "driver_name": "Andrea Kimi Antonelli",
+    "winner_chance": 0.6173
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.5472
+    },
+    {
+     "driver": "VER",
+     "driver_name": "Max Verstappen",
+     "podium_chance": 0.4885
+    },
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.4839
+    }
+   ],
+   "result": {
+    "actual_winner": "ANT",
+    "actual_podium": [
+     "ANT",
+     "HAD",
+     "HAM"
+    ],
+    "winner_correct": true,
+    "podium_hits": 2
+   }
+  },
+  {
+   "round": 7,
+   "event": "Barcelona Grand Prix",
+   "predicted_at": "2026-12-07T13:35:47.794391+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "RUS",
+    "driver_name": "George Russell",
+    "winner_chance": 0.3268
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.5611
+    },
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.5494
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.4696
+    }
+   ],
+   "result": {
+    "actual_winner": "HAM",
+    "actual_podium": [
+     "HAM",
+     "NOR",
+     "RUS"
+    ],
+    "winner_correct": false,
+    "podium_hits": 2
+   }
+  },
+  {
+   "round": 8,
+   "event": "Austrian Grand Prix",
+   "predicted_at": "2026-12-07T13:35:47.898422+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "HAM",
+    "driver_name": "Lewis Hamilton",
+    "winner_chance": 0.4055
+   },
+   "predicted_podium": [
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.4816
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.4688
+    },
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.3647
+    }
+   ],
+   "result": {
+    "actual_winner": "RUS",
+    "actual_podium": [
+     "ANT",
+     "RUS",
+     "VER"
+    ],
+    "winner_correct": false,
+    "podium_hits": 2
+   }
+  },
+  {
+   "round": 9,
+   "event": "British Grand Prix",
+   "predicted_at": "2026-12-07T13:35:48.000572+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "ANT",
+    "driver_name": "Andrea Kimi Antonelli",
+    "winner_chance": 0.4004
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4667
+    },
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.4377
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.4234
+    }
+   ],
+   "result": {
+    "actual_winner": "LEC",
+    "actual_podium": [
+     "HAM",
+     "LEC",
+     "RUS"
+    ],
+    "winner_correct": false,
+    "podium_hits": 2
+   }
+  },
+  {
+   "round": 10,
+   "event": "Belgian Grand Prix",
+   "predicted_at": "2026-12-07T13:35:48.109506+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "ANT",
+    "driver_name": "Andrea Kimi Antonelli",
+    "winner_chance": 0.4676
+   },
+   "predicted_podium": [
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.4581
+    },
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4164
+    },
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.3944
+    }
+   ],
+   "result": {
+    "actual_winner": "ANT",
+    "actual_podium": [
+     "ANT",
+     "LEC",
+     "VER"
+    ],
+    "winner_correct": true,
+    "podium_hits": 1
+   }
+  },
+  {
+   "round": 11,
+   "event": "Hungarian Grand Prix",
+   "predicted_at": "2026-12-07T13:35:48.208273+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "NOR",
+    "driver_name": "Lando Norris",
+    "winner_chance": 0.3519
+   },
+   "predicted_podium": [
+    {
+     "driver": "LEC",
+     "driver_name": "Charles Leclerc",
+     "podium_chance": 0.4397
+    },
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.4329
+    },
+    {
+     "driver": "NOR",
+     "driver_name": "Lando Norris",
+     "podium_chance": 0.4327
+    }
+   ],
+   "result": {
+    "actual_winner": "NOR",
+    "actual_podium": [
+     "ANT",
+     "NOR",
+     "VER"
+    ],
+    "winner_correct": true,
+    "podium_hits": 1
+   }
+  },
+  {
+   "round": 12,
+   "event": "Dutch Grand Prix",
+   "predicted_at": "2026-12-07T13:35:48.317824+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "NOR",
+    "driver_name": "Lando Norris",
+    "winner_chance": 0.493
+   },
+   "predicted_podium": [
+    {
+     "driver": "NOR",
+     "driver_name": "Lando Norris",
+     "podium_chance": 0.4611
+    },
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4423
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.4146
+    }
+   ],
+   "result": {
+    "actual_winner": "NOR",
+    "actual_podium": [
+     "ANT",
+     "NOR",
+     "RUS"
+    ],
+    "winner_correct": true,
+    "podium_hits": 3
+   }
+  },
+  {
+   "round": 13,
+   "event": "Italian Grand Prix",
+   "predicted_at": "2026-12-07T13:35:48.417035+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "GAS",
+    "driver_name": "Pierre Gasly",
+    "winner_chance": 0.412
+   },
+   "predicted_podium": [
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.4465
+    },
+    {
+     "driver": "LEC",
+     "driver_name": "Charles Leclerc",
+     "podium_chance": 0.4351
+    },
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.4208
+    }
+   ],
+   "result": {
+    "actual_winner": "ANT",
+    "actual_podium": [
+     "ANT",
+     "RUS",
+     "VER"
+    ],
+    "winner_correct": false,
+    "podium_hits": 1
+   }
+  },
+  {
+   "round": 14,
+   "event": "Spanish Grand Prix",
+   "predicted_at": "2026-12-07T13:35:48.517642+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "NOR",
+    "driver_name": "Lando Norris",
+    "winner_chance": 0.4681
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4802
+    },
+    {
+     "driver": "NOR",
+     "driver_name": "Lando Norris",
+     "podium_chance": 0.4722
+    },
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.4182
+    }
+   ],
+   "result": {
+    "actual_winner": "ANT",
+    "actual_podium": [
+     "ANT",
+     "NOR",
+     "VER"
+    ],
+    "winner_correct": false,
+    "podium_hits": 2
+   }
+  },
+  {
+   "round": 15,
+   "event": "Azerbaijan Grand Prix",
+   "predicted_at": "2026-12-07T13:35:48.621074+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "RUS",
+    "driver_name": "George Russell",
+    "winner_chance": 0.5376
+   },
+   "predicted_podium": [
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.4764
+    },
+    {
+     "driver": "LEC",
+     "driver_name": "Charles Leclerc",
+     "podium_chance": 0.4315
+    },
+    {
+     "driver": "NOR",
+     "driver_name": "Lando Norris",
+     "podium_chance": 0.4152
+    }
+   ],
+   "result": {
+    "actual_winner": "RUS",
+    "actual_podium": [
+     "HAD",
+     "RUS",
+     "VER"
+    ],
+    "winner_correct": true,
+    "podium_hits": 1
+   }
+  },
+  {
+   "round": 16,
+   "event": "Bahrain Grand Prix",
+   "predicted_at": "2026-12-07T13:35:48.749669+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "VER",
+    "driver_name": "Max Verstappen",
+    "winner_chance": 0.3643
+   },
+   "predicted_podium": [
+    {
+     "driver": "VER",
+     "driver_name": "Max Verstappen",
+     "podium_chance": 0.4569
+    },
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4468
+    },
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.4113
+    }
+   ],
+   "result": {
+    "actual_winner": "VER",
+    "actual_podium": [
+     "ANT",
+     "HAM",
+     "VER"
+    ],
+    "winner_correct": true,
+    "podium_hits": 3
+   }
+  },
+  {
+   "round": 17,
+   "event": "Singapore Grand Prix",
+   "predicted_at": "2026-12-07T13:35:48.856831+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "VER",
+    "driver_name": "Max Verstappen",
+    "winner_chance": 0.4601
+   },
+   "predicted_podium": [
+    {
+     "driver": "VER",
+     "driver_name": "Max Verstappen",
+     "podium_chance": 0.4951
+    },
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.483
+    },
+    {
+     "driver": "LEC",
+     "driver_name": "Charles Leclerc",
+     "podium_chance": 0.4774
+    }
+   ],
+   "result": {
+    "actual_winner": "VER",
+    "actual_podium": [
+     "ANT",
+     "LEC",
+     "VER"
+    ],
+    "winner_correct": true,
+    "podium_hits": 3
+   }
+  },
+  {
+   "round": 18,
+   "event": "United States Grand Prix",
+   "predicted_at": "2026-12-07T13:35:48.954814+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "ANT",
+    "driver_name": "Andrea Kimi Antonelli",
+    "winner_chance": 0.3483
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4421
+    },
+    {
+     "driver": "VER",
+     "driver_name": "Max Verstappen",
+     "podium_chance": 0.4334
+    },
+    {
+     "driver": "LEC",
+     "driver_name": "Charles Leclerc",
+     "podium_chance": 0.4066
+    }
+   ],
+   "result": {
+    "actual_winner": "ANT",
+    "actual_podium": [
+     "ANT",
+     "LEC",
+     "VER"
+    ],
+    "winner_correct": true,
+    "podium_hits": 3
+   }
+  },
+  {
+   "round": 19,
+   "event": "Mexico City Grand Prix",
+   "predicted_at": "2026-12-07T13:35:49.053087+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "HAM",
+    "driver_name": "Lewis Hamilton",
+    "winner_chance": 0.3044
+   },
+   "predicted_podium": [
+    {
+     "driver": "HAM",
+     "driver_name": "Lewis Hamilton",
+     "podium_chance": 0.4332
+    },
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4274
+    },
+    {
+     "driver": "LEC",
+     "driver_name": "Charles Leclerc",
+     "podium_chance": 0.4229
+    }
+   ],
+   "result": {
+    "actual_winner": "VER",
+    "actual_podium": [
+     "ANT",
+     "HAM",
+     "VER"
+    ],
+    "winner_correct": false,
+    "podium_hits": 2
+   }
+  },
+  {
+   "round": 20,
+   "event": "São Paulo Grand Prix",
+   "predicted_at": "2026-12-07T13:35:49.165298+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "NOR",
+    "driver_name": "Lando Norris",
+    "winner_chance": 0.3174
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4879
+    },
+    {
+     "driver": "NOR",
+     "driver_name": "Lando Norris",
+     "podium_chance": 0.4757
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.4401
+    }
+   ],
+   "result": {
+    "actual_winner": "NOR",
+    "actual_podium": [
+     "HAD",
+     "NOR",
+     "VER"
+    ],
+    "winner_correct": true,
+    "podium_hits": 1
+   }
+  },
+  {
+   "round": 21,
+   "event": "Las Vegas Grand Prix",
+   "predicted_at": "2026-12-07T13:35:49.270217+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "ANT",
+    "driver_name": "Andrea Kimi Antonelli",
+    "winner_chance": 0.3041
+   },
+   "predicted_podium": [
+    {
+     "driver": "VER",
+     "driver_name": "Max Verstappen",
+     "podium_chance": 0.4416
+    },
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4405
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.426
+    }
+   ],
+   "result": {
+    "actual_winner": "VER",
+    "actual_podium": [
+     "NOR",
+     "PIA",
+     "VER"
+    ],
+    "winner_correct": false,
+    "podium_hits": 1
+   }
+  },
+  {
+   "round": 22,
+   "event": "Qatar Grand Prix",
+   "predicted_at": "2026-12-07T13:35:49.378272+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "ANT",
+    "driver_name": "Andrea Kimi Antonelli",
+    "winner_chance": 0.25
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4287
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.4175
+    },
+    {
+     "driver": "NOR",
+     "driver_name": "Lando Norris",
+     "podium_chance": 0.4143
+    }
+   ],
+   "result": {
+    "actual_winner": "ANT",
+    "actual_podium": [
+     "ANT",
+     "PIA",
+     "RUS"
+    ],
+    "winner_correct": true,
+    "podium_hits": 2
+   }
+  },
+  {
+   "round": 23,
+   "event": "Abu Dhabi Grand Prix",
+   "predicted_at": "2026-12-07T13:35:49.476147+00:00",
+   "winner_model": "Gradient Boosting",
+   "podium_model": "Logistic Regression",
+   "trained_seasons": "2021-2025",
+   "source": "backfilled",
+   "unseen_season": true,
+   "times_predicted": 1,
+   "predicted_winner": {
+    "driver": "ANT",
+    "driver_name": "Andrea Kimi Antonelli",
+    "winner_chance": 0.3091
+   },
+   "predicted_podium": [
+    {
+     "driver": "ANT",
+     "driver_name": "Andrea Kimi Antonelli",
+     "podium_chance": 0.4107
+    },
+    {
+     "driver": "RUS",
+     "driver_name": "George Russell",
+     "podium_chance": 0.3961
+    },
+    {
+     "driver": "VER",
+     "driver_name": "Max Verstappen",
+     "podium_chance": 0.3902
+    }
+   ],
+   "result": {
+    "actual_winner": "VER",
+    "actual_podium": [
+     "ANT",
+     "PIA",
+     "VER"
+    ],
+    "winner_correct": false,
+    "podium_hits": 2
+   }
+  }
+ ],
+ "summary": {
+  "races_predicted": 23,
+  "races_with_result": 23,
+  "winner_correct": 14,
+  "podium_hits": 43,
+  "podium_possible": 69
+ },
+ "note": "Each prediction is stored once and never recalculated. Predictions for an unseen season use only information available before each race (earlier results, qualifying and grid); 'backfilled' ones were generated after the race from that pre-race information."
+}

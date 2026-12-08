@@ -1,0 +1,13 @@
+{
+ "season": 2025,
+ "unseen_season": false,
+ "races": [],
+ "summary": {
+  "races_predicted": 0,
+  "races_with_result": 0,
+  "winner_correct": 0,
+  "podium_hits": 0,
+  "podium_possible": 0
+ },
+ "note": "Each prediction is stored once and never recalculated. Predictions for an unseen season use only information available before each race (earlier results, qualifying and grid); 'backfilled' ones were generated after the race from that pre-race information."
+}

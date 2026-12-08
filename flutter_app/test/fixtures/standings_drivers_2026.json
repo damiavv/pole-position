@@ -1,0 +1,257 @@
+{
+ "season": 2026,
+ "after_round": 23,
+ "note": "Grand Prix points only. Sprint race points are not included in the dataset.",
+ "standings": [
+  {
+   "position": 1,
+   "driver": "ANT",
+   "driver_name": "Andrea Kimi Antonelli",
+   "team": "Mercedes",
+   "points": 411.0,
+   "wins": 10,
+   "podiums": 18,
+   "races": 23
+  },
+  {
+   "position": 2,
+   "driver": "VER",
+   "driver_name": "Max Verstappen",
+   "team": "Red Bull Racing",
+   "points": 321.0,
+   "wins": 5,
+   "podiums": 14,
+   "races": 23
+  },
+  {
+   "position": 3,
+   "driver": "RUS",
+   "driver_name": "George Russell",
+   "team": "Mercedes",
+   "points": 260.0,
+   "wins": 3,
+   "podiums": 9,
+   "races": 23
+  },
+  {
+   "position": 4,
+   "driver": "HAM",
+   "driver_name": "Lewis Hamilton",
+   "team": "Ferrari",
+   "points": 256.0,
+   "wins": 1,
+   "podiums": 7,
+   "races": 23
+  },
+  {
+   "position": 5,
+   "driver": "NOR",
+   "driver_name": "Lando Norris",
+   "team": "McLaren",
+   "points": 251.0,
+   "wins": 3,
+   "podiums": 7,
+   "races": 23
+  },
+  {
+   "position": 6,
+   "driver": "LEC",
+   "driver_name": "Charles Leclerc",
+   "team": "Ferrari",
+   "points": 228.0,
+   "wins": 1,
+   "podiums": 6,
+   "races": 23
+  },
+  {
+   "position": 7,
+   "driver": "PIA",
+   "driver_name": "Oscar Piastri",
+   "team": "McLaren",
+   "points": 179.0,
+   "wins": 0,
+   "podiums": 5,
+   "races": 23
+  },
+  {
+   "position": 8,
+   "driver": "HAD",
+   "driver_name": "Isack Hadjar",
+   "team": "Red Bull Racing",
+   "points": 130.0,
+   "wins": 0,
+   "podiums": 3,
+   "races": 20
+  },
+  {
+   "position": 9,
+   "driver": "LAW",
+   "driver_name": "Liam Lawson",
+   "team": "Racing Bulls",
+   "points": 84.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 10,
+   "driver": "GAS",
+   "driver_name": "Pierre Gasly",
+   "team": "Alpine",
+   "points": 52.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 11,
+   "driver": "LIN",
+   "driver_name": "Arvid Lindblad",
+   "team": "Racing Bulls",
+   "points": 37.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 12,
+   "driver": "COL",
+   "driver_name": "Franco Colapinto",
+   "team": "Alpine",
+   "points": 35.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 13,
+   "driver": "BEA",
+   "driver_name": "Oliver Bearman",
+   "team": "Haas F1 Team",
+   "points": 20.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 14,
+   "driver": "BOR",
+   "driver_name": "Gabriel Bortoleto",
+   "team": "Audi",
+   "points": 15.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 15,
+   "driver": "HUL",
+   "driver_name": "Nico Hülkenberg",
+   "team": "Audi",
+   "points": 12.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 16,
+   "driver": "SAI",
+   "driver_name": "Carlos Sainz",
+   "team": "Williams",
+   "points": 11.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 17,
+   "driver": "ALO",
+   "driver_name": "Fernando Alonso",
+   "team": "Aston Martin",
+   "points": 7.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 18,
+   "driver": "OCO",
+   "driver_name": "Esteban Ocon",
+   "team": "Haas F1 Team",
+   "points": 7.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 18
+  },
+  {
+   "position": 19,
+   "driver": "ALB",
+   "driver_name": "Alexander Albon",
+   "team": "Williams",
+   "points": 5.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 20,
+   "driver": "HIR",
+   "driver_name": "Ryo Hirakawa",
+   "team": "Haas F1 Team",
+   "points": 1.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 1
+  },
+  {
+   "position": 21,
+   "driver": "TSU",
+   "driver_name": "Yuki Tsunoda",
+   "team": "Racing Bulls",
+   "points": 1.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 3
+  },
+  {
+   "position": 22,
+   "driver": "BOT",
+   "driver_name": "Valtteri Bottas",
+   "team": "Cadillac F1 Team",
+   "points": 0.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 23,
+   "driver": "CAM",
+   "driver_name": "Rafael Camara",
+   "team": "Haas F1 Team",
+   "points": 0.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 4
+  },
+  {
+   "position": 24,
+   "driver": "PER",
+   "driver_name": "Sergio Pérez",
+   "team": "Cadillac F1 Team",
+   "points": 0.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  },
+  {
+   "position": 25,
+   "driver": "STR",
+   "driver_name": "Lance Stroll",
+   "team": "Aston Martin",
+   "points": 0.0,
+   "wins": 0,
+   "podiums": 0,
+   "races": 23
+  }
+ ]
+}
