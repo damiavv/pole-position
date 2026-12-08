@@ -60,3 +60,39 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     df['no_recent_history'] = df['recent_avg_finish'].isnull().astype(int)
 
     return df
+
+
+# ---------- Qualifying prediction (ml/qualifying_models.ipynb, section 5) ----------
+
+# The event name identifies the circuit for the circuit feature. In 2026 two names
+# changed: the Barcelona circuit hosts the "Barcelona Grand Prix", and the
+# "Spanish Grand Prix" moved to a new circuit in Madrid. 2021-2025 are unaffected.
+CIRCUIT_ALIASES = {
+    (2026, 'Barcelona Grand Prix'): 'Spanish Grand Prix',
+    (2026, 'Spanish Grand Prix'): 'Spanish Grand Prix (Madrid)',
+}
+
+
+def circuit_of(season, event):
+    return CIRCUIT_ALIASES.get((int(season), event), event)
+
+
+def build_quali_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Race features plus the pre-qualifying features: nothing from the same
+    qualifying session or race is used."""
+    df = build_features(df)
+    by_driver = df.groupby(['season', 'driver'])
+
+    # Qualifying history (same season)
+    df['previous_quali'] = by_driver['qualifying_position'].shift(1)
+    df['recent_avg_quali'] = by_driver['qualifying_position'].transform(
+        lambda x: x.shift(1).rolling(3, min_periods=1).mean())
+
+    # Driver's average qualifying position at the same circuit in EARLIER seasons
+    df['circuit'] = [circuit_of(s, e) for s, e in zip(df['season'], df['event'])]
+    df['circuit_avg_quali'] = (
+        df.groupby(['driver', 'circuit'])['qualifying_position']
+          .transform(lambda x: x.shift(1).expanding().mean())
+    )
+    df['no_circuit_history'] = df['circuit_avg_quali'].isnull().astype(int)
+    return df

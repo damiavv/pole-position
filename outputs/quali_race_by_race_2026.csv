@@ -1,0 +1,24 @@
+round,event,predicted,predicted chance,predicted driver qualified,actual pole,correct
+1,Australian Grand Prix,VER,0.094,,RUS,False
+2,Chinese Grand Prix,RUS,0.191,2.0,ANT,False
+3,Japanese Grand Prix,ANT,0.175,1.0,ANT,True
+4,Miami Grand Prix,ANT,0.221,1.0,ANT,True
+5,Canadian Grand Prix,ANT,0.203,2.0,RUS,False
+6,Monaco Grand Prix,LEC,0.155,4.0,ANT,False
+7,Barcelona Grand Prix,ANT,0.202,3.0,RUS,False
+8,Austrian Grand Prix,HAM,0.168,3.0,RUS,False
+9,British Grand Prix,HAM,0.168,3.0,ANT,False
+10,Belgian Grand Prix,HAM,0.168,6.0,ANT,False
+11,Hungarian Grand Prix,LEC,0.153,3.0,NOR,False
+12,Dutch Grand Prix,NOR,0.156,1.0,NOR,True
+13,Italian Grand Prix,NOR,0.168,9.0,GAS,False
+14,Spanish Grand Prix,ANT,0.141,2.0,NOR,False
+15,Azerbaijan Grand Prix,ANT,0.163,16.0,RUS,False
+16,Bahrain Grand Prix,LEC,0.173,5.0,VER,False
+17,Singapore Grand Prix,HAM,0.155,3.0,VER,False
+18,United States Grand Prix,VER,0.178,2.0,ANT,False
+19,Mexico City Grand Prix,VER,0.179,4.0,HAM,False
+20,São Paulo Grand Prix,ANT,0.166,3.0,NOR,False
+21,Las Vegas Grand Prix,RUS,0.185,3.0,ANT,False
+22,Qatar Grand Prix,ANT,0.191,2.0,RUS,False
+23,Abu Dhabi Grand Prix,NOR,0.183,7.0,HAD,False
