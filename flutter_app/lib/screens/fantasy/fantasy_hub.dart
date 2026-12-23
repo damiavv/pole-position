@@ -59,7 +59,7 @@ class _SignedOut extends StatelessWidget {
                 'Pick 5 drivers and 1 team within a \$100M budget, then score points from the real race. '
                 'New to fantasy games? Each driver shows the points our prediction models expect and a '
                 'one-line reason, and "Suggested team" builds the best predicted team for you.',
-                style: TextStyle(color: AppColors.maroon, fontSize: 13, height: 1.35),
+                style: TextStyle(color: AppColors.textPrimary, fontSize: 13, height: 1.35),
               ),
             ],
           ),
@@ -71,8 +71,8 @@ class _SignedOut extends StatelessWidget {
           OutlinedButton(
             onPressed: () => push(context, const SignInScreen(createAccount: true)),
             style: OutlinedButton.styleFrom(
-              foregroundColor: AppColors.blush,
-              side: const BorderSide(color: AppColors.blush),
+              foregroundColor: AppColors.textPrimary,
+              side: const BorderSide(color: AppColors.textPrimary),
               shape: const StadiumBorder(),
             ),
             child: const Text('Create account'),
@@ -126,11 +126,11 @@ class _SeasonViewState extends State<_SeasonView> {
                 'Signed in as ${s.auth.userLabel}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppColors.pink, fontSize: 12),
+                style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
             ),
             TextButton(
-              style: TextButton.styleFrom(foregroundColor: AppColors.blush),
+              style: TextButton.styleFrom(foregroundColor: AppColors.textPrimary),
               onPressed: s.auth.signOut,
               child: const Text('Sign out'),
             ),
@@ -153,7 +153,7 @@ class _SeasonViewState extends State<_SeasonView> {
               const Text(
                 'Replay races already happened: pick a team as if before the race. The result stays hidden '
                 'until you save, and saving locks the team.',
-                style: TextStyle(color: AppColors.pink, fontSize: 12),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
               const Gap(Space.md),
               for (final r in fs.races.reversed) _RaceRow(race: r, onTap: () => _open(r.round)),
@@ -178,18 +178,18 @@ class _SummaryCard extends StatelessWidget {
         children: [
           const Text(
             'SEASON TOTAL',
-            style: TextStyle(color: AppColors.mutedOnCard, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1),
           ),
           Text(
             '${fs.totalPoints} pts',
-            style: const TextStyle(color: AppColors.maroon, fontSize: 32, fontWeight: FontWeight.w700),
+            style: const TextStyle(color: AppColors.textPrimary, fontSize: 32, fontWeight: FontWeight.w700),
           ),
           Text(
             fs.racesScored == 0
                 ? 'No races scored yet. Pick a team for a race below.'
                 : '${fs.racesScored} race${fs.racesScored == 1 ? '' : 's'} scored · suggested teams: ${fs.suggestedTotalPoints} pts '
                       '(${diff >= 0 ? '+' : ''}$diff for you)',
-            style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12),
+            style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
         ],
       ),
@@ -229,21 +229,21 @@ class _RaceRow extends StatelessWidget {
                 children: [
                   Text(
                     race.event,
-                    style: const TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w700, fontSize: 14),
+                    style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 14),
                   ),
-                  Text(sub, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12)),
+                  Text(sub, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                 ],
               ),
             ),
             Text(
               label,
               style: TextStyle(
-                color: strong ? AppColors.maroon : AppColors.mutedOnCard,
+                color: strong ? AppColors.textPrimary : AppColors.textSecondary,
                 fontWeight: strong ? FontWeight.w700 : FontWeight.w500,
                 fontSize: 13,
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.maroon),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.textPrimary),
           ],
         ),
       ),

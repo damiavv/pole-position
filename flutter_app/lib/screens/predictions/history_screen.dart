@@ -56,7 +56,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               ]),
               const Gap(Space.md),
               for (final r in h.races) Padding(padding: const EdgeInsets.only(bottom: Space.md), child: _HistoryCard(r: r)),
-              Text(h.note, style: const TextStyle(color: AppColors.pink, fontSize: 12)),
+              Text(h.note, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             ]);
           },
         ),
@@ -79,7 +79,7 @@ class _UnseenBanner extends StatelessWidget {
             'The models were trained on 2021–2025 and never saw $season races. Each prediction uses only '
             'information available before the race: earlier results, qualifying and the starting grid. '
             'It was stored once and is never recalculated.',
-            style: const TextStyle(color: AppColors.maroon, fontSize: 13),
+            style: const TextStyle(color: AppColors.textPrimary, fontSize: 13),
           ),
         ]),
       );
@@ -90,9 +90,9 @@ class _Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-        decoration: BoxDecoration(color: AppColors.coral, borderRadius: BorderRadius.circular(999)),
+        decoration: BoxDecoration(color: AppColors.primaryStrong, borderRadius: BorderRadius.circular(999)),
         child: const Text('UNSEEN SEASON',
-            style: TextStyle(color: AppColors.maroon, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+            style: TextStyle(color: AppColors.textPrimary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
       );
 }
 
@@ -116,7 +116,7 @@ class _HistoryCard extends StatelessWidget {
           Expanded(child: Text('R${r.round} · ${r.event.toUpperCase()}', style: Theme.of(context).textTheme.titleSmall)),
           if (r.unseenSeason) const _Badge(),
         ]),
-        Text(when, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11)),
+        Text(when, style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
         const Gap(Space.sm),
         _line('Predicted winner', '${r.winnerDriver} (${pct(r.winnerChance)})', r.winnerCorrect),
         _line('Predicted podium', r.podium.join(', '), null,
@@ -124,9 +124,9 @@ class _HistoryCard extends StatelessWidget {
         const Gap(Space.xs),
         if (r.hasResult)
           Text('Result: ${r.actualWinner ?? '–'} won · podium ${r.actualPodium.join(', ')}',
-              style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12))
+              style: const TextStyle(color: AppColors.textSecondary, fontSize: 12))
         else
-          const Text('Awaiting result', style: TextStyle(color: AppColors.mutedOnCard, fontSize: 12, fontStyle: FontStyle.italic)),
+          const Text('Awaiting result', style: TextStyle(color: AppColors.textSecondary, fontSize: 12, fontStyle: FontStyle.italic)),
       ]),
     );
   }
@@ -134,17 +134,17 @@ class _HistoryCard extends StatelessWidget {
   Widget _line(String label, String value, bool? correct, {String? trailing}) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Row(children: [
-          SizedBox(width: 130, child: Text(label, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 13))),
+          SizedBox(width: 130, child: Text(label, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13))),
           Expanded(
-            child: Text(value, style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w700)),
+            child: Text(value, style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700)),
           ),
           if (correct != null)
             Icon(correct ? Icons.check_circle_rounded : Icons.cancel_rounded,
-                color: correct ? const Color(0xFF1E7B34) : AppColors.headerRed,
+                color: correct ? AppColors.success : AppColors.primaryText,
                 size: 20,
                 semanticLabel: correct ? 'correct' : 'wrong'),
           if (trailing != null)
-            Text(trailing, style: const TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w700)),
+            Text(trailing, style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
         ]),
       );
 }

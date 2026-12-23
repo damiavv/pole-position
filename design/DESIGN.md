@@ -1,466 +1,284 @@
-# Pole Position — Design
+# Pole Position — Design (v2)
 
-This document defines the visual design of the Pole Position Flutter app. It is based on the prototype screens in `design/1.png`–`design/8.png`. The prototype is the **visual direction, not a strict copy**: it is incomplete and uses placeholder data, so this document keeps its look and feel but fixes layout, readability and data problems.
+This document defines the interface of the Pole Position Flutter app. **Version 2 (2026-12-22)** follows the redesign brief in `design/DESIGN_v2_brief.md`: a user-centred, beginner-friendly "race-weekend broadcast" look. It replaces the first prototype's maroon-and-pink direction (`design/1.png`–`8.png`, now kept only as history).
 
-Prototype screens:
-
-| File | Screen |
-|---|---|
-| `1.png` | Home |
-| `2.png` | Analytics hub (Driver Statistics expanded) |
-| `3.png` | Driver Statistics (driver details) |
-| `4.png` | Team Statistics (team details) |
-| `5.png` | Race Results |
-| `6.png` | Prediction hub (Race Outcome expanded) |
-| `7.png` | Podium Finish |
-| `8.png` | Probability Visualization |
-
-Measurements below are converted from the 1080 px wide prototype to Flutter logical pixels (dp), assuming a 360 dp wide phone (1 dp ≈ 3 px), then rounded to a 4 dp grid.
+**Only the interface changes.** The features, the data and the backend API stay the same. Every screen below lists the endpoints it uses; all of them already exist. Where the brief asks for something the data does not have, section 9 says what the app shows instead.
 
 ---
 
-## 1. Theme
+## 1. Users and principles
 
-### 1.1 Look and feel
+Design for the **new fan first**, and let the other two personas go deeper through "Show details", filters and comparisons.
 
-- A dark **maroon** background with **light blush-pink** rounded cards on top of it.
-- Bold, **uppercase, widely letter-spaced** titles in pale pink or white.
-- **Coral** as the single accent colour (active navigation, podium blocks, chart highlights).
-- Big, friendly, rounded shapes (accordions, cards) and simple filled icons.
+| Persona | Needs |
+|---|---|
+| **New fan** (recent viewer, doesn't know "pole", "DNF", "constructor") | Plain language, help on demand, one clear answer per screen |
+| **Fantasy / prediction player** | Who's likely to do well this weekend and why; quick comparisons |
+| **Stats fan** | Detailed stats, charts, filters, season comparisons |
 
-### 1.2 Colour palette
+Principles (from the brief):
+1. **One question per screen.** The screen or card title is the question it answers ("Who will win this race?").
+2. **Simple first, details on tap.** The answer at a glance; tables and extra charts behind "Show details".
+3. **Plain language with built-in help.** Every beginner term has a small "?" that opens a one-sentence explanation (glossary, section 7).
+4. **No hidden navigation.** No accordion menus. Options are shown directly as cards, tabs, chips or segmented switches.
+5. **Honest predictions.** Always chances (never certainties), a plain-words reason and the model's track record.
+6. **Accessible.** Text contrast ≥ 4.5:1, touch targets ≥ 48 dp, works with larger system text, and colour is never the only signal (team colour always comes with the driver code or team short name).
 
-Hex codes were sampled from the prototype images. "Proposed" marks a change for readability or consistency.
+---
 
-| Token | Hex | Use | Source |
-|---|---|---|---|
-| `maroon` | `#552828` | App background; text on pink cards | prototype |
-| `maroonDeep` | `#451F1F` | Bottom navigation bar background, pressed states on maroon | proposed (slightly darker than background, to separate the nav bar) |
-| `blush` | `#FFD4D4` | Cards, accordions, race cards, segmented control; page titles on maroon | prototype |
-| `blushSelected` | `#D5B8B8` | Selected segment, pressed card | prototype |
-| `pink` | `#FFBDBD` | "POSITION" in the logo, inactive nav icons | prototype |
-| `coral` | `#FF6262` | Accent: active nav icon, podium blocks, highlighted bars, buttons | prototype |
-| `logoRed` | `#FF0000` | "POLE" in the logo **only** | prototype |
-| `headerRed` | `#C8102E` | Column headers inside pink tables (bold, large only) | prototype |
-| `white` | `#FFFFFF` | Section headings and driver/team names on maroon | prototype |
-| `mutedOnCard` | `#6B5050` | Secondary text on pink cards (list items, dates, circuit names) | **proposed**: the prototype's `#806A6A` is only 3.7:1 on `#FFD4D4`; `#6B5050` is 5.4:1 |
-| `divider` | `#E5BFBF` | Dividers between list rows inside cards | prototype (`#E2BCBC`–`#EAC6C6`) |
-| `selectedBorder` | `#B09494` | Border of the selected race card | prototype |
-| `chartSurface` | `#FFF0F0` | Background of chart cards | **proposed**: replaces the prototype's grey `#E6E7E7`, which does not match the palette |
-| `chartLine` | `#E12B91` | Single-series line charts (points + line) | prototype |
-| `chartBar` | `#552828` | Single-series bar charts | **proposed**: replaces the prototype's black bars |
+## 2. Theme: "race-weekend broadcast"
+
+Inspired by TV timing graphics (timing tower, position boxes, team-colour stripes), **without** official F1 branding, logos or fonts.
+
+### 2.1 Colours (dark theme)
+
+| Token | Hex | Use |
+|---|---|---|
+| `background` | `#121218` | App background (carbon black) |
+| `surface` | `#1E1E28` | Cards, bottom navigation bar |
+| `surfaceRaised` | `#2A2A36` | Selected card, bottom sheet, empty bar track, skeleton shapes |
+| `primary` | `#E63946` | Racing red: chance bars, selected tab, highlights, icons |
+| `primaryStrong` | `#DC3341` | Red **fills with white text** (buttons, P1–P3 position boxes) — see contrast |
+| `primaryText` | `#FF5A66` | Red **text** on dark backgrounds (links, "Favourite" label) |
+| `onPrimary` | `#FFFFFF` | Text on red |
+| `textPrimary` | `#F5F5F7` | Main text |
+| `textSecondary` | `#A0A0B0` | Labels, dates, captions |
+| `divider` | `#33333F` | Lines between rows (decorative only) |
+| `success` | `#2EC4B6` | Correct prediction, places gained |
+| `warning` | `#FFB703` | Places lost, "Outside chance" |
 
 **Contrast checks (WCAG ratio):**
 
-| Text / background | Ratio | Rule |
-|---|---|---|
-| `blush` on `maroon` | 9.1 | OK for all text |
-| `white` on `maroon` | 12.2 | OK for all text |
-| `maroon` on `blush` | 9.1 | OK for all text |
-| `mutedOnCard` on `blush` | 5.4 | OK for all text |
-| `coral` on `maroon` | 4.2 | Icons and large/bold text only |
-| `maroon` on `coral` | 4.2 | Large/bold text only (podium blocks) |
-| `white` on `coral` | 2.9 | **Avoid**: the prototype uses this on the podium blocks; use `maroon` instead |
-| `headerRed` on `blush` | 4.4 | Large/bold text only |
-| `logoRed` on `maroon` | 3.1 | Logo only (very large) |
-
-**Team colours (for multi-series charts).** These are approximations of team colours, darkened where needed so lines stay visible on the light `chartSurface`. Team names match the dataset exactly.
-
-| Team (dataset name) | Seasons | Hex |
-|---|---|---|
-| Red Bull Racing | 2021–2025 | `#3671C6` |
-| Ferrari | 2021–2025 | `#E8002D` |
-| Mercedes | 2021–2025 | `#00A19C` |
-| McLaren | 2021–2025 | `#FF8000` |
-| Aston Martin | 2021–2025 | `#229971` |
-| Alpine | 2021–2025 | `#0093CC` |
-| Williams | 2021–2025 | `#1868DB` |
-| Haas F1 Team | 2021–2025 | `#7D8285` |
-| AlphaTauri / RB / Racing Bulls | 2021–23 / 2024 / 2025 | `#2B4562` / `#6692FF` / `#6692FF` |
-| Alfa Romeo Racing / Alfa Romeo / Kick Sauber / Audi | 2021 / 2022–23 / 2024–25 / 2026 | `#B12039` / `#B12039` / `#01A10E` / `#9B1B30` |
-| Cadillac F1 Team | 2026 | `#3C3C3C` |
-
-Charts never rely on colour alone: lines also get a direct text label at the end (as in `4.png`), and teammates use a solid vs dashed line.
-
-### 1.3 Fonts
-
-The prototype uses **Poppins** throughout (except the results table in `5.png`, which is a pasted Arial table; that is replaced). Load it with the `google_fonts` package.
-
-| Style | Size / weight | Letter spacing | Case | Colour | Example |
-|---|---|---|---|---|---|
-| Logo | 30 sp, Bold 700 | 3 | Upper | `logoRed` + `pink` | POLEPOSITION |
-| Page title | 28 sp, Bold 700 | 4 | Upper | `blush` | ANALYTICS |
-| Section heading | 18 sp, Bold 700 | 3 | Upper | `white` | RACE, QUICK ACCESS |
-| Accordion title | 16 sp, Bold 700 | 0.5 | Upper | `maroon` | DRIVER STATISTICS |
-| List item | 15 sp, SemiBold 600 | 0.3 | Upper | `mutedOnCard` | MAX VERSTAPPEN |
-| Card title | 14 sp, Bold 700 | 0.3 | Upper | `maroon` | JAPANESE GP |
-| Body | 14 sp, Regular 400 | 0 | Sentence | `white` / `maroon` | Chart subtitles |
-| Caption | 12 sp, Light 300 | 0 | Sentence | `mutedOnCard` | Round 3 · 2025 |
-| Big number | 40 sp, Bold 700 | 0 | — | `maroon` | P1, 41.9% |
-
-Long uppercase titles with wide spacing wrap badly (see "PROBABILITY VISUALIZATION" in `8.png`). Page titles use `maxLines: 2` and shrink to 24 sp when the text is longer than about 14 characters.
-
-### 1.4 Cards, corners and borders
-
-| Element | Corner radius | Padding | Notes |
+| Text / background | `background` | `surface` | `surfaceRaised` |
 |---|---|---|---|
-| Accordion section (closed and open) | 20 dp | 16 dp horizontal, 14 dp vertical | `blush`, no shadow; min height 52 dp |
-| Race card | 12 dp | 12 dp | `blush`, width 168 dp; selected = 2 dp `selectedBorder` border |
-| Chart card | 12 dp | 16 dp | `chartSurface` |
-| Table card | 20 dp | 12 dp | `blush` (replaces the white table in `5.png`) |
-| Segmented control | full pill (999) | 4 dp | `blush` track, `blushSelected` thumb |
-| Podium block | 12 dp (top corners) | 12 dp | `coral` with `maroon` text |
-| Avatar | circle | — | 40 dp in lists, 64 dp in headers |
+| `textPrimary` | 17.1 | 15.2 | 13.0 |
+| `textSecondary` | 7.2 | 6.4 | 5.5 |
+| `primaryText` | 6.1 | 5.4 | 4.7 |
+| `success` | 8.6 | 7.6 | 6.5 |
+| `warning` | 10.7 | 9.5 | 8.1 |
+| `primary` (`#E63946`) | 4.5 | 4.0 | 3.4 |
 
-No drop shadows: the prototype is flat, and colour contrast separates cards from the background.
+- `primary` itself is **4.0 on cards**, so it is used for fills, bars, icons and the selected-tab indicator, **never for small text**. Red text uses `primaryText`.
+- White on `primary` is only 4.2:1, below the 4.5 rule, so filled red areas that carry text use **`primaryStrong` (`#DC3341`, white text 4.6:1)**. It looks the same red at a glance.
+- `success` and `warning` badges use dark text (`background`) on the colour: 8.6 and 10.7.
 
-### 1.5 Spacing
+**Team colours** (unchanged from v1; dataset team names): used for the 4 dp **team stripe** on driver rows, the initials-avatar background and chart lines. Text on a team colour is black or white, whichever reads better (`AppColors.onColor`).
 
-4 dp grid.
-
-| Token | Value | Use |
-|---|---|---|
-| `xs` | 4 dp | Icon-to-text gap inside chips |
-| `sm` | 8 dp | Between race cards in the carousel |
-| `md` | 12 dp | Between accordion sections; between list rows |
-| `lg` | 16 dp | Card padding |
-| `xl` | 20 dp | Screen side margin |
-| `xxl` | 28 dp | Between a section heading and the previous block |
-
-### 1.6 Icons
-
-Material **rounded** icons (`Icons.*_rounded`), filled, matching the prototype's simple filled shapes.
-
-| Use | Icon |
+| Team (dataset name) | Hex |
 |---|---|
-| Home tab | `Icons.home_rounded` |
-| Analytics tab | `Icons.bar_chart_rounded` |
-| Predictions tab | `Icons.sports_score_rounded` (checkered flag) |
-| Profile tab | `Icons.person_rounded` |
-| Search | `Icons.search_rounded` |
-| Accordion open/close | `Icons.expand_more_rounded` (rotates 180° when open) |
-| Navigate into a row | `Icons.chevron_right_rounded` |
-| Info / disclaimer | `Icons.info_outline_rounded` |
+| Red Bull Racing | `#3671C6` |
+| Ferrari | `#E8002D` |
+| Mercedes | `#00A19C` |
+| McLaren | `#FF8000` |
+| Aston Martin | `#229971` |
+| Alpine | `#0093CC` |
+| Williams | `#1868DB` |
+| Haas F1 Team | `#7D8285` |
+| AlphaTauri / RB / Racing Bulls | `#2B4562` / `#6692FF` / `#6692FF` |
+| Alfa Romeo Racing / Alfa Romeo / Kick Sauber / Audi | `#B12039` / `#B12039` / `#01A10E` / `#9B1B30` |
+| Cadillac F1 Team | `#3C3C3C` (approximate; lightened to `#8A8A96` for lines and stripes on dark, see 2.4) |
 
-**Country flags** on race cards: the dataset has no country column, so the app keeps a small map from event name to country code (e.g. `Japanese Grand Prix` → `JP`) and draws round flag images from a flag package or local assets.
+Light theme (brief: optional, background `#F6F6F9`, surface `#FFFFFF`): **not built in v2**, see section 9.
 
-**Driver photos and team logos:** the prototype uses official photos and logos, which are copyrighted or trademarked. The app uses an **initials avatar** instead (driver code, e.g. "VER", on a circle in the team colour). Real photos can be added later only if their licence allows it.
+### 2.2 Typography (free Google Fonts, via `google_fonts`)
 
-### 1.7 Bottom navigation
+| Style | Font | Size / weight | Use |
+|---|---|---|---|
+| Screen title | Barlow Condensed | 30 sp Bold, uppercase | "THIS RACE WEEKEND" |
+| Section / card title | Barlow Condensed | 20 sp SemiBold, uppercase | "WHO WILL WIN?" |
+| Position number | Barlow Condensed | 16–20 sp Bold, tabular figures | Position box, big chances |
+| Big number | Barlow Condensed | 32–40 sp Bold, tabular figures | Stat tiles, win chance |
+| Body | Inter | 14 sp Regular | Text |
+| Label | Inter | 14 sp Medium | Buttons, chips, driver names |
+| Caption | Inter | 12 sp Regular, `textSecondary` | Dates, notes |
 
-Four tabs in the prototype: **Home, Analytics, Predictions, Profile**. A fifth tab, **Fantasy** (star icon), was added for Feature 2 (2026-12-08), between Predictions and Profile.
+Numbers in tables and stat tiles use **tabular figures** (`FontFeature.tabularFigures()`) so columns line up. All text scales with the system text size; rows grow instead of clipping.
 
-- Background `maroonDeep`, height 72 dp.
-- Icons 28 dp (the prototype's icons are about 43 dp, which takes too much space).
-- Active: `coral` icon + label. Inactive: `pink` icon + label.
-- **Labels added** (12 sp, SemiBold) under each icon. The prototype has none, which makes the tabs harder to understand and to read with a screen reader.
-- Each tab keeps its own navigation stack, so switching tabs does not lose your place.
+### 2.3 Shapes and motifs
+
+| Element | Spec |
+|---|---|
+| Card | `surface`, 16 dp radius, no shadow, 16 dp padding |
+| Position box | Square, 28–32 dp, 6 dp radius, number in Barlow Condensed Bold. **P1–P3: `primaryStrong` with white text**; others: `surfaceRaised` with `textPrimary`. Semantics label "Position N" |
+| Team stripe | 4 dp vertical bar in the team colour at the left edge of every driver row, full row height |
+| Initials avatar | Circle in the team colour with the driver code (no photos); 36 dp in lists, 64 dp in headers; favourite = 2 dp `primary` ring |
+| Chance bar | 8 dp tall rounded bar, `primary` on `surfaceRaised`, percentage to the right in tabular figures |
+| "?" help | 20 dp outlined "?" icon (48 dp touch area) next to a term; opens a bottom sheet with the term and one sentence from the glossary |
+| Badges | Small rounded labels: `success` "+5 places", `warning` "−3 places", `surfaceRaised` "DNS"; always text, never colour alone |
+| Checkered pattern | Only as a small accent (finished-race badge), never as a background |
+| Flags | Small round flag next to race names (emoji flag in a circle; event name → country map in the app) |
+
+Spacing: 4 dp grid (`xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 20 screen margin, `xxl` 28 between sections).
+
+### 2.4 Charts (fl_chart)
+
+- Chart cards are normal `surface` cards; grid lines `divider`, axis labels `textSecondary` 11 sp.
+- Single-series lines and bars use `primary`; multi-series use team colours, with a direct text label at the line end and solid vs dashed lines for teammates (colour is never the only signal).
+- Very dark team colours (luminance below the card's) are lightened for lines/stripes so they stay visible on `surface`.
+- Position charts put **P1 at the top** and label the axis "Position (P1 = best)".
 
 ---
 
-## 2. Screens
+## 3. Navigation
 
-### 2.1 Global patterns
+Bottom navigation bar with **icons and labels**, background `surface`, selected item `primary` icon + `textPrimary` label with a red indicator pill, others `textSecondary`. Each tab keeps its own navigation stack (switching tabs keeps your place; Android back pops the current tab first).
 
-- **Season selector**: the dataset covers 2021–2025, while the prototype shows 2026 dates. Screens that depend on a season show a small `blush` pill (e.g. "2025 ▾") next to the page title. It defaults to the latest season (`GET /seasons`).
-- **Race carousel**: a horizontal list of race cards for the selected season (`GET /seasons/{season}/races`). The dataset has **no race dates or circuit names**, so cards show the flag, the short event name (e.g. "JAPANESE GP") and "Round 3 · 2025". Dates and circuits can be added later if the backend gets them (FastF1's event schedule has both). The carousel scrolls to the selected race.
-- **Accordion hubs**: Analytics and Predictions are menus of accordion sections (the prototype's main pattern). Opening a section shows a short list. Tapping a row opens the detail screen.
-- **States**: every screen that loads data has a loading state (skeleton cards in `blushSelected`), an error state (message + "Try again" button) and an empty state (e.g. "No races in this season yet").
-- **Prediction disclaimer**: every prediction screen shows "Predictions are estimates based on 2021–2025 results, not guarantees." in a small banner.
+| Tab | Icon | Purpose |
+|---|---|---|
+| **Home** | `home_rounded` | This race weekend at a glance |
+| **Races** | `flag_rounded` | Calendar, race results, qualifying, race analysis |
+| **Drivers & Teams** | `groups_rounded` | Driver and team stats, standings, comparison |
+| **Predict** | `insights_rounded` | Qualifying and race predictions, insights, history, what-if |
+| **Fantasy** | `stars_rounded` | Fantasy Mode (built in Feature 2; the brief allows it as a 5th tab) |
 
-### 2.2 Screen list
-
-"Endpoint" lists the backend endpoints a screen uses. All of them exist (backend Steps 1–14).
-
-#### Home tab
-
-**1. Home** (prototype `1.png`, improved)
-- Logo "POLEPOSITION" + search icon.
-- RACE: race carousel for the latest season; selecting a card changes the blocks below.
-- **Prediction preview** card (new): the top 3 drivers by winner chance for the selected race, with a "See full prediction" link. This puts the app's main feature on the first screen.
-- **Results preview** card (new): podium of the selected race (positions 1–3) with a "Full results" link.
-- QUICK ACCESS: the three prototype items (Driver statistics, Race results, Podium prediction) become **tappable shortcut rows** that go straight to the screen. In the prototype they are accordions on the home screen, which repeats the Analytics hub.
-- Endpoints: `/seasons`, `/seasons/{season}/races`, `/predict/{season}/{round}`, `/results/{season}/{round}`.
-
-**2. Search** (new; opened from the search icon)
-- Search field on a `blush` pill; results grouped as Drivers, Teams, Races.
-- Searches the lists already loaded for the selected season (driver standings, team standings, races). No new endpoint needed.
-
-#### Analytics tab
-
-**3. Analytics hub** (prototype `2.png`)
-- Accordion sections: **Standings** (new), **Driver statistics**, **Team statistics**, **Race analysis**, **Compare drivers**.
-- Driver statistics opens a list of drivers (initials avatar + name + team), sorted by championship position for the selected season. Team statistics opens the list of teams. Race analysis opens the race list.
-- Endpoints: `/standings/drivers/{season}`, `/standings/teams/{season}`, `/seasons/{season}/races`.
-
-**4. Standings** (new)
-- Segmented control: **Drivers | Teams**.
-- Table card: position, driver (avatar + name) or team, points, wins.
-- A round slider ("After round 12 of 24") uses `?after_round=N` to show how the standings changed.
-- A small note under the table: "Grand Prix points only. Sprint points are not included." (the backend returns this note).
-- Endpoints: `/standings/drivers/{season}?after_round=N`, `/standings/teams/{season}?after_round=N`.
-
-**5. Driver details** (prototype `3.png`, improved)
-- Header: avatar (64 dp), name, team, season selector.
-- **Stat tiles row** (new): points, wins, podiums, average finish, average grid.
-- Charts:
-  - **Finishing position by round** (line, y-axis reversed so P1 is at the top). Replaces the prototype's chart, which uses placeholder years 2015–2030.
-  - **Points progression** (cumulative points line).
-  - **Wins / podiums / poles per season** (bar chart across 2021–2025).
-- The prototype's Practice / Qualifying / Race tabs become **Qualifying | Race**: the dataset has no practice data. Qualifying shows qualifying positions; Race shows finishing positions.
-- Endpoint: `GET /drivers/{code}?season=YYYY` (summary per season including poles and championship position, plus round-by-round qualifying, grid, finish and cumulative points for the selected season).
-
-**6. Team details** (prototype `4.png`, new screen in the same style)
-- Header: team-colour circle with team initials (no logo), team name, season selector.
-- Stat tiles: points, wins, podiums, constructor position.
-- **Constructor standings by round** (multi-line chart of the top teams, with direct labels and flag markers on the x-axis, as in `4.png`).
-- **Wins per season** (bar chart).
-- **Drivers this season**: list of the team's drivers with their points; tapping one opens Driver details.
-- Team names changed over time (AlphaTauri → RB → Racing Bulls; Alfa Romeo Racing → Alfa Romeo → Kick Sauber). The screen shows the name used in the selected season and notes earlier names.
-- Endpoint: `GET /teams/{team}?season=YYYY` (summary per season with drivers, plus per-round points, cumulative points and constructor position after each round; `related_names` gives earlier/later team names). The multi-team chart calls it once per team shown.
-
-**7. Race analysis** (new; includes the prototype's Race Results `5.png`)
-- Race carousel at the top.
-- Segmented control: **Results | Grid vs finish**.
-- **Results**: table card with POS, DRIVER, TEAM, GRID, PTS. The prototype's RACE TIME, LAPS and PITS columns are dropped because the dataset does not have them. Drivers who did not start show "DNS".
-- **Grid vs finish**: a row per driver showing grid → finish with an up/down arrow and the number of places gained or lost.
-- Endpoint: `/results/{season}/{round}`.
-
-**8. Compare drivers** (new screen in the same style)
-- Two driver pickers (dropdown pills) and the season selector.
-- Head-to-head card: "NOR 14 – 10 PIA, finished ahead in 24 races".
-- Side-by-side stat tiles (points, wins, podiums, best finish, avg finish, avg grid).
-- Cumulative points chart with both drivers.
-- Endpoint: `/compare/drivers/{season}?drivers=NOR,PIA`.
-
-#### Predictions tab
-
-**9. Prediction hub** (prototype `6.png`, changed)
-- Race carousel at the top, so the race is chosen once for all prediction screens.
-- Accordion sections: **Qualifying** (Pole position, Top 10 in qualifying; added 2026-12-08), **Race outcome** (Race winner, Podium finish), **Probability visualization**, **Prediction insights**, **Prediction history**, **What-if tool**.
-- **Two-stage prediction** (Feature 1, 2026-12-08): qualifying rows are labelled "Stage 1: predicted before qualifying", race rows "Stage 2: uses the qualifying result". The earlier removal of the prototype's qualifying rows is reversed now that the pole and top-10 models exist.
-- Endpoint: `/seasons/{season}/races`.
-
-**9a. Qualifying prediction** (Feature 1, new screen in the same style)
-- Same layout as the race prediction screens (carousel, disclaimer, unseen-season / in-sample note) plus a "Stage 1 · before qualifying" note. Race prediction screens show a matching "Stage 2 · after qualifying" note.
-- Segmented control **Pole | Top 10**. Pole: large card "Most likely pole" with the pole chance (adds up to 100%), ranked bars for the other drivers, note that pole is hard to predict. Top 10: drivers ordered by top-10 chance (0–100% scale), split into "Predicted top 10" and "Outside the predicted top 10".
-- For past races each row shows "Qualified PN", plus a result line (who took pole and their rank; how many of the predicted top 10 qualified in the top 10).
-- "How accurate is it?" card: 2025 test and unseen 2026 results vs the previous-race baseline, from `GET /model/info` → `qualifying`.
-- Endpoint: `GET /predict/qualifying/{season}/{round}`.
-
-**10. Race winner** (new screen in the same style)
-- Large card for the top driver: avatar, name, team, winner chance as a big number.
-- Below it, a ranked list of the next drivers with their winner chance.
-- Endpoint: `/predict/{season}/{round}`.
-
-**11. Podium finish** (prototype `7.png`, changed)
-- Podium visual with three `coral` blocks of different heights and `maroon` text (white on coral fails contrast).
-- The model does not predict exact finishing positions, so the blocks are labelled **"Most likely podium"** with each driver's **podium chance**, not "P1 / P2 / P3". The tallest block is the highest podium chance.
-- Initials avatars instead of photos.
-- Endpoint: `/predict/{season}/{round}` (`podium_chance`).
-
-**12. Probability visualization** (prototype `8.png`, changed)
-- Segmented control: **Winner | Podium**.
-- Each driver row: rank, avatar, name, and a horizontal bar with the percentage. Winner chances add up to 100%; podium chances each go up to 100% (three podium places).
-- The prototype's numbers (98.3%, 95.7%, …) are placeholders and too high; the real values are much more spread out (e.g. 49%, 36%, 9%).
-- Endpoint: `/predict/{season}/{round}`.
-
-**13. Prediction insights** (new screen in the same style)
-- "Why this prediction?" card for the top 3 drivers: grid position, qualifying position, recent average finish, points before the race.
-- "What the model looks at" card: feature importance from the ML report (qualifying position > grid position > recent average finish > previous finish).
-- "How accurate is it?" card: 2025 test results vs the grid-position baseline (winner 13/24 vs 16/24; podium 52/72 vs 54/72), written in plain language.
-- Disclaimer banner.
-- Endpoints: each driver in `GET /predict/{season}/{round}` and `POST /predict/upcoming` has an `inputs` object (the pre-race values the model used; `null` = no history yet this season). `GET /model/info` gives model names, feature-importance order per model, 2025 test results vs the baseline, and the disclaimer.
-
-**14. Prediction history** (new screen in the same style)
-- One row per race that has a **saved pre-race prediction**: predicted winner and predicted podium vs the actual result, with ✓/✗ and podium hits (0–3), and a hit-rate summary at the top. Races without a result yet show "Awaiting result".
-- Predictions are saved when they are made (before the race) and never recalculated with a newer model, so 2021–2025 races have no history. Empty state: "No saved predictions for this season yet. Predictions made before a race will appear here."
-- Endpoint: `GET /predictions/history/{season}`.
-
-**15. Upcoming race** (new) → built as the **What-if grid**
-- There is no source of real upcoming qualifying results yet, so this is a clearly labelled what-if tool: an imaginary extra race after the last race in the data, with the same line-up. Nothing is saved (`save=false`).
-- **Stage 1 · before qualifying**: "Predict qualifying" sends the line-up only to `POST /predict/qualifying/upcoming` and shows the most likely pole sitter and the predicted top 10. "Use predicted order as qualifying order" copies the predicted order (by pole chance) into stage 2.
-- **Stage 2 · after qualifying**: the user drags drivers (or uses the arrows) to set the qualifying order and taps Predict (`POST /predict/upcoming`) to see winner chances and the most likely podium.
-
-#### Fantasy tab (Feature 2, added 2026-12-08)
-
-Name: always **"Fantasy Mode"** (never the official game's name). Single player: no leagues, friends, chat or leaderboards; the user plays against the **suggested team**. Login: Firebase Auth (email + password) only; all data is in the backend database.
-
-**18. Fantasy hub**
-- Signed out: intro card (what Fantasy Mode is, beginner help), **Sign in** / **Create account** buttons, "How it works" row. If Firebase is not set up: a banner says login is not set up, and the rest of the app works as before.
-- Signed in: "Signed in as …" + Sign out, **Season total** card (points, races scored, suggested teams' total and the difference), "How it works", then one card per race (latest first): event, "Round N · Replay/Live", status on the right ("Pick team", "Team saved", "Locked", "Missed", or "N pts" + "suggested N pts").
-- Endpoints: `GET /fantasy/rules` (seasons), `GET /fantasy/{season}`.
-
-**19. Fantasy race (pick team / result)**
-- Header: event, round, mode banner. **Replay** = race already happened: the result stays hidden until saving, and saving locks the team (a confirm dialog explains this). **Live** = picks can change until the race start time (shown in local time). Note on the prediction stage (after qualifying = uses the grid; before qualifying = qualifying model, no places gained).
-- Budget card: "$X of $100M", progress bar (red when over budget), "Drivers n/5 · Constructor n/1 · Predicted N pts", **Suggested team** button (fills the best predicted team within budget) and Clear; the suggested team is also written out.
-- **Drivers** list (predicted order) then **Constructor** list. Each row: avatar/badge, name, team, **one-line reason** (e.g. "Qualified P2, good recent form, won the last race."), price and predicted points, check icon; selected rows use `blushSelected`. A 6th driver shows a SnackBar.
-- Sticky bottom bar: hint ("Pick 2 more drivers and a constructor", "Over budget by $3M") and Save button ("Save and lock team" for replay).
-- Locked: **Your points** card (total, drivers + constructor, predicted, comparison with the suggested team), team rows with "P5 → P2 · 18 for the finish + 3 gained", constructor = both drivers, suggested team card (predicted vs real points). Locked without result: "Points appear after the race result is added".
-- Endpoints: `GET /fantasy/{season}/{round}`, `PUT /fantasy/{season}/{round}/team`.
-
-**20. How it works** (scoring guide): cards for team/budget, prices, scoring (with the P1–P10 points chips and a worked example), locking, predicted points and the suggested team; banner "not the official F1 game, no money or prizes". Endpoint: `GET /fantasy/rules`.
-
-**21. Sign in / Create account**: email + password fields, error text in plain words, "Forgot password?" (reset email), switch between sign in and create account. Light-coloured text buttons (they sit on the maroon background).
-
-Profile (screen 16) has an **Account (Fantasy Mode)** card at the top: email or "Not signed in" with Sign in / Sign out.
-
-#### Profile tab
-
-**16. Profile** (new; no login yet)
-- **Favourites**: favourite driver and team, stored on the phone. Used to highlight that driver in lists and charts.
-- **Default season**.
-- **About the predictions**: link to the insights text and the disclaimer.
-- **Data and credits**: "Data from FastF1" and the dataset years.
-- **App version**.
-- Later: "Sign in" (Firebase Auth) appears at the top when the fantasy mode is built.
-
-**17. About / methodology** (new)
-- A short, plain-language explanation of the data, the two models, and their accuracy and limits, matching the FYP report.
-
-**Later (not designed in detail yet):** Sign in (Firebase Auth, login only) and **Fantasy Mode** (Feature 2 in the CLAUDE.md roadmap: 5 drivers + 1 constructor within a budget, predicted fantasy points with plain-words reasons, suggested team). These would add a "Fantasy" section in Profile or a fifth tab.
+- **Profile and settings** open from an **avatar button at the top right of Home** (no Profile tab). A search button sits next to it.
+- A **season chip** ("2026 ▾") sits at the top of Races, Drivers & Teams and Predict. It is shared app state, so changing it on one tab changes it on all of them.
 
 ---
 
-## 3. Flutter theme plan
+## 4. First launch (onboarding)
 
-### 3.1 Packages
+Three short screens, skippable ("Skip" top right), shown once (stored with `shared_preferences`; can be reopened from Profile).
 
-| Package | Use |
+1. **"How well do you know F1?"** New / Casual / Expert. New turns **Beginner mode** on (extra explainer cards and the "New to F1?" card); Casual and Expert turn it off. "?" help icons are always available.
+2. **"Pick your favourite driver and team"** (optional). Highlighted everywhere (avatar ring, pinned at the top of lists).
+3. **"How predictions work"**: "We estimate each driver's chances using qualifying and recent form. They're estimates, not guarantees." → **Start**.
+
+---
+
+## 5. Screens
+
+Common to every data screen: skeleton loading, empty and error states (section 8). Every prediction screen ends with the note: **"Estimates based on past data. Races can be affected by crashes, weather and strategy."** Prediction screens for an unseen season (2026) also say the models never saw that season; for 2021–2025 they say those races were used for training.
+
+### 5.1 Home — "This race weekend"
+
+- Header: logo, search button, profile avatar button.
+- **Hero race card**: latest race of the latest season (or the next race when a schedule is loaded), flag, event name, "Round N · season", status badge, and a **weekend timeline** Practice → Qualifying → Race with the current stage highlighted (a finished race shows all three done).
+- **"Who will win?"** prediction preview: top 3 drivers with win-chance bars + "See full prediction". Before qualifying: "Predictions unlock after qualifying" (plus the qualifying preview, Stage 1).
+- **"Who won?"** result line for a finished race (winner + podium), "Full result".
+- **Your driver** card (if a favourite is set): last result, championship position, "View stats".
+- **Championship snapshot**: top 3 drivers and top 3 teams with points, "Full standings".
+- **"New to F1?"** card (Beginner mode only): "What is a Grand Prix weekend?" → short explainer sheet.
+- Endpoints: `/seasons`, `/seasons/{season}/races`, `/predict/{season}/{round}`, `/results/{season}/{round}`, `/standings/drivers/{season}`, `/standings/teams/{season}`, `/drivers/{code}`.
+
+**Search** (from the header): one field, results grouped as Drivers, Teams, Races (from lists already loaded; no new endpoint).
+
+### 5.2 Races
+
+- **Calendar list**: one card per race of the selected season: flag, event name, "Round N", status (**Finished** / **Next** / **Upcoming**). Finished races show the winner's initials avatar.
+- **Race detail** with tabs **Result | Qualifying | Analysis**:
+  - **Result**: timing-tower list: position box, team stripe, avatar, driver, team short name, points. Badges "+N places" / "−N places" (grid → finish, with "?") and "DNS". Tap a row → driver page.
+  - **Qualifying**: qualifying order with pole highlighted ("?" for pole and grid); grid position shown when it differs (penalties, pit-lane starts).
+  - **Analysis**: "Who gained the most places?" bar chart (grid − finish) and a start-vs-finish list.
+- Endpoints: `/seasons/{season}/races`, `/results/{season}/{round}`.
+
+### 5.3 Drivers & Teams
+
+- Segmented switch **Drivers | Teams**, search field, then the list in **championship order** (position box, team stripe, avatar, name, team, points). The favourite is pinned at the top.
+- **Standings** ("Full standings" here and on Home): the same list with an "After round N" slider (`?after_round=N`) and the note "Grand Prix points only. Sprint points are not included."
+- **Driver page**: header (64 dp avatar, name, team, championship position); summary tiles Points, Wins, Podiums, Average finish, each with "?"; chart **"How has [driver] finished this season?"** (finishing position per round, P1 at the top, axis "Position (P1 = best)"); **Show details**: results table (qualifying, grid, finish, points per round), points progression, wins/podiums/poles per season; button **"Compare with another driver"**.
+- **Team page**: same structure: tiles (Points, Wins, Podiums, Constructor position), "How have [team]'s points grown this season?" chart, both drivers' results, earlier/later team names; Show details: points by round vs the top teams, wins and podiums per season.
+- **Compare**: pick 2 drivers → side-by-side tiles, one combined chart, and a one-sentence summary ("Norris finished ahead of Piastri in 14 of 24 races").
+- Endpoints: `/standings/drivers/{season}`, `/standings/teams/{season}`, `/drivers/{code}?season=`, `/teams/{team}?season=`, `/compare/drivers/{season}?drivers=A,B`.
+
+### 5.4 Predict
+
+- **Race picker** at the top (defaults to the latest race), shared with Home.
+- Options shown directly as cards (no accordions), in race-weekend order:
+  - **Stage 1 · before qualifying — "Who will take pole?"** Pole chances (add up to 100%) and the predicted top 10 (each 0–100%). Past races show "Qualified PN" and the result line. Note: pole is hard to predict.
+  - **Stage 2 · after qualifying — "Who will win?"** Ranked list with win-chance bars (add up to 100%) and a label: **Favourite** (top pick), **Contender** (10% or more), **Outside chance** (under 10%).
+  - **"Who will finish on the podium?"** Podium graphic for the 3 highest podium chances (labelled "Most likely podium", not P1–P3), then the ranked podium chances.
+  - **"Why?"**: tap a driver to see 2–3 plain-word reasons from the model inputs ("Starting P2", "Finished top 3 in the last race", "Team has 512 points"), plus "What the model looks at" (feature importance) and accuracy on test data.
+  - **Track record card**: "Our top pick won X of Y races this season" → **Prediction history**: each past race with predicted vs actual winner and a ✓ / ✗ badge, podium hits, "Unseen season" note for 2026.
+  - **What-if tool** — "Try it: change the grid" (clearly labelled "Not a real race"): Stage 1 predict qualifying from the line-up, "Use predicted order as qualifying order", drag drivers to change the grid, Stage 2 predict. Nothing is saved.
+- Endpoints: `/predict/qualifying/{season}/{round}`, `/predict/{season}/{round}`, `/model/info`, `/predictions/history/{season}`, `POST /predict/qualifying/upcoming`, `POST /predict/upcoming` (`save=false`).
+
+### 5.5 Fantasy (Feature 2, unchanged features)
+
+Restyled only: hub (sign in / season total vs suggested team / one card per race), race screen (budget card, Suggested team, drivers with predicted points + one-line reason, constructor, sticky save bar, locked result with points breakdown), "How it works" scoring guide, sign in / create account. Always "Fantasy Mode", never the official game's name; single player. Endpoints: `/fantasy/rules`, `/fantasy/me`, `/fantasy/{season}`, `/fantasy/{season}/{round}`, `PUT /fantasy/{season}/{round}/team`.
+
+### 5.6 Profile and settings (from the Home avatar)
+
+Account (Fantasy Mode sign in / sign out), favourite driver and team, default season, **experience level** (New / Casual / Expert → Beginner mode on/off), glossary, about the prediction model (data, models, accuracy, limits), data and credits (FastF1, seasons), "Show the introduction again", app version. A snackbar confirms saved favourites.
+
+---
+
+## 6. Shared widgets (Flutter)
+
+| Widget | What it is |
 |---|---|
-| `google_fonts` | Poppins |
-| `fl_chart` | Line and bar charts |
-| `http` | Calls to the FastAPI backend |
-| `shared_preferences` | Favourites and default season (Profile) |
-| A flag package or local flag assets | Round country flags on race cards |
+| `PositionBox` | Position number in a square (red for P1–P3) |
+| `TeamStripe` | Wraps a row and draws the 4 dp team-colour bar on its left edge |
+| `DriverAvatar` / `TeamBadge` | Initials in the team colour (circle / rounded square) |
+| `ChanceBar` | Red bar on `surfaceRaised` + percentage |
+| `ProbabilityBarRow` | Rank box, team stripe, avatar, name, optional label/caption, `ChanceBar` |
+| `HelpIcon` + `showHelp()` | "?" button that opens the glossary sentence in a bottom sheet |
+| `BroadcastCard` (`BlushCard` kept as a name for existing code) | `surface` card, 16 dp radius |
+| `ScreenTitle`, `SectionHeading`, `CardHeader` | Barlow Condensed titles |
+| `SeasonPill` | Season chip with a menu |
+| `SegmentedTabs` | Segmented switch |
+| `StatTile` / `StatGrid` | Big number + label (+ optional "?") |
+| `ResultsTable` | Timing-tower style table |
+| `PodiumView` | "Most likely podium" blocks |
+| `LoadingView` (skeleton), `EmptyView`, `ErrorView` (+ Try again), `FutureView` | States |
+| `DisclaimerBanner` | Info note on prediction screens |
 
-### 3.2 Folder structure
+Theme files: `lib/theme/app_colors.dart` (tokens above + team colours), `app_spacing.dart`, `app_theme.dart` (`ThemeData`, Barlow Condensed + Inter), `lib/theme/glossary.dart` (section 7).
 
-```
-flutter_app/lib/
-├── main.dart
-├── theme/
-│   ├── app_colors.dart        # colour tokens from section 1.2 + team colours
-│   ├── app_spacing.dart       # spacing and radius tokens
-│   └── app_theme.dart         # ThemeData
-├── services/api_client.dart   # one method per backend endpoint
-├── models/                    # Race, RaceResult, StandingRow, Prediction, ...
-├── widgets/                   # reusable widgets (section 3.4)
-└── screens/                   # one folder per tab: home/, analytics/, predictions/, profile/
-```
+---
 
-### 3.3 ThemeData
+## 7. Glossary (for the "?" help)
 
-The app has a dark background with light cards, which doesn't fit Material's default light or dark scheme. The `ColorScheme` is set by hand, and colours that Material has no slot for go into a `ThemeExtension`.
+| Term | One-sentence explanation |
+|---|---|
+| Grand Prix | One race weekend, ending with the main race on Sunday. |
+| Qualifying | A timed session that decides the starting order for the race. |
+| Pole position | Starting first on the grid, earned by the fastest qualifying lap. |
+| Grid | The starting order of the cars. |
+| Podium | Finishing in the top 3. |
+| Constructor | A team, which builds the car and runs two drivers. |
+| DNF | "Did not finish": the driver retired from the race. |
+| DNS | "Did not start": the driver did not take part in the race. |
+| Points | Awarded to the top 10 finishers; they decide the championships. |
+| Win chance | Our model's estimate of how likely a driver is to win, based on past races. |
+| Podium chance | Our model's estimate of how likely a driver is to finish in the top 3. |
+| Places gained | How many places a driver moved up from their starting position to the finish. |
+| Average finish | A driver's average finishing position over the season (lower is better). |
 
-```dart
-// theme/app_colors.dart
-class AppColors {
-  static const maroon        = Color(0xFF552828);
-  static const maroonDeep    = Color(0xFF451F1F);
-  static const blush         = Color(0xFFFFD4D4);
-  static const blushSelected = Color(0xFFD5B8B8);
-  static const pink          = Color(0xFFFFBDBD);
-  static const coral         = Color(0xFFFF6262);
-  static const logoRed       = Color(0xFFFF0000);
-  static const headerRed     = Color(0xFFC8102E);
-  static const mutedOnCard   = Color(0xFF6B5050);
-  static const divider       = Color(0xFFE5BFBF);
-  static const selectedBorder= Color(0xFFB09494);
-  static const chartSurface  = Color(0xFFFFF0F0);
-  static const chartLine     = Color(0xFFE12B91);
-  static const chartBar      = Color(0xFF552828);
+---
 
-  static const teams = <String, Color>{
-    'Red Bull Racing': Color(0xFF3671C6),
-    'Ferrari': Color(0xFFE8002D),
-    // ... all names from section 1.2
-  };
-}
-```
+## 8. States and feedback
 
-```dart
-// theme/app_theme.dart
-ThemeData buildAppTheme() {
-  final base = ThemeData(useMaterial3: true, brightness: Brightness.dark);
-  final text = GoogleFonts.poppinsTextTheme(base.textTheme);
+- **Loading**: skeleton cards (static `surfaceRaised` shapes) instead of spinners (no endless animation, which also keeps widget tests settling).
+- **Empty**: friendly message + next step ("No predictions yet. Predictions appear after qualifying.").
+- **Error**: short message + **Try again** (kept from v1).
+- **Feedback**: brief snackbar when a favourite or setting is saved.
 
-  return base.copyWith(
-    scaffoldBackgroundColor: AppColors.maroon,
-    colorScheme: const ColorScheme.dark(
-      primary: AppColors.coral,          // accent
-      onPrimary: AppColors.maroon,
-      secondary: AppColors.blush,
-      onSecondary: AppColors.maroon,
-      surface: AppColors.maroon,         // page background
-      onSurface: AppColors.blush,
-      surfaceContainer: AppColors.blush, // cards
-      error: AppColors.headerRed,
-    ),
-    textTheme: text.copyWith(
-      headlineMedium: text.headlineMedium?.copyWith(   // page title
-          fontSize: 28, fontWeight: FontWeight.w700, letterSpacing: 4, color: AppColors.blush),
-      titleLarge: text.titleLarge?.copyWith(           // section heading
-          fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: 3, color: Colors.white),
-      titleMedium: text.titleMedium?.copyWith(         // accordion / card title
-          fontSize: 16, fontWeight: FontWeight.w700, letterSpacing: 0.5, color: AppColors.maroon),
-      bodyMedium: text.bodyMedium?.copyWith(fontSize: 14),
-      labelSmall: text.labelSmall?.copyWith(fontSize: 12, fontWeight: FontWeight.w300),
-    ),
-    cardTheme: CardThemeData(
-      color: AppColors.blush, elevation: 0, margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-    ),
-    dividerTheme: const DividerThemeData(color: AppColors.divider, thickness: 1, space: 1),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: AppColors.maroonDeep, height: 72,
-      indicatorColor: Colors.transparent,
-      iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(
-          size: 28, color: s.contains(WidgetState.selected) ? AppColors.coral : AppColors.pink)),
-      labelTextStyle: WidgetStateProperty.resolveWith((s) => GoogleFonts.poppins(
-          fontSize: 12, fontWeight: FontWeight.w600,
-          color: s.contains(WidgetState.selected) ? AppColors.coral : AppColors.pink)),
-    ),
-    segmentedButtonTheme: SegmentedButtonThemeData(style: ButtonStyle(
-      backgroundColor: WidgetStateProperty.resolveWith((s) =>
-          s.contains(WidgetState.selected) ? AppColors.blushSelected : AppColors.blush),
-      foregroundColor: const WidgetStatePropertyAll(AppColors.maroon),
-      shape: const WidgetStatePropertyAll(StadiumBorder()),
-      side: const WidgetStatePropertyAll(BorderSide.none),
-    )),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.coral),
-  );
-}
-```
+---
 
-### 3.4 Reusable widgets
+## 9. Decisions where the brief and the existing app/data differ
 
-| Widget | What it is | Used on |
+| Brief | v2 decision | Reason |
 |---|---|---|
-| `PoleLogo` | "POLE" (`logoRed`) + "POSITION" (`pink`) | Home |
-| `ScreenTitle` | Uppercase page title, shrinks for long titles, optional season pill on the right | All screens |
-| `SectionHeading` | White uppercase heading (RACE, RESULTS) | All screens |
-| `SeasonPill` | `blush` pill with the season and a dropdown | Season-based screens |
-| `RaceCard` | Flag + short event name + "Round N · season"; selected state with border | Race carousel |
-| `RaceCarousel` | Horizontal list of `RaceCard`, keeps the selected race in view | Home, Race analysis, Predictions |
-| `AccordionSection` | `blush` card, radius 20, title + rotating chevron, animated open/close (`AnimatedSize`), body of `AccordionRow`s. Built by hand rather than with `ExpansionTile`, to get the prototype's shape | Analytics hub, Prediction hub |
-| `AccordionRow` | Row inside an accordion: optional avatar, uppercase text in `mutedOnCard`, divider below, tap → navigate | Accordion bodies |
-| `ShortcutRow` | Accordion-style row that navigates directly (no expanding) | Home quick access |
-| `DriverAvatar` | Circle in the team colour with the driver code; sizes 40 / 64 | Lists, headers, podium |
-| `TeamBadge` | Same idea for teams (team initials) | Team lists and headers |
-| `StatTile` | Small `blush` card: label + big number | Driver, team, compare screens |
-| `StatChartCard` | `chartSurface` card with a title, subtitle and a chart child; wrappers `PositionLineChart` (reversed y-axis), `PointsLineChart` (multi-series with labels), `SeasonBarChart` | Driver, team, compare screens |
-| `ResultsTable` | Table card with `headerRed` column headers and `mutedOnCard` rows | Race analysis, Standings |
-| `ProbabilityBarRow` | Rank, avatar, name, horizontal bar (`coral` on `blushSelected`), percentage | Probability visualization, Race winner |
-| `PodiumView` | Three `coral` blocks of different heights with avatar, name and chance | Podium finish, Home preview |
-| `SegmentedTabs` | Pill segmented control (Winner/Podium, Drivers/Teams, Qualifying/Race) | Several |
-| `DisclaimerBanner` | Small `blush` banner with info icon and text | Prediction screens, Prediction history |
-| `LoadingView` / `ErrorView` / `EmptyView` | Standard states | All data screens |
-| `AppBottomNav` | `NavigationBar` with the 5 tabs (4 + Fantasy), one navigation stack per tab | App shell |
+| 4 tabs, Fantasy "later, here or as a 5th tab" | **5 tabs** (Fantasy 5th) | Fantasy Mode is already built |
+| "Pole / top-10 hidden until the qualifying models exist" | **Shown** as Stage 1 in Predict | The qualifying models exist (Feature 1) |
+| Race dates on calendar / hero card | "Round N · season" | The race results have no dates; dates exist only for seasons loaded into `race_schedule` (Fantasy live mode), not for 2021–2026 |
+| Practice in the weekend timeline | Shown as a stage label only | No practice data (removed in v1) |
+| "Gap" column in results | **Points** column | No race times in the dataset |
+| "DNF" badges | **"DNS"** only (no finishing position) | DNF/DSQ drivers get a back-of-field position in the data and can't be told apart from finishers |
+| Optional light theme | **Not built** (dark only) | Optional in the brief; can be added later |
+| Favourite / Contender / Outside chance | Favourite = top pick; Contender ≥ 10%; Outside chance < 10% | Brief gives no thresholds |
+| `primary` `#E63946` for everything red | Plus `primaryStrong` (fills with white text) and `primaryText` (red text) | `#E63946` fails 4.5:1 for white text and for small text on cards |
 
-### 3.5 Build order (suggested)
+---
 
-1. Theme files, `AppBottomNav` with four placeholder tabs.
-2. `ApiClient` + models, tested against the running backend.
-3. Shared widgets: `ScreenTitle`, `SectionHeading`, `RaceCard`/`RaceCarousel`, `AccordionSection`, state views.
-4. Screens in order of importance for the FYP: Home → Prediction hub → Race winner / Podium / Probability → Race analysis → Standings → Compare drivers → Driver and team details → Insights / History → Profile.
+## 10. Build order (v2 redesign, 2026-12-22)
+
+One step at a time, with screenshots after each step:
+1. Theme: colours, fonts, shared widgets (position box, team stripe, initials avatar, chance bar, "?" help).
+2. Home (+ navigation shell, profile avatar button).
+3. Races.
+4. Drivers & Teams.
+5. Predict.
+6. Profile.
+7. Onboarding.

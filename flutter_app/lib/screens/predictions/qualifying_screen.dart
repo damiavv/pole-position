@@ -63,13 +63,13 @@ class StageNote extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(Space.md),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.blushSelected),
+        border: Border.all(color: AppColors.surfaceRaised),
         borderRadius: BorderRadius.circular(Radii.card),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(stage == 1 ? Icons.timer_outlined : Icons.flag_rounded, color: AppColors.blush, size: 18),
+        Icon(stage == 1 ? Icons.timer_outlined : Icons.flag_rounded, color: AppColors.textPrimary, size: 18),
         const Gap(Space.sm),
-        Expanded(child: Text(text, style: const TextStyle(color: AppColors.blush, fontSize: 12))),
+        Expanded(child: Text(text, style: const TextStyle(color: AppColors.textPrimary, fontSize: 12))),
       ]),
     );
   }
@@ -102,17 +102,17 @@ class PoleRanking extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('MOST LIKELY POLE',
-                  style: TextStyle(color: AppColors.mutedOnCard, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
               Text(top.driverName.toUpperCase(), style: Theme.of(context).textTheme.titleMedium),
-              Text(top.team, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12)),
+              Text(top.team, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
               if (_qualified(top) != null)
-                Text(_qualified(top)!, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12)),
+                Text(_qualified(top)!, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             ]),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(pct(top.poleChance),
-                style: const TextStyle(color: AppColors.maroon, fontSize: 32, fontWeight: FontWeight.w700)),
-            const Text('pole chance', style: TextStyle(color: AppColors.mutedOnCard, fontSize: 11)),
+                style: const TextStyle(color: AppColors.textPrimary, fontSize: 32, fontWeight: FontWeight.w700)),
+            const Text('pole chance', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
           ]),
         ]),
       ),
@@ -122,7 +122,7 @@ class PoleRanking extends StatelessWidget {
           actualPole.driver == top.driver
               ? 'Result: ${actualPole.driverName} took pole, as predicted.'
               : 'Result: ${actualPole.driverName} took pole (ranked ${actualPole.rank} here).',
-          style: const TextStyle(color: AppColors.blush, fontSize: 12, fontWeight: FontWeight.w600),
+          style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600),
         ),
       ],
       const Gap(Space.md),
@@ -146,7 +146,7 @@ class PoleRanking extends StatelessWidget {
       const Text(
         'Pole chances of all drivers add up to 100%. Pole position is hard to predict before qualifying, '
         'so treat this as a rough guide; the top-10 prediction is more reliable.',
-        style: TextStyle(color: AppColors.pink, fontSize: 12),
+        style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
       ),
     ]);
   }
@@ -176,7 +176,7 @@ class Top10Ranking extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (p.hasResult) ...[
         Text('Result: $hits of the predicted top 10 qualified in the top 10.',
-            style: const TextStyle(color: AppColors.blush, fontSize: 12, fontWeight: FontWeight.w600)),
+            style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600)),
         const Gap(Space.sm),
       ],
       BlushCard(
@@ -186,13 +186,13 @@ class Top10Ranking extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(top: Space.sm),
             child: Text('PREDICTED TOP 10',
-                style: TextStyle(color: AppColors.mutedOnCard, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
           ),
           for (final (i, d) in predicted.indexed) row(i, d),
           if (list.length > 10) ...[
-            const Divider(color: AppColors.blushSelected, height: Space.lg),
+            const Divider(color: AppColors.surfaceRaised, height: Space.lg),
             const Text('OUTSIDE THE PREDICTED TOP 10',
-                style: TextStyle(color: AppColors.mutedOnCard, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
             for (final (i, d) in list.skip(10).indexed) row(i + 10, d),
           ],
         ]),
@@ -201,7 +201,7 @@ class Top10Ranking extends StatelessWidget {
       const Text(
         'Top-10 chance: the estimated chance of qualifying in the top 10 (each between 0 and 100%). '
         'Bars use a 0–100% scale.',
-        style: TextStyle(color: AppColors.pink, fontSize: 12),
+        style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
       ),
     ]);
   }
@@ -224,17 +224,17 @@ class _QualifyingAccuracy extends StatelessWidget {
         Widget block(String title, List<TestResult> rows) => Padding(
               padding: const EdgeInsets.only(bottom: Space.sm),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w700)),
+                Text(title, style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700)),
                 for (final r in rows)
                   Padding(
                     padding: const EdgeInsets.only(top: 3),
                     child: Row(children: [
                       Expanded(
                         child: Text(r.isBaseline ? 'Previous-race order (baseline)' : r.model,
-                            style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12)),
+                            style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                       ),
                       Text('${r.correct} (${pct(r.rate)})',
-                          style: const TextStyle(color: AppColors.maroon, fontSize: 12, fontWeight: FontWeight.w700)),
+                          style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w700)),
                     ]),
                   ),
               ]),
@@ -248,7 +248,7 @@ class _QualifyingAccuracy extends StatelessWidget {
                 top10
                     ? 'Top-10 precision: how many of the predicted top 10 really qualified in the top 10.'
                     : 'Pole hit rate: races where the most likely pole sitter really took pole.',
-                style: const TextStyle(color: AppColors.maroon, fontSize: 12),
+                style: const TextStyle(color: AppColors.textPrimary, fontSize: 12),
               ),
               const Gap(Space.sm),
               block('2025 test season', q.test2025[key] ?? const []),

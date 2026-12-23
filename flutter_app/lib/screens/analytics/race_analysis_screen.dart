@@ -50,7 +50,7 @@ class _RaceAnalysisScreenState extends State<RaceAnalysisScreen> {
               const Gap(Space.md),
               const Text(
                   'Drivers who did not finish are listed in the position given in the data. DNS = did not start.',
-                  style: TextStyle(color: AppColors.pink, fontSize: 12)),
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             ]),
           ),
       ],
@@ -114,7 +114,7 @@ class _GridVsFinish extends StatelessWidget {
         ],
         const Gap(Space.sm),
         const Text('PL = pit-lane start (counted as the back of the grid).',
-            style: TextStyle(color: AppColors.mutedOnCard, fontSize: 11)),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
       ]),
     );
   }
@@ -123,10 +123,10 @@ class _GridVsFinish extends StatelessWidget {
     final grid = e.gridPosition == null ? null : (e.gridPosition == 0 ? field : e.gridPosition!);
     final change = (grid == null || e.position == null) ? null : grid - e.position!;
     final (icon, color, text) = switch (change) {
-      null => (Icons.remove_rounded, AppColors.mutedOnCard, '–'),
+      null => (Icons.remove_rounded, AppColors.textSecondary, '–'),
       > 0 => (Icons.arrow_upward_rounded, const Color(0xFF1E7B34), '+$change'),
-      < 0 => (Icons.arrow_downward_rounded, AppColors.headerRed, '$change'),
-      _ => (Icons.remove_rounded, AppColors.mutedOnCard, '0'),
+      < 0 => (Icons.arrow_downward_rounded, AppColors.warning, '$change'),
+      _ => (Icons.remove_rounded, AppColors.textSecondary, '0'),
     };
     return Semantics(
       label: '${e.driverName}: grid ${gridLabel(e.gridPosition)}, finished ${e.position ?? 'did not start'}, '
@@ -141,10 +141,10 @@ class _GridVsFinish extends StatelessWidget {
             child: Text(e.driverName.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w600)),
+                style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600)),
           ),
           Text('${gridLabel(e.gridPosition)} → ${e.position == null ? 'DNS' : 'P${e.position}'}',
-              style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 13, fontWeight: FontWeight.w500)),
+              style: const TextStyle(color: AppColors.textSecondary, fontSize: 13, fontWeight: FontWeight.w500)),
           const Gap(Space.md),
           SizedBox(
             width: 52,

@@ -1,4 +1,4 @@
-// Table card with headerRed column headers (results, standings).
+// Table card with column headers (results, standings).
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
@@ -33,7 +33,7 @@ class ResultsTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.blush,
+      color: AppColors.surface,
       borderRadius: Radii.largeRadius,
       clipBehavior: Clip.antiAlias,
       child: Padding(
@@ -48,7 +48,7 @@ class ResultsTable extends StatelessWidget {
                   child: Text(c.label,
                       textAlign: c.align,
                       style: const TextStyle(
-                          color: AppColors.headerRed, fontWeight: FontWeight.w800, fontSize: 13, letterSpacing: 0.5)),
+                          color: AppColors.textSecondary, fontWeight: FontWeight.w800, fontSize: 13, letterSpacing: 0.5)),
                 ),
             ]),
           ),
@@ -60,7 +60,7 @@ class ResultsTable extends StatelessWidget {
               child: InkWell(
                 onTap: r.onTap,
                 child: Container(
-                  color: r.highlight ? AppColors.blushSelected.withValues(alpha: 0.6) : null,
+                  color: r.highlight ? AppColors.surfaceRaised.withValues(alpha: 0.6) : null,
                   padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: 9),
                   child: Row(children: [
                     for (var i = 0; i < columns.length; i++)
@@ -90,7 +90,7 @@ class CellText extends StatelessWidget {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
-        color: muted ? AppColors.mutedOnCard : AppColors.maroon,
+        color: muted ? AppColors.textSecondary : AppColors.textPrimary,
         fontSize: 13,
         fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
       ));

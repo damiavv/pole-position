@@ -1,105 +1,163 @@
-// ThemeData built from design/DESIGN.md (section 3.3).
-// The app has a dark maroon background with light pink cards, so the
-// ColorScheme is set by hand instead of using Material's default schemes.
+// ThemeData built from design/DESIGN.md v2 (sections 2 and 3).
+// Dark "race-weekend broadcast" theme: carbon-black background, dark cards, racing red,
+// Barlow Condensed for headings and numbers, Inter for body text.
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
+/// Heading / number font (condensed, like timing graphics).
+TextStyle headingFont({double? fontSize, FontWeight fontWeight = FontWeight.w700, Color? color, double? letterSpacing}) =>
+    GoogleFonts.barlowCondensed(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      letterSpacing: letterSpacing,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+
+/// Tabular figures, so numbers in columns line up.
+const tabular = [FontFeature.tabularFigures()];
+
 ThemeData buildAppTheme() {
   final base = ThemeData(useMaterial3: true, brightness: Brightness.dark);
-  final text = GoogleFonts.poppinsTextTheme(base.textTheme);
+  final text = GoogleFonts.interTextTheme(base.textTheme).apply(
+    bodyColor: AppColors.textPrimary,
+    displayColor: AppColors.textPrimary,
+  );
 
   return base.copyWith(
-    scaffoldBackgroundColor: AppColors.maroon,
+    scaffoldBackgroundColor: AppColors.background,
     colorScheme: const ColorScheme.dark(
-      primary: AppColors.coral,
-      onPrimary: AppColors.maroon,
-      secondary: AppColors.blush,
-      onSecondary: AppColors.maroon,
-      surface: AppColors.maroon,
-      onSurface: AppColors.blush,
-      surfaceContainer: AppColors.blush,
-      error: AppColors.headerRed,
+      primary: AppColors.primary,
+      onPrimary: AppColors.onPrimary,
+      secondary: AppColors.primaryText,
+      onSecondary: AppColors.background,
+      surface: AppColors.background,
+      onSurface: AppColors.textPrimary,
+      onSurfaceVariant: AppColors.textSecondary,
+      surfaceContainer: AppColors.surface,
+      surfaceContainerHigh: AppColors.surfaceRaised,
+      outline: AppColors.divider,
+      error: AppColors.warning,
     ),
     textTheme: text.copyWith(
-      // Page title (uppercase, wide letter spacing)
-      headlineMedium: text.headlineMedium?.copyWith(
-          fontSize: 28, fontWeight: FontWeight.w700, letterSpacing: 4, color: AppColors.blush),
-      // Section heading on maroon
-      titleLarge: text.titleLarge?.copyWith(
-          fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: 3, color: AppColors.white),
-      // Accordion / card title on pink
-      titleMedium: text.titleMedium?.copyWith(
-          fontSize: 16, fontWeight: FontWeight.w700, letterSpacing: 0.5, color: AppColors.maroon),
-      // Card title (smaller)
-      titleSmall: text.titleSmall?.copyWith(
-          fontSize: 14, fontWeight: FontWeight.w700, letterSpacing: 0.3, color: AppColors.maroon),
-      bodyLarge: text.bodyLarge?.copyWith(fontSize: 15, color: AppColors.white),
-      bodyMedium: text.bodyMedium?.copyWith(fontSize: 14, color: AppColors.white),
-      bodySmall: text.bodySmall?.copyWith(fontSize: 12, color: AppColors.mutedOnCard),
+      // Screen title
+      headlineMedium: headingFont(fontSize: 30, color: AppColors.textPrimary, letterSpacing: 0.5),
+      // Section heading
+      titleLarge: headingFont(fontSize: 22, fontWeight: FontWeight.w600, color: AppColors.textPrimary, letterSpacing: 0.5),
+      // Card title
+      titleMedium: headingFont(fontSize: 20, fontWeight: FontWeight.w600, color: AppColors.textPrimary, letterSpacing: 0.4),
+      titleSmall: headingFont(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary, letterSpacing: 0.4),
+      bodyLarge: text.bodyLarge?.copyWith(fontSize: 15, color: AppColors.textPrimary),
+      bodyMedium: text.bodyMedium?.copyWith(fontSize: 14, color: AppColors.textPrimary),
+      bodySmall: text.bodySmall?.copyWith(fontSize: 12, color: AppColors.textSecondary),
       labelLarge: text.labelLarge?.copyWith(fontSize: 14, fontWeight: FontWeight.w600),
-      labelSmall: text.labelSmall?.copyWith(fontSize: 12, fontWeight: FontWeight.w300),
+      labelSmall: text.labelSmall?.copyWith(fontSize: 12, color: AppColors.textSecondary),
     ),
     cardTheme: CardThemeData(
-      color: AppColors.blush,
+      color: AppColors.surface,
       elevation: 0,
       margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     dividerTheme: const DividerThemeData(color: AppColors.divider, thickness: 1, space: 1),
+    iconTheme: const IconThemeData(color: AppColors.textPrimary),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: AppColors.maroonDeep,
+      backgroundColor: AppColors.surface,
       height: 72,
-      indicatorColor: Colors.transparent,
+      indicatorColor: AppColors.primary.withValues(alpha: 0.22),
       iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(
-          size: 28, color: s.contains(WidgetState.selected) ? AppColors.coral : AppColors.pink)),
-      labelTextStyle: WidgetStateProperty.resolveWith((s) => GoogleFonts.poppins(
+          size: 26, color: s.contains(WidgetState.selected) ? AppColors.primaryText : AppColors.textSecondary)),
+      labelTextStyle: WidgetStateProperty.resolveWith((s) => GoogleFonts.inter(
           fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: s.contains(WidgetState.selected) ? AppColors.coral : AppColors.pink)),
+          fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
+          color: s.contains(WidgetState.selected) ? AppColors.textPrimary : AppColors.textSecondary)),
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? AppColors.blushSelected : AppColors.blush),
-        foregroundColor: const WidgetStatePropertyAll(AppColors.maroon),
-        textStyle: WidgetStatePropertyAll(GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600)),
+            (s) => s.contains(WidgetState.selected) ? AppColors.surfaceRaised : AppColors.surface),
+        foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? AppColors.textPrimary : AppColors.textSecondary),
+        textStyle: WidgetStatePropertyAll(GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600)),
         shape: const WidgetStatePropertyAll(StadiumBorder()),
         side: const WidgetStatePropertyAll(BorderSide.none),
-        visualDensity: VisualDensity.compact,
+        minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        backgroundColor: AppColors.coral,
-        foregroundColor: AppColors.maroon,
-        textStyle: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w700),
-        shape: const StadiumBorder(),
+        backgroundColor: AppColors.primaryStrong,
+        foregroundColor: AppColors.onPrimary,
+        disabledBackgroundColor: AppColors.surfaceRaised,
+        disabledForegroundColor: AppColors.textSecondary,
+        textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w700),
+        minimumSize: const Size(0, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.textPrimary,
+        side: const BorderSide(color: AppColors.divider, width: 1.5),
+        textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600),
+        minimumSize: const Size(0, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.maroon,
-        textStyle: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700),
+        foregroundColor: AppColors.primaryText,
+        textStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600),
+        minimumSize: const Size(48, 48),
       ),
     ),
     sliderTheme: const SliderThemeData(
-      activeTrackColor: AppColors.coral,
-      inactiveTrackColor: AppColors.blushSelected,
-      thumbColor: AppColors.coral,
+      activeTrackColor: AppColors.primary,
+      inactiveTrackColor: AppColors.surfaceRaised,
+      thumbColor: AppColors.primary,
     ),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.coral),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(
+      color: AppColors.primary,
+      linearTrackColor: AppColors.surfaceRaised,
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: AppColors.blush,
-      hintStyle: GoogleFonts.poppins(color: AppColors.mutedOnCard),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(999), borderSide: BorderSide.none),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      fillColor: AppColors.surface,
+      hintStyle: GoogleFonts.inter(color: AppColors.textSecondary),
+      prefixIconColor: AppColors.textSecondary,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     ),
+    textSelectionTheme: const TextSelectionThemeData(cursorColor: AppColors.primary),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: AppColors.blush,
-      contentTextStyle: GoogleFonts.poppins(color: AppColors.maroon),
+      backgroundColor: AppColors.surfaceRaised,
+      contentTextStyle: GoogleFonts.inter(color: AppColors.textPrimary),
+      behavior: SnackBarBehavior.floating,
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: AppColors.surfaceRaised,
+      showDragHandle: true,
+      dragHandleColor: AppColors.textSecondary,
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: AppColors.surfaceRaised,
+      titleTextStyle: headingFont(fontSize: 22, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+      contentTextStyle: GoogleFonts.inter(fontSize: 14, color: AppColors.textPrimary),
+    ),
+    popupMenuTheme: const PopupMenuThemeData(color: AppColors.surfaceRaised),
+    tabBarTheme: TabBarThemeData(
+      indicatorColor: AppColors.primary,
+      labelColor: AppColors.textPrimary,
+      unselectedLabelColor: AppColors.textSecondary,
+      labelStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w700),
+      unselectedLabelStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w500),
+      dividerColor: AppColors.divider,
     ),
   );
 }

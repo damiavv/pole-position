@@ -51,19 +51,19 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
                   InkWell(
                     onTap: () => push(context, TeamDetailsScreen(team: team, season: d.selectedSeason)),
                     child: Text(sel?.teams.join(' / ') ?? team,
-                        style: const TextStyle(color: AppColors.white, fontSize: 16, fontWeight: FontWeight.w600)),
+                        style: const TextStyle(color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w600)),
                   ),
                   Text(
                       sel?.championshipPosition == null
                           ? '${d.selectedSeason}'
                           : 'P${sel!.championshipPosition} in the ${d.selectedSeason} championship',
-                      style: const TextStyle(color: AppColors.pink, fontSize: 13)),
+                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
                 ]),
               ),
               IconButton(
                 tooltip: fav ? 'Remove favourite driver' : 'Set as favourite driver',
                 onPressed: () => s.setFavouriteDriver(fav ? null : d.driver),
-                icon: Icon(fav ? Icons.star_rounded : Icons.star_outline_rounded, color: AppColors.coral, size: 30),
+                icon: Icon(fav ? Icons.star_rounded : Icons.star_outline_rounded, color: AppColors.primary, size: 30),
               ),
             ]),
             const Gap(Space.lg),
@@ -94,7 +94,7 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
                 series: [
                   ChartSeries(
                     label: d.driver,
-                    color: AppColors.chartLine,
+                    color: AppColors.primary,
                     spots: [
                       for (final r in d.rounds)
                         (_qualifying ? r.qualifyingPosition : r.position) == null
@@ -117,7 +117,7 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
                 series: [
                   ChartSeries(
                     label: d.driver,
-                    color: AppColors.chartLine,
+                    color: AppColors.primary,
                     spots: [for (final r in d.rounds) FlSpot(r.round.toDouble(), r.cumulativePoints)],
                   ),
                 ],
@@ -128,21 +128,21 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
               title: 'Wins, podiums and poles',
               subtitle: 'Per season (poles = qualified P1)',
               legend: const ChartLegend(items: [
-                ('Wins', AppColors.chartBar, false),
-                ('Podiums', AppColors.coral, false),
-                ('Poles', AppColors.selectedBorder, false),
+                ('Wins', AppColors.primary, false),
+                ('Podiums', AppColors.success, false),
+                ('Poles', AppColors.warning, false),
               ]),
               child: GroupedBarChart(
                 labels: [for (final x in d.seasons) "'${x.season % 100}"],
                 series: [
-                  ('Wins', AppColors.chartBar, [for (final x in d.seasons) x.wins.toDouble()]),
-                  ('Podiums', AppColors.coral, [for (final x in d.seasons) x.podiums.toDouble()]),
-                  ('Poles', AppColors.selectedBorder, [for (final x in d.seasons) x.poles.toDouble()]),
+                  ('Wins', AppColors.primary, [for (final x in d.seasons) x.wins.toDouble()]),
+                  ('Podiums', AppColors.success, [for (final x in d.seasons) x.podiums.toDouble()]),
+                  ('Poles', AppColors.warning, [for (final x in d.seasons) x.poles.toDouble()]),
                 ],
               ),
             ),
             const Gap(Space.md),
-            Text(d.note, style: const TextStyle(color: AppColors.pink, fontSize: 12)),
+            Text(d.note, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ],
         );
       },

@@ -67,7 +67,7 @@ class PredictionLayout<T extends PredictionHeader> extends StatelessWidget {
                         'so this prediction is a fair test of the models.'
                     : 'This race is part of the data the models were trained on (2021–2025), so its prediction '
                         'looks more accurate than a prediction for a new race would be.',
-                style: const TextStyle(color: AppColors.pink, fontSize: 11),
+                style: const TextStyle(color: AppColors.textSecondary, fontSize: 11),
               ),
             ]),
           ),

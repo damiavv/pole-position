@@ -23,7 +23,7 @@ class _AccordionSectionState extends State<AccordionSection> {
     return Padding(
       padding: const EdgeInsets.only(bottom: Space.md),
       child: Material(
-        color: AppColors.blush,
+        color: AppColors.surface,
         borderRadius: Radii.largeRadius,
         clipBehavior: Clip.antiAlias,
         child: Column(children: [
@@ -38,7 +38,7 @@ class _AccordionSectionState extends State<AccordionSection> {
                   padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: 14),
                   child: Row(children: [
                     if (widget.icon != null) ...[
-                      Icon(widget.icon, color: AppColors.maroon, size: 22),
+                      Icon(widget.icon, color: AppColors.textPrimary, size: 22),
                       const Gap(Space.md),
                     ],
                     Expanded(
@@ -47,7 +47,7 @@ class _AccordionSectionState extends State<AccordionSection> {
                     AnimatedRotation(
                       turns: _open ? 0.5 : 0,
                       duration: const Duration(milliseconds: 200),
-                      child: const Icon(Icons.expand_more_rounded, color: AppColors.maroon),
+                      child: const Icon(Icons.expand_more_rounded, color: AppColors.textPrimary),
                     ),
                   ]),
                 ),
@@ -92,15 +92,15 @@ class AccordionRow extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(text.toUpperCase(),
                       style: const TextStyle(
-                          color: AppColors.mutedOnCard, fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
+                          color: AppColors.textSecondary, fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
                   if (subtitle != null)
-                    Text(subtitle!, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12)),
+                    Text(subtitle!, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                 ]),
               ),
               if (trailingText != null)
                 Text(trailingText!,
-                    style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w700)),
-              if (onTap != null) const Icon(Icons.chevron_right_rounded, color: AppColors.mutedOnCard),
+                    style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700)),
+              if (onTap != null) const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
             ]),
           ),
         ),
@@ -117,7 +117,7 @@ class ShortcutRow extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: Space.md),
         child: Material(
-          color: AppColors.blush,
+          color: AppColors.surface,
           borderRadius: Radii.largeRadius,
           clipBehavior: Clip.antiAlias,
           child: InkWell(
@@ -127,10 +127,10 @@ class ShortcutRow extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: 14),
                 child: Row(children: [
-                  Icon(icon, color: AppColors.maroon, size: 22),
+                  Icon(icon, color: AppColors.textPrimary, size: 22),
                   const Gap(Space.md),
                   Expanded(child: Text(title.toUpperCase(), style: Theme.of(context).textTheme.titleMedium)),
-                  const Icon(Icons.chevron_right_rounded, color: AppColors.maroon),
+                  const Icon(Icons.chevron_right_rounded, color: AppColors.textPrimary),
                 ]),
               ),
             ),

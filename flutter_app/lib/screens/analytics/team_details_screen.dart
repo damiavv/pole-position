@@ -54,8 +54,8 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
           for (final x in lines)
             ChartSeries(
               label: x.team,
-              color: AppColors.team(x.team),
-              dashed: !usedColours.add(AppColors.team(x.team)),
+              color: AppColors.teamOnDark(x.team),
+              dashed: !usedColours.add(AppColors.teamOnDark(x.team)),
               spots: [for (final r in x.rounds) FlSpot(r.round.toDouble(), r.cumulativePoints)],
             ),
         ];
@@ -75,19 +75,19 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
                   sel?.championshipPosition == null
                       ? '${t.selectedSeason}'
                       : 'P${sel!.championshipPosition} in the ${t.selectedSeason} constructors\' championship',
-                  style: const TextStyle(color: AppColors.white, fontSize: 15, fontWeight: FontWeight.w600),
+                  style: const TextStyle(color: AppColors.textPrimary, fontSize: 15, fontWeight: FontWeight.w600),
                 ),
               ),
               IconButton(
                 tooltip: fav ? 'Remove favourite team' : 'Set as favourite team',
                 onPressed: () => s.setFavouriteTeam(fav ? null : t.team),
-                icon: Icon(fav ? Icons.star_rounded : Icons.star_outline_rounded, color: AppColors.coral, size: 30),
+                icon: Icon(fav ? Icons.star_rounded : Icons.star_outline_rounded, color: AppColors.primary, size: 30),
               ),
             ]),
             if (t.relatedNames.isNotEmpty) ...[
               const Gap(Space.sm),
               Text('Also raced as: ${t.relatedNames.join(', ')} (separate entries in the data).',
-                  style: const TextStyle(color: AppColors.pink, fontSize: 12)),
+                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             ],
             const Gap(Space.lg),
             if (sel != null)
@@ -109,14 +109,14 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
             StatChartCard(
               title: 'Wins and podiums per season',
               legend: const ChartLegend(items: [
-                ('Wins', AppColors.chartBar, false),
-                ('Podiums', AppColors.coral, false),
+                ('Wins', AppColors.primary, false),
+                ('Podiums', AppColors.success, false),
               ]),
               child: GroupedBarChart(
                 labels: [for (final x in t.seasons) "'${x.season % 100}"],
                 series: [
-                  ('Wins', AppColors.chartBar, [for (final x in t.seasons) x.wins.toDouble()]),
-                  ('Podiums', AppColors.coral, [for (final x in t.seasons) x.podiums.toDouble()]),
+                  ('Wins', AppColors.primary, [for (final x in t.seasons) x.wins.toDouble()]),
+                  ('Podiums', AppColors.success, [for (final x in t.seasons) x.podiums.toDouble()]),
                 ],
               ),
             ),
@@ -138,7 +138,7 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
                 ]),
               ),
             const Gap(Space.md),
-            Text(t.note, style: const TextStyle(color: AppColors.pink, fontSize: 12)),
+            Text(t.note, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ],
         );
       },
@@ -156,13 +156,13 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(d.driverName.toUpperCase(),
-                    style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 14, fontWeight: FontWeight.w600)),
-                Text('${d.races} races', style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12)),
+                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 14, fontWeight: FontWeight.w600)),
+                Text('${d.races} races', style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
               ]),
             ),
             Text('${pts(d.points)} pts',
-                style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w700)),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.mutedOnCard),
+                style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700)),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
           ]),
         ),
       );

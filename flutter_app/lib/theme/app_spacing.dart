@@ -1,4 +1,4 @@
-// Spacing and corner radius tokens from design/DESIGN.md (sections 1.4 and 1.5).
+// Spacing and corner radius tokens from design/DESIGN.md v2 (section 2.3).
 import 'package:flutter/material.dart';
 
 class Space {
@@ -13,8 +13,8 @@ class Space {
 
 class Radii {
   Radii._();
-  static const double card = 12; // race cards, chart cards, stat tiles
-  static const double large = 20; // accordions, table cards
+  static const double card = 16; // cards, chart cards, stat tiles
+  static const double large = 16; // large cards (same radius in v2)
   static final cardRadius = BorderRadius.circular(card);
   static final largeRadius = BorderRadius.circular(large);
 }

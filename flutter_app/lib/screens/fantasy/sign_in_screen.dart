@@ -13,8 +13,8 @@ class SignInScreen extends StatefulWidget {
   State<SignInScreen> createState() => _SignInScreenState();
 }
 
-// Text buttons sit on the maroon page background here, so they use the light colour.
-final _linkStyle = TextButton.styleFrom(foregroundColor: AppColors.blush);
+// Text buttons sit on the dark page background here, so they use the light colour.
+final _linkStyle = TextButton.styleFrom(foregroundColor: AppColors.textPrimary);
 
 class _SignInScreenState extends State<SignInScreen> {
   late bool _create = widget.createAccount;
@@ -78,7 +78,7 @@ class _SignInScreenState extends State<SignInScreen> {
         const Text(
           'Fantasy Mode needs an account so your teams and points are saved. '
           'Only your email is stored; no other personal details.',
-          style: TextStyle(color: AppColors.pink, fontSize: 12),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
         ),
         const Gap(Space.lg),
         TextField(
@@ -86,11 +86,11 @@ class _SignInScreenState extends State<SignInScreen> {
           controller: _email,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.email],
-          style: const TextStyle(color: AppColors.maroon),
-          cursorColor: AppColors.maroon,
+          style: const TextStyle(color: AppColors.textPrimary),
+          cursorColor: AppColors.textPrimary,
           decoration: const InputDecoration(
             hintText: 'Email',
-            prefixIcon: Icon(Icons.mail_outline_rounded, color: AppColors.maroon),
+            prefixIcon: Icon(Icons.mail_outline_rounded, color: AppColors.textPrimary),
           ),
         ),
         const Gap(Space.md),
@@ -99,11 +99,11 @@ class _SignInScreenState extends State<SignInScreen> {
           controller: _password,
           obscureText: true,
           autofillHints: const [AutofillHints.password],
-          style: const TextStyle(color: AppColors.maroon),
-          cursorColor: AppColors.maroon,
+          style: const TextStyle(color: AppColors.textPrimary),
+          cursorColor: AppColors.textPrimary,
           decoration: InputDecoration(
             hintText: _create ? 'Password (at least 6 characters)' : 'Password',
-            prefixIcon: const Icon(Icons.lock_outline_rounded, color: AppColors.maroon),
+            prefixIcon: const Icon(Icons.lock_outline_rounded, color: AppColors.textPrimary),
           ),
           onSubmitted: (_) => _submit(),
         ),
@@ -111,12 +111,12 @@ class _SignInScreenState extends State<SignInScreen> {
           const Gap(Space.md),
           Text(
             _error!,
-            style: const TextStyle(color: AppColors.coral, fontSize: 13, fontWeight: FontWeight.w600),
+            style: const TextStyle(color: AppColors.primaryText, fontSize: 13, fontWeight: FontWeight.w600),
           ),
         ],
         if (_info != null) ...[
           const Gap(Space.md),
-          Text(_info!, style: const TextStyle(color: AppColors.blush, fontSize: 13)),
+          Text(_info!, style: const TextStyle(color: AppColors.textPrimary, fontSize: 13)),
         ],
         const Gap(Space.lg),
         FilledButton(

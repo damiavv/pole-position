@@ -36,7 +36,7 @@ class HomeScreen extends StatelessWidget {
               IconButton(
                 tooltip: 'Search',
                 onPressed: () => push(context, const SearchScreen()),
-                icon: const Icon(Icons.search_rounded, color: AppColors.blush, size: 28),
+                icon: const Icon(Icons.search_rounded, color: AppColors.textPrimary, size: 28),
               ),
             ]),
             SectionHeading('Race',
@@ -96,7 +96,7 @@ class _PredictionPreview extends StatelessWidget {
                 highlight: top[i].driver == s.favouriteDriver,
               ),
             const Text('Winner chance. Estimates, not guarantees.',
-                style: TextStyle(color: AppColors.mutedOnCard, fontSize: 11)),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
           ]),
         );
       },
@@ -128,15 +128,15 @@ class _ResultsPreview extends StatelessWidget {
                     SizedBox(
                       width: 30,
                       child: Text('P${e.position}',
-                          style: const TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w700)),
+                          style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
                     ),
                     DriverAvatar(code: e.driver, team: e.team, size: 32, highlight: e.driver == s.favouriteDriver),
                     const Gap(Space.md),
                     Expanded(
                       child: Text(e.driverName.toUpperCase(),
-                          style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w600)),
+                          style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600)),
                     ),
-                    Text(e.team, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12)),
+                    Text(e.team, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                   ]),
                 ),
               ),

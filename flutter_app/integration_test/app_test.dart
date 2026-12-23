@@ -24,7 +24,7 @@ final server = ApiClient();
 Future<void> settle(WidgetTester tester, {Finder? until}) async {
   for (var i = 0; i < 100; i++) {
     await tester.pump(const Duration(milliseconds: 100));
-    final loading = find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
+    final loading = find.byType(LoadingView).evaluate().isNotEmpty || find.byType(CircularProgressIndicator).evaluate().isNotEmpty;
     final found = until == null || until.evaluate().isNotEmpty;
     if (!loading && found) break;
   }

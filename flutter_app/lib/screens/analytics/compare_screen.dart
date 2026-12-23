@@ -56,7 +56,7 @@ class _CompareScreenState extends State<CompareScreen> {
                         value: a, rows: rows, exclude: b, onChanged: (v) => setState(() => _a = v))),
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: Space.sm),
-                  child: Text('vs', style: TextStyle(color: AppColors.blush, fontWeight: FontWeight.w700)),
+                  child: Text('vs', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
                 ),
                 Expanded(
                     child: _DriverPicker(
@@ -88,7 +88,7 @@ class _DriverPicker extends StatelessWidget {
     return PopupMenuButton<String>(
       tooltip: 'Choose driver',
       onSelected: onChanged,
-      color: AppColors.blush,
+      color: AppColors.surface,
       itemBuilder: (_) => [
         for (final r in rows)
           if (r.driver != exclude)
@@ -97,13 +97,13 @@ class _DriverPicker extends StatelessWidget {
               child: Row(children: [
                 DriverAvatar(code: r.driver!, team: r.team, size: 28),
                 const Gap(Space.sm),
-                Text(r.driverName!, style: const TextStyle(color: AppColors.maroon, fontSize: 13)),
+                Text(r.driverName!, style: const TextStyle(color: AppColors.textPrimary, fontSize: 13)),
               ]),
             ),
       ],
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: 6),
-        decoration: BoxDecoration(color: AppColors.blush, borderRadius: BorderRadius.circular(999)),
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(999)),
         child: Row(children: [
           DriverAvatar(code: row.driver!, team: row.team, size: 32),
           const Gap(Space.sm),
@@ -111,9 +111,9 @@ class _DriverPicker extends StatelessWidget {
             child: Text(row.driverName!.split(' ').last.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w700, fontSize: 13)),
+                style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 13)),
           ),
-          const Icon(Icons.arrow_drop_down_rounded, color: AppColors.maroon),
+          const Icon(Icons.arrow_drop_down_rounded, color: AppColors.textPrimary),
         ]),
       ),
     );
@@ -129,8 +129,8 @@ class _ComparisonView extends StatelessWidget {
   Widget build(BuildContext context) {
     final a = c.drivers[0];
     final b = c.drivers[1];
-    final ca = AppColors.team(a.team);
-    final cb = AppColors.team(b.team);
+    final ca = AppColors.teamOnDark(a.team);
+    final cb = AppColors.teamOnDark(b.team);
     final sameColour = ca == cb; // teammates: second line dashed
     String fmt(int? v) => v == null ? '–' : '$v';
 
@@ -152,12 +152,12 @@ class _ComparisonView extends StatelessWidget {
       if (c.racesCompared != null)
         BlushCard(
           child: Column(children: [
-            const Text('HEAD-TO-HEAD', style: TextStyle(color: AppColors.mutedOnCard, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1)),
+            const Text('HEAD-TO-HEAD', style: TextStyle(color: AppColors.textSecondary, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1)),
             const Gap(Space.xs),
             Text('${a.driver}  ${c.headToHead[a.driver] ?? 0} – ${c.headToHead[b.driver] ?? 0}  ${b.driver}',
-                style: const TextStyle(color: AppColors.maroon, fontSize: 30, fontWeight: FontWeight.w700)),
+                style: const TextStyle(color: AppColors.textPrimary, fontSize: 30, fontWeight: FontWeight.w700)),
             Text('Who finished ahead, over the ${c.racesCompared} races compared',
-                textAlign: TextAlign.center, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12)),
+                textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ]),
         ),
       const Gap(Space.md),
@@ -177,7 +177,7 @@ class _ComparisonView extends StatelessWidget {
         ],
       ),
       const Gap(Space.xs),
-      const Text('Bold = better value.', style: TextStyle(color: AppColors.pink, fontSize: 11)),
+      const Text('Bold = better value.', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
       const Gap(Space.md),
       StatChartCard(
         title: 'Points progression',

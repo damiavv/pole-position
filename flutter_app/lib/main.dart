@@ -50,7 +50,7 @@ class _PolePositionAppState extends State<PolePositionApp> {
           theme: buildAppTheme(),
           // On wide screens (e.g. Chrome on a PC) keep a phone-like width.
           builder: (context, child) => ColoredBox(
-            color: AppColors.maroonDeep,
+            color: AppColors.background,
             child: Center(
               child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: child),
             ),

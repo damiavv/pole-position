@@ -98,7 +98,7 @@ class _RaceBodyState extends State<_RaceBody> {
           ),
           actions: [
             TextButton(
-              style: TextButton.styleFrom(foregroundColor: AppColors.blush),
+              style: TextButton.styleFrom(foregroundColor: AppColors.textPrimary),
               onPressed: () => Navigator.pop(ctx, false),
               child: const Text('Cancel'),
             ),
@@ -151,7 +151,7 @@ class _RaceBodyState extends State<_RaceBody> {
     return PageScaffold(
       title: 'Fantasy',
       bottom: Container(
-        color: AppColors.maroonDeep,
+        color: AppColors.background,
         padding: const EdgeInsets.fromLTRB(Space.xl, Space.sm, Space.xl, Space.md),
         child: SafeArea(
           top: false,
@@ -164,7 +164,7 @@ class _RaceBodyState extends State<_RaceBody> {
                   padding: const EdgeInsets.only(bottom: Space.xs),
                   child: Text(
                     _error!,
-                    style: const TextStyle(color: AppColors.coral, fontSize: 12, fontWeight: FontWeight.w600),
+                    style: const TextStyle(color: AppColors.primaryText, fontSize: 12, fontWeight: FontWeight.w600),
                   ),
                 ),
               if (saveHint != null)
@@ -173,7 +173,7 @@ class _RaceBodyState extends State<_RaceBody> {
                   child: Text(
                     saveHint,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: AppColors.pink, fontSize: 12),
+                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
                   ),
                 ),
               FilledButton(
@@ -199,13 +199,13 @@ class _RaceBodyState extends State<_RaceBody> {
                   Expanded(
                     child: Text(
                       '${money(_cost)} of ${money(r.budget)}',
-                      style: const TextStyle(color: AppColors.maroon, fontSize: 18, fontWeight: FontWeight.w700),
+                      style: const TextStyle(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.w700),
                     ),
                   ),
                   Text(
                     left >= 0 ? '${money(left)} left' : 'Over by ${money(-left)}',
                     style: TextStyle(
-                      color: left >= 0 ? AppColors.mutedOnCard : AppColors.headerRed,
+                      color: left >= 0 ? AppColors.textSecondary : AppColors.warning,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -218,14 +218,14 @@ class _RaceBodyState extends State<_RaceBody> {
                 child: LinearProgressIndicator(
                   value: (_cost / r.budget).clamp(0.0, 1.0),
                   minHeight: 10,
-                  backgroundColor: AppColors.blushSelected,
-                  color: _overBudget ? AppColors.headerRed : AppColors.coral,
+                  backgroundColor: AppColors.surfaceRaised,
+                  color: _overBudget ? AppColors.warning : AppColors.primary,
                 ),
               ),
               const Gap(Space.sm),
               Text(
                 'Drivers ${_picked.length}/5 · Constructor ${_constructor == null ? '0' : '1'}/1 · Predicted $_predicted pts',
-                style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12),
+                style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
               const Gap(Space.sm),
               Row(
@@ -243,7 +243,7 @@ class _RaceBodyState extends State<_RaceBody> {
                       _picked.clear();
                       _constructor = null;
                     }),
-                    style: TextButton.styleFrom(foregroundColor: AppColors.maroon),
+                    style: TextButton.styleFrom(foregroundColor: AppColors.textPrimary),
                     child: const Text('Clear'),
                   ),
                 ],
@@ -252,7 +252,7 @@ class _RaceBodyState extends State<_RaceBody> {
                 Text(
                   'Suggested: ${r.suggested!.drivers.join(', ')} + ${r.suggested!.constructor} · '
                   '${money(r.suggested!.cost)} · ${r.suggested!.predictedPoints} predicted pts',
-                  style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11),
+                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 11),
                 ),
             ],
           ),
@@ -260,7 +260,7 @@ class _RaceBodyState extends State<_RaceBody> {
         const SectionHeading('Drivers', top: Space.lg),
         const Text(
           'In predicted order. Tap to add or remove (5 drivers).',
-          style: TextStyle(color: AppColors.pink, fontSize: 12),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
         ),
         const Gap(Space.sm),
         BlushCard(
@@ -331,11 +331,11 @@ class _RaceHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(r.event.toUpperCase(), style: Theme.of(context).textTheme.titleLarge!.copyWith(fontSize: 16)),
-        Text('Round ${r.round} · ${r.season}', style: const TextStyle(color: AppColors.pink, fontSize: 12)),
+        Text('Round ${r.round} · ${r.season}', style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
         const Gap(Space.sm),
         DisclaimerBanner(text: modeText),
         const Gap(Space.xs),
-        Text(stageText, style: const TextStyle(color: AppColors.pink, fontSize: 11)),
+        Text(stageText, style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
       ],
     );
   }
@@ -373,7 +373,7 @@ class _PickRow extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 3),
           padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.sm),
           decoration: BoxDecoration(
-            color: selected ? AppColors.blushSelected : null,
+            color: selected ? AppColors.surfaceRaised : null,
             borderRadius: BorderRadius.circular(Radii.card),
           ),
           child: Row(
@@ -388,9 +388,9 @@ class _PickRow extends StatelessWidget {
                       title.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w700),
+                      style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700),
                     ),
-                    Text(subtitle, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11, height: 1.3)),
+                    Text(subtitle, style: const TextStyle(color: AppColors.textSecondary, fontSize: 11, height: 1.3)),
                   ],
                 ),
               ),
@@ -400,15 +400,15 @@ class _PickRow extends StatelessWidget {
                 children: [
                   Text(
                     money(price),
-                    style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w700),
+                    style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700),
                   ),
-                  Text('$predicted pts', style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11)),
+                  Text('$predicted pts', style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
                 ],
               ),
               const Gap(Space.sm),
               Icon(
                 selected ? Icons.check_circle_rounded : Icons.add_circle_outline_rounded,
-                color: selected ? AppColors.maroon : AppColors.mutedOnCard,
+                color: selected ? AppColors.textPrimary : AppColors.textSecondary,
               ),
             ],
           ),
@@ -453,7 +453,7 @@ class _TeamView extends StatelessWidget {
           child: res == null
               ? Text(
                   'Your team is locked (predicted ${team.predictedPoints} pts). Points appear after the race result is added.',
-                  style: const TextStyle(color: AppColors.maroon, fontSize: 13),
+                  style: const TextStyle(color: AppColors.textPrimary, fontSize: 13),
                 )
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -461,7 +461,7 @@ class _TeamView extends StatelessWidget {
                     const Text(
                       'YOUR POINTS',
                       style: TextStyle(
-                        color: AppColors.mutedOnCard,
+                        color: AppColors.textSecondary,
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1,
@@ -469,16 +469,16 @@ class _TeamView extends StatelessWidget {
                     ),
                     Text(
                       '${res.totalPoints} pts',
-                      style: const TextStyle(color: AppColors.maroon, fontSize: 32, fontWeight: FontWeight.w700),
+                      style: const TextStyle(color: AppColors.textPrimary, fontSize: 32, fontWeight: FontWeight.w700),
                     ),
                     Text(
                       'Drivers ${res.driverPoints} + constructor ${res.constructorPoints} · predicted ${team.predictedPoints}',
-                      style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12),
+                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
                     ),
                     const Gap(Space.sm),
                     Text(
                       _compare(res.totalPoints, res.suggestedPoints),
-                      style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w600),
+                      style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
@@ -516,7 +516,7 @@ class _TeamView extends StatelessWidget {
             child: Text(
               '${res!.suggestedTeam!.drivers.join(', ')} + ${res.suggestedTeam!.constructor}\n'
               'Predicted ${res.suggestedTeam!.predictedPoints} pts · real ${res.suggestedPoints} pts',
-              style: const TextStyle(color: AppColors.maroon, fontSize: 13, height: 1.4),
+              style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, height: 1.4),
             ),
           ),
         ],
@@ -559,16 +559,16 @@ class _ScoreRow extends StatelessWidget {
                 title.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w700),
+                style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700),
               ),
-              Text(detail, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11)),
+              Text(detail, style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
             ],
           ),
         ),
         if (points != null)
           Text(
             '$points pts',
-            style: const TextStyle(color: AppColors.maroon, fontSize: 14, fontWeight: FontWeight.w700),
+            style: const TextStyle(color: AppColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w700),
           ),
       ],
     ),

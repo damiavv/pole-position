@@ -26,19 +26,19 @@ class PodiumScreen extends StatelessWidget {
           const Gap(Space.sm),
           const Center(
             child: Text('MOST LIKELY PODIUM',
-                style: TextStyle(color: AppColors.blush, fontWeight: FontWeight.w700, letterSpacing: 2)),
+                style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, letterSpacing: 2)),
           ),
           const Gap(Space.md),
           PodiumView(
             top3: ranked.take(3).toList(),
             onTap: (d) => push(context, DriverDetailsScreen(code: d.driver, season: p.season)),
           ),
-          Container(height: 6, color: AppColors.maroonDeep),
+          Container(height: 6, color: AppColors.background),
           const Gap(Space.md),
           const Text(
             'The model estimates each driver\'s chance of finishing in the top 3. It does not predict '
             'the order on the podium, so the blocks are sorted by podium chance.',
-            style: TextStyle(color: AppColors.pink, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
           const SectionHeading('Next most likely', top: Space.lg),
           BlushCard(

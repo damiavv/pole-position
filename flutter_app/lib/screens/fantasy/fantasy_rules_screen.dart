@@ -37,7 +37,7 @@ class FantasyRulesScreen extends StatelessWidget {
                 const Text(
                   'FINISHING POSITION POINTS',
                   style: TextStyle(
-                    color: AppColors.mutedOnCard,
+                    color: AppColors.textSecondary,
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1,
@@ -52,12 +52,12 @@ class FantasyRulesScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                         decoration: BoxDecoration(
-                          color: AppColors.chartSurface,
+                          color: AppColors.surfaceRaised,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           'P${e.key}: ${e.value}',
-                          style: const TextStyle(color: AppColors.maroon, fontSize: 12, fontWeight: FontWeight.w700),
+                          style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w700),
                         ),
                       ),
                   ],
@@ -65,7 +65,7 @@ class FantasyRulesScreen extends StatelessWidget {
                 const Gap(Space.sm),
                 const Text(
                   'Example: starts P8, finishes P5 → 10 + 3 places gained = 13 points.',
-                  style: TextStyle(color: AppColors.maroon, fontSize: 12),
+                  style: TextStyle(color: AppColors.textPrimary, fontSize: 12),
                 ),
               ],
             ),
@@ -103,7 +103,7 @@ class _RuleCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: AppColors.maroon, size: 22),
+          Icon(icon, color: AppColors.textPrimary, size: 22),
           const Gap(Space.md),
           Expanded(
             child: Column(
@@ -112,14 +112,14 @@ class _RuleCard extends StatelessWidget {
                 Text(
                   title.toUpperCase(),
                   style: const TextStyle(
-                    color: AppColors.maroon,
+                    color: AppColors.textPrimary,
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     letterSpacing: 0.5,
                   ),
                 ),
                 const Gap(Space.xs),
-                Text(text, style: const TextStyle(color: AppColors.maroon, fontSize: 13, height: 1.35)),
+                Text(text, style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, height: 1.35)),
               ],
             ),
           ),

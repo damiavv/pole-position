@@ -33,11 +33,11 @@ class _SearchScreenState extends State<SearchScreen> {
       children: [
         TextField(
           autofocus: true,
-          style: const TextStyle(color: AppColors.maroon),
-          cursorColor: AppColors.maroon,
+          style: const TextStyle(color: AppColors.textPrimary),
+          cursorColor: AppColors.textPrimary,
           decoration: const InputDecoration(
             hintText: 'Driver, team or race',
-            prefixIcon: Icon(Icons.search_rounded, color: AppColors.maroon),
+            prefixIcon: Icon(Icons.search_rounded, color: AppColors.textPrimary),
           ),
           onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
         ),

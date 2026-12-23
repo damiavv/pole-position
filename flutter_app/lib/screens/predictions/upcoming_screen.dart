@@ -143,8 +143,8 @@ class _WhatIfState extends State<_WhatIf> {
     final q = _quali;
     final s = AppScope.of(context);
     final buttonStyle = OutlinedButton.styleFrom(
-      foregroundColor: AppColors.blush,
-      side: const BorderSide(color: AppColors.blush),
+      foregroundColor: AppColors.textPrimary,
+      side: const BorderSide(color: AppColors.textPrimary),
       shape: const StadiumBorder(),
     );
     return PageScaffold(
@@ -158,12 +158,12 @@ class _WhatIfState extends State<_WhatIf> {
         Text(
           'An extra race after ${widget.last.event} ${widget.last.season}, with the same line-up. '
           'Form and points come from the ${widget.last.season} season. What-if results are not saved.',
-          style: const TextStyle(color: AppColors.pink, fontSize: 12),
+          style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
         ),
         const SectionHeading('Stage 1 · before qualifying', top: Space.lg),
         const Text(
           'Predict qualifying from the line-up only (recent qualifying, form and points).',
-          style: TextStyle(color: AppColors.pink, fontSize: 12),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
         ),
         const Gap(Space.sm),
         OutlinedButton.icon(
@@ -177,7 +177,7 @@ class _WhatIfState extends State<_WhatIf> {
           Text(
             'Most likely pole: ${q.drivers.first.driverName} (${pct(q.drivers.first.poleChance)}). '
             'Pole is hard to predict; the top 10 is more reliable.',
-            style: const TextStyle(color: AppColors.blush, fontSize: 12, fontWeight: FontWeight.w600),
+            style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600),
           ),
           const Gap(Space.sm),
           BlushCard(
@@ -188,7 +188,7 @@ class _WhatIfState extends State<_WhatIf> {
                 padding: EdgeInsets.only(top: Space.sm),
                 child: Text('PREDICTED TOP 10 (TOP-10 CHANCE)',
                     style: TextStyle(
-                        color: AppColors.mutedOnCard, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+                        color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
               ),
               for (final (i, d) in q.byTop10Chance.take(10).indexed)
                 ProbabilityBarRow(
@@ -210,7 +210,7 @@ class _WhatIfState extends State<_WhatIf> {
         const Text(
           'Drag drivers (or use the arrows) to set the qualifying order; the grid follows it. '
           'Then predict the race winner and podium.',
-          style: TextStyle(color: AppColors.pink, fontSize: 12),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
         ),
         const Gap(Space.md),
         Row(children: [
@@ -236,11 +236,11 @@ class _WhatIfState extends State<_WhatIf> {
           WinnerRanking(p: p),
           const SectionHeading('Most likely podium'),
           PodiumView(top3: p.byPodiumChance.take(3).toList()),
-          Container(height: 6, color: AppColors.maroonDeep),
+          Container(height: 6, color: AppColors.background),
         ],
         const SectionHeading('Qualifying order', top: Space.lg),
         Material(
-          color: AppColors.blush,
+          color: AppColors.surface,
           borderRadius: Radii.largeRadius,
           clipBehavior: Clip.antiAlias,
           child: ReorderableListView.builder(
@@ -253,13 +253,13 @@ class _WhatIfState extends State<_WhatIf> {
               final e = _order[i];
               return Container(
                 key: ValueKey(e.driver),
-                color: AppColors.blush,
+                color: AppColors.surface,
                 padding: const EdgeInsets.only(left: Space.lg),
                 child: Row(children: [
                   SizedBox(
                     width: 34,
                     child: Text('P${i + 1}',
-                        style: const TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w700, fontSize: 13)),
+                        style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 13)),
                   ),
                   DriverAvatar(code: e.driver, team: e.team, size: 30),
                   const Gap(Space.sm),
@@ -267,29 +267,29 @@ class _WhatIfState extends State<_WhatIf> {
                     child: Text(e.driverName.toUpperCase(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w600)),
+                        style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600)),
                   ),
                   IconButton(
                     tooltip: 'Move ${e.driver} up',
                     visualDensity: VisualDensity.compact,
                     onPressed: i == 0 ? null : () => _move(i, i - 1),
-                    color: AppColors.maroon,
-                    disabledColor: AppColors.blushSelected,
+                    color: AppColors.textPrimary,
+                    disabledColor: AppColors.surfaceRaised,
                     icon: const Icon(Icons.keyboard_arrow_up_rounded),
                   ),
                   IconButton(
                     tooltip: 'Move ${e.driver} down',
                     visualDensity: VisualDensity.compact,
                     onPressed: i == _order.length - 1 ? null : () => _move(i, i + 1),
-                    color: AppColors.maroon,
-                    disabledColor: AppColors.blushSelected,
+                    color: AppColors.textPrimary,
+                    disabledColor: AppColors.surfaceRaised,
                     icon: const Icon(Icons.keyboard_arrow_down_rounded),
                   ),
                   ReorderableDragStartListener(
                     index: i,
                     child: const Padding(
                       padding: EdgeInsets.all(Space.md),
-                      child: Icon(Icons.drag_handle_rounded, color: AppColors.mutedOnCard),
+                      child: Icon(Icons.drag_handle_rounded, color: AppColors.textSecondary),
                     ),
                   ),
                 ]),

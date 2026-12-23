@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
-/// chartSurface card with a title, subtitle, chart and optional legend.
+/// Dark chart card with a title, subtitle, chart and optional legend.
 class StatChartCard extends StatelessWidget {
   const StatChartCard({super.key, required this.title, this.subtitle, required this.child, this.legend, this.height = 200});
   final String title;
@@ -16,10 +16,10 @@ class StatChartCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.fromLTRB(Space.lg, Space.lg, Space.lg, Space.md),
-        decoration: BoxDecoration(color: AppColors.chartSurface, borderRadius: Radii.cardRadius),
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: Radii.cardRadius),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(title.toUpperCase(), style: Theme.of(context).textTheme.titleSmall),
-          if (subtitle != null) Text(subtitle!, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 12)),
+          if (subtitle != null) Text(subtitle!, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           const Gap(Space.md),
           SizedBox(height: height, child: child),
           if (legend != null) ...[const Gap(Space.sm), legend!],
@@ -52,7 +52,7 @@ class ChartLegend extends StatelessWidget {
                 child: CustomPaint(painter: _LegendLine(color, dashed)),
               ),
               const Gap(Space.xs),
-              Text(label, style: const TextStyle(color: AppColors.maroon, fontSize: 12, fontWeight: FontWeight.w600)),
+              Text(label, style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600)),
             ]),
         ],
       );
@@ -87,7 +87,7 @@ class _LegendLine extends CustomPainter {
 bool _offInterval(double v, TitleMeta meta) =>
     v == meta.max && v != meta.min && (v / meta.appliedInterval - (v / meta.appliedInterval).round()).abs() > 1e-6;
 
-const _axisStyle = TextStyle(color: AppColors.mutedOnCard, fontSize: 10, fontWeight: FontWeight.w500);
+const _axisStyle = TextStyle(color: AppColors.textSecondary, fontSize: 10, fontWeight: FontWeight.w500);
 
 /// Line chart with x = round. If [reversed], y is a position and P1 is at the top.
 class SeriesLineChart extends StatelessWidget {
@@ -114,7 +114,7 @@ class SeriesLineChart extends StatelessWidget {
     double flip(double y) => reversed ? -y : y;
     final allX = [for (final s in series) for (final p in s.spots) if (p != FlSpot.nullSpot) p.x];
     if (allX.isEmpty) {
-      return const Center(child: Text('No data', style: TextStyle(color: AppColors.mutedOnCard)));
+      return const Center(child: Text('No data', style: TextStyle(color: AppColors.textSecondary)));
     }
     final minX = allX.reduce((a, b) => a < b ? a : b);
     final maxX = allX.reduce((a, b) => a > b ? a : b);
@@ -177,7 +177,7 @@ class SeriesLineChart extends StatelessWidget {
         ),
         lineTouchData: LineTouchData(
           touchTooltipData: LineTouchTooltipData(
-            getTooltipColor: (_) => AppColors.maroon,
+            getTooltipColor: (_) => AppColors.surfaceRaised,
             fitInsideHorizontally: true,
             fitInsideVertically: true,
             getTooltipItems: (touched) => [
@@ -185,7 +185,7 @@ class SeriesLineChart extends StatelessWidget {
                 LineTooltipItem(
                   '${t == touched.first ? '${xLabel?.call(t.x.round()) ?? 'Round ${t.x.round()}'}\n' : ''}'
                   '${series[t.barIndex].label}: ${valueLabel?.call(flip(t.y)) ?? (reversed ? 'P${flip(t.y).round()}' : flip(t.y).toStringAsFixed(0))}',
-                  TextStyle(color: series.length > 1 ? AppColors.blush : AppColors.white, fontSize: 11, fontWeight: FontWeight.w600),
+                  TextStyle(color: AppColors.textPrimary, fontSize: 11, fontWeight: FontWeight.w600),
                 ),
             ],
           ),
@@ -251,12 +251,12 @@ class GroupedBarChart extends StatelessWidget {
         ),
         barTouchData: BarTouchData(
           touchTooltipData: BarTouchTooltipData(
-            getTooltipColor: (_) => AppColors.maroon,
+            getTooltipColor: (_) => AppColors.surfaceRaised,
             fitInsideHorizontally: true,
             fitInsideVertically: true,
             getTooltipItem: (group, _, rod, rodIndex) => BarTooltipItem(
               '${labels[group.x]} · ${series[rodIndex].$1}: ${rod.toY.toStringAsFixed(0)}',
-              const TextStyle(color: AppColors.white, fontSize: 11, fontWeight: FontWeight.w600),
+              const TextStyle(color: AppColors.textPrimary, fontSize: 11, fontWeight: FontWeight.w600),
             ),
           ),
         ),

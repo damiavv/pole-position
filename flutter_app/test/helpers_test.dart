@@ -6,6 +6,7 @@ import 'package:pole_position/models/prediction.dart';
 import 'package:pole_position/models/race.dart';
 import 'package:pole_position/screens/predictions/insights_screen.dart';
 import 'package:pole_position/theme/app_colors.dart';
+import 'package:pole_position/theme/glossary.dart';
 import 'package:pole_position/widgets/common.dart';
 
 PredictedDriver driverWith(PredictionInputs inputs) => PredictedDriver(
@@ -41,7 +42,20 @@ void main() {
   test('team colours include the 2026 teams and have a fallback', () {
     expect(AppColors.team('Audi'), const Color(0xFF9B1B30));
     expect(AppColors.team('Cadillac F1 Team'), const Color(0xFF3C3C3C));
-    expect(AppColors.team('Not A Team'), AppColors.mutedOnCard);
+    expect(AppColors.team('Not A Team'), AppColors.textSecondary);
+  });
+
+  test('very dark team colours are lightened for stripes and lines on dark cards', () {
+    final cadillac = AppColors.teamOnDark('Cadillac F1 Team');
+    expect(cadillac.computeLuminance(), greaterThan(AppColors.team('Cadillac F1 Team').computeLuminance()));
+    expect(AppColors.teamOnDark('McLaren'), AppColors.team('McLaren')); // bright colours unchanged
+  });
+
+  test('every glossary term has a one-sentence explanation', () {
+    for (final e in Glossary.terms.entries) {
+      expect(e.value, endsWith('.'), reason: e.key);
+    }
+    expect(Glossary.explain('Pole position'), contains('fastest qualifying lap'));
   });
 
   group('prediction reason', () {

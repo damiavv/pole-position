@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import '../models/prediction.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../theme/app_theme.dart';
 import 'avatars.dart';
+import 'broadcast.dart';
 import 'common.dart';
 
 class ProbabilityBarRow extends StatelessWidget {
@@ -34,50 +36,52 @@ class ProbabilityBarRow extends StatelessWidget {
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: Space.sm),
+          padding: const EdgeInsets.symmetric(vertical: Space.xs + 2),
+          // Timing-tower row: position box, team stripe, avatar, name + chance bar, percentage.
           child: Row(children: [
-            SizedBox(
-              width: 26,
-              child: Text('$rank',
-                  style: const TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w700, fontSize: 14)),
-            ),
-            DriverAvatar(code: driver.driver, team: driver.team, size: 36, highlight: highlight),
-            const Gap(Space.md),
+            PositionBox(rank, size: 28),
+            const Gap(Space.sm),
             Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [
+              child: TeamStripe(
+                team: driver.team,
+                child: Row(children: [
+                  DriverAvatar(code: driver.driver, team: driver.team, size: 36, highlight: highlight),
+                  const Gap(Space.md),
                   Expanded(
-                    child: Text(driver.driverName.toUpperCase(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: AppColors.maroon, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Row(children: [
+                        Expanded(
+                          child: Text(driver.driverName.toUpperCase(),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                  color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
+                        ),
+                        if (caption != null) ...[
+                          const Gap(Space.sm),
+                          Flexible(
+                            child: Text(caption!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                          ),
+                        ],
+                      ]),
+                      const Gap(Space.xs + 2),
+                      ChanceBar(fraction: fraction),
+                    ]),
                   ),
-                  if (caption != null) ...[
-                    const Gap(Space.sm),
-                    Text(caption!, style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11)),
-                  ],
+                  const Gap(Space.md),
+                  SizedBox(
+                    width: 58,
+                    child: Text(pct(value),
+                        textAlign: TextAlign.right,
+                        style: headingFont(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 18)),
+                  ),
                 ]),
-                const Gap(Space.xs),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(999),
-                  child: Stack(children: [
-                    Container(height: 10, color: AppColors.blushSelected),
-                    FractionallySizedBox(
-                      widthFactor: fraction,
-                      child: Container(height: 10, color: AppColors.coral),
-                    ),
-                  ]),
-                ),
-              ]),
-            ),
-            const Gap(Space.md),
-            SizedBox(
-              width: 54,
-              child: Text(pct(value),
-                  textAlign: TextAlign.right,
-                  style: const TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w700, fontSize: 14)),
+              ),
             ),
           ]),
         ),
@@ -86,7 +90,7 @@ class ProbabilityBarRow extends StatelessWidget {
   }
 }
 
-/// Three coral blocks; the tallest is the highest podium chance.
+/// Three red blocks; the tallest is the highest podium chance.
 /// Not P1/P2/P3: the model does not predict exact finishing positions.
 class PodiumView extends StatelessWidget {
   const PodiumView({super.key, required this.top3, this.compact = false, this.onTap});
@@ -127,8 +131,7 @@ class _PodiumBlock extends StatelessWidget {
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
-    final onCard = compact; // compact version sits on a pink card
-    final nameColor = onCard ? AppColors.maroon : AppColors.white;
+    const nameColor = AppColors.textPrimary;
     return Semantics(
       label: '${driver.driverName}, podium chance ${pct(driver.podiumChance)}',
       excludeSemantics: true,
@@ -145,24 +148,25 @@ class _PodiumBlock extends StatelessWidget {
             Text(driver.team,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppColors.pink, fontSize: 11)),
+                style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
           const Gap(Space.xs),
           Container(
             height: height,
             width: double.infinity,
             alignment: Alignment.topCenter,
             padding: const EdgeInsets.only(top: Space.md),
+            // Red block with white text (primaryStrong keeps white text above 4.5:1).
             decoration: const BoxDecoration(
-              color: AppColors.coral,
+              color: AppColors.primaryStrong,
               borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
             ),
             child: Column(children: [
               Text(pct(driver.podiumChance),
-                  style: TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w700, fontSize: compact ? 15 : 22)),
+                  style: headingFont(color: AppColors.onPrimary, fontWeight: FontWeight.w700, fontSize: compact ? 18 : 26)),
               if (!compact)
                 const Text('podium\nchance',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: AppColors.maroon, fontSize: 11, fontWeight: FontWeight.w600, height: 1.1)),
+                    style: TextStyle(color: AppColors.onPrimary, fontSize: 11, fontWeight: FontWeight.w600, height: 1.1)),
             ]),
           ),
         ]),

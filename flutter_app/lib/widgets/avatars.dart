@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_theme.dart';
 
 class DriverAvatar extends StatelessWidget {
   const DriverAvatar({super.key, required this.code, required this.team, this.size = 40, this.highlight = false});
@@ -22,10 +23,10 @@ class DriverAvatar extends StatelessWidget {
         decoration: BoxDecoration(
           color: bg,
           shape: BoxShape.circle,
-          border: highlight ? Border.all(color: AppColors.coral, width: 3) : null,
+          // Favourite: red ring (DESIGN.md v2, 2.3).
+          border: highlight ? Border.all(color: AppColors.primary, width: 2.5) : null,
         ),
-        child: Text(code,
-            style: TextStyle(color: AppColors.onColor(bg), fontSize: size * 0.3, fontWeight: FontWeight.w700)),
+        child: Text(code, style: headingFont(color: AppColors.onColor(bg), fontSize: size * 0.36)),
       ),
     );
   }
@@ -53,8 +54,7 @@ class TeamBadge extends StatelessWidget {
         height: size,
         alignment: Alignment.center,
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(size * 0.28)),
-        child: Text(teamInitials(team),
-            style: TextStyle(color: AppColors.onColor(bg), fontSize: size * 0.3, fontWeight: FontWeight.w700)),
+        child: Text(teamInitials(team), style: headingFont(color: AppColors.onColor(bg), fontSize: size * 0.36)),
       ),
     );
   }
@@ -72,9 +72,9 @@ class FlagCircle extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: const BoxDecoration(color: AppColors.chartSurface, shape: BoxShape.circle),
+      decoration: const BoxDecoration(color: AppColors.surfaceRaised, shape: BoxShape.circle),
       child: code == null
-          ? Icon(Icons.flag_rounded, size: size * 0.6, color: AppColors.maroon)
+          ? Icon(Icons.flag_rounded, size: size * 0.6, color: AppColors.textPrimary)
           : Text(
               String.fromCharCodes(code.toUpperCase().codeUnits.map((c) => 0x1F1E6 + c - 65)),
               style: TextStyle(fontSize: size * 0.62, height: 1.1),

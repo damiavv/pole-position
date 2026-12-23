@@ -1,23 +1,40 @@
-// Shared building blocks used on every screen (design/DESIGN.md section 3.4).
+// Shared building blocks used on every screen (design/DESIGN.md v2, section 6).
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../theme/app_theme.dart';
+import 'broadcast.dart';
 
-/// "POLE" in red + "POSITION" in pink.
+/// "POLE" in racing red + "POSITION" in white, with a small red bar (timing-graphic style).
 class PoleLogo extends StatelessWidget {
   const PoleLogo({super.key, this.size = 30});
   final double size;
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.headlineMedium!.copyWith(fontSize: size, letterSpacing: 3);
-    return Text.rich(
-      TextSpan(children: [
-        TextSpan(text: 'POLE', style: style.copyWith(color: AppColors.logoRed)),
-        TextSpan(text: 'POSITION', style: style.copyWith(color: AppColors.pink)),
+    final style = headingFont(fontSize: size, letterSpacing: 1.5);
+    return Semantics(
+      label: 'Pole Position',
+      excludeSemantics: true,
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Container(
+          width: 6,
+          height: size * 0.9,
+          decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(2)),
+        ),
+        const Gap(Space.sm),
+        // Shrinks instead of overflowing on narrow screens or with large text.
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text.rich(TextSpan(children: [
+              TextSpan(text: 'POLE', style: style.copyWith(color: AppColors.primaryText)),
+              TextSpan(text: 'POSITION', style: style.copyWith(color: AppColors.textPrimary)),
+            ])),
+          ),
+        ),
       ]),
-      semanticsLabel: 'Pole Position',
     );
   }
 }
@@ -30,7 +47,7 @@ class ScreenTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = Theme.of(context).textTheme.headlineMedium!;
-    final style = text.length > 14 ? base.copyWith(fontSize: 22, letterSpacing: 3) : base;
+    final style = text.length > 20 ? base.copyWith(fontSize: 25) : base;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -46,7 +63,7 @@ class ScreenTitle extends StatelessWidget {
   }
 }
 
-/// White uppercase heading on maroon (e.g. RACE, QUICK ACCESS).
+/// Uppercase section heading (e.g. RACE, QUICK ACCESS).
 class SectionHeading extends StatelessWidget {
   const SectionHeading(this.text, {super.key, this.trailing, this.top = Space.xxl});
   final String text;
@@ -67,7 +84,7 @@ class SectionHeading extends StatelessWidget {
       );
 }
 
-/// Blush pill with the season and a dropdown menu.
+/// Season chip with a dropdown menu.
 class SeasonPill extends StatelessWidget {
   const SeasonPill({super.key, required this.value, required this.seasons, required this.onChanged});
   final int? value;
@@ -79,30 +96,35 @@ class SeasonPill extends StatelessWidget {
       tooltip: 'Choose season',
       initialValue: value,
       onSelected: onChanged,
-      color: AppColors.blush,
+      color: AppColors.surfaceRaised,
       itemBuilder: (_) => [
         for (final s in seasons.reversed)
           PopupMenuItem(
             value: s,
-            child: Text('$s', style: const TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w600)),
+            child: Text('$s', style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
           ),
       ],
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        decoration: BoxDecoration(color: AppColors.blush, borderRadius: BorderRadius.circular(999)),
+        constraints: const BoxConstraints(minHeight: 40),
+        padding: const EdgeInsets.only(left: 14, right: 8),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: AppColors.divider),
+        ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Text('${value ?? '–'}',
-              style: const TextStyle(color: AppColors.maroon, fontWeight: FontWeight.w700, fontSize: 14)),
-          const Icon(Icons.arrow_drop_down_rounded, color: AppColors.maroon),
+              style: headingFont(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 18)),
+          const Icon(Icons.arrow_drop_down_rounded, color: AppColors.textSecondary),
         ]),
       ),
     );
   }
 }
 
-/// Plain blush card with padding.
+/// Plain dark card with padding (the name is kept from v1; it is the v2 `surface` card).
 class BlushCard extends StatelessWidget {
-  const BlushCard({super.key, required this.child, this.padding = const EdgeInsets.all(Space.lg), this.radius = Radii.card, this.onTap, this.color = AppColors.blush});
+  const BlushCard({super.key, required this.child, this.padding = const EdgeInsets.all(Space.lg), this.radius = Radii.card, this.onTap, this.color = AppColors.surface});
   final Widget child;
   final EdgeInsetsGeometry padding;
   final double radius;
@@ -117,7 +139,7 @@ class BlushCard extends StatelessWidget {
       );
 }
 
-/// Card title (uppercase, maroon) with an optional link on the right.
+/// Card title (uppercase) with an optional link on the right.
 class CardHeader extends StatelessWidget {
   const CardHeader(this.title, {super.key, this.action, this.onAction});
   final String title;
@@ -145,12 +167,12 @@ class DisclaimerBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.sm),
-        decoration: BoxDecoration(color: AppColors.blushSelected, borderRadius: Radii.cardRadius),
+        decoration: BoxDecoration(color: AppColors.surfaceRaised, borderRadius: Radii.cardRadius),
         child: Row(children: [
-          const Icon(Icons.info_outline_rounded, color: AppColors.maroon, size: 18),
+          const Icon(Icons.info_outline_rounded, color: AppColors.textPrimary, size: 18),
           const Gap(Space.sm),
           Expanded(
-            child: Text(text, style: const TextStyle(color: AppColors.maroon, fontSize: 12, fontWeight: FontWeight.w500)),
+            child: Text(text, style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w500)),
           ),
         ]),
       );
@@ -165,7 +187,7 @@ class SegmentedTabs<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(Space.xs),
-        decoration: BoxDecoration(color: AppColors.blush, borderRadius: BorderRadius.circular(999)),
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(999)),
         child: SizedBox(
           width: double.infinity,
           child: SegmentedButton<T>(
@@ -180,28 +202,44 @@ class SegmentedTabs<T> extends StatelessWidget {
       );
 }
 
-/// Small card: label + big number.
+/// Small card: big number + label, with an optional "?" for the term.
 class StatTile extends StatelessWidget {
-  const StatTile({super.key, required this.label, required this.value, this.width = 100});
+  const StatTile({super.key, required this.label, required this.value, this.width = 100, this.help});
   final String label;
   final String value;
   final double width;
+  final String? help; // glossary term for the "?"
   @override
   Widget build(BuildContext context) => Container(
         width: width,
-        padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.md),
-        decoration: BoxDecoration(color: AppColors.blush, borderRadius: Radii.cardRadius),
+        padding: EdgeInsets.fromLTRB(Space.md, Space.md, help == null ? Space.md : 0, Space.md),
+        decoration: BoxDecoration(color: AppColors.surface, borderRadius: Radii.cardRadius),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(value,
-              style: const TextStyle(color: AppColors.maroon, fontSize: 24, fontWeight: FontWeight.w700),
+              style: headingFont(color: AppColors.textPrimary, fontSize: 32, fontWeight: FontWeight.w700),
               maxLines: 1,
               overflow: TextOverflow.ellipsis),
-          Text(label.toUpperCase(),
-              style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.3),
-              maxLines: 2),
+          Row(children: [
+            Expanded(
+              child: Text(label.toUpperCase(),
+                  style: const TextStyle(
+                      color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.3),
+                  maxLines: 2),
+            ),
+            if (help != null) SizedBox(height: 28, child: HelpIcon(help!, size: 16)),
+          ]),
         ]),
       );
 }
+
+/// Stat labels that get a "?" (glossary term for each label).
+const _helpTerms = <String, String>{
+  'Points': 'Points',
+  'Podiums': 'Podium',
+  'Avg finish': 'Average finish',
+  'Avg grid': 'Grid',
+  'Poles': 'Pole position',
+};
 
 /// Wrap of stat tiles that fills the available width.
 class StatGrid extends StatelessWidget {
@@ -214,7 +252,7 @@ class StatGrid extends StatelessWidget {
         return Wrap(
           spacing: Space.sm,
           runSpacing: Space.sm,
-          children: [for (final (l, v) in items) StatTile(label: l, value: v, width: w)],
+          children: [for (final (l, v) in items) StatTile(label: l, value: v, width: w, help: _helpTerms[l])],
         );
       });
 }
@@ -222,18 +260,36 @@ class StatGrid extends StatelessWidget {
 class LoadingView extends StatelessWidget {
   const LoadingView({super.key, this.cards = 3});
   final int cards;
+  // Skeleton cards (grey shapes) instead of a spinner (DESIGN.md v2, section 8).
   @override
   Widget build(BuildContext context) => Semantics(
         label: 'Loading',
         child: Column(children: [
           for (var i = 0; i < cards; i++)
             Container(
-              height: i == 0 ? 120 : 64,
+              height: i == 0 ? 132 : 72,
               margin: const EdgeInsets.only(bottom: Space.md),
-              decoration: BoxDecoration(color: AppColors.blushSelected.withValues(alpha: 0.35), borderRadius: Radii.cardRadius),
+              padding: const EdgeInsets.all(Space.lg),
+              decoration: BoxDecoration(color: AppColors.surface, borderRadius: Radii.cardRadius),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                _bone(width: i == 0 ? 160 : 120, height: 14),
+                const Gap(Space.sm),
+                _bone(width: double.infinity, height: 10),
+                if (i == 0) ...[
+                  const Gap(Space.sm),
+                  _bone(width: double.infinity, height: 10),
+                  const Gap(Space.sm),
+                  _bone(width: 200, height: 10),
+                ],
+              ]),
             ),
-          const Padding(padding: EdgeInsets.all(Space.lg), child: CircularProgressIndicator()),
         ]),
+      );
+
+  static Widget _bone({required double width, required double height}) => Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(color: AppColors.surfaceRaised, borderRadius: BorderRadius.circular(height)),
       );
 }
 
@@ -244,9 +300,9 @@ class ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlushCard(
         child: Column(children: [
-          const Icon(Icons.cloud_off_rounded, color: AppColors.maroon, size: 36),
+          const Icon(Icons.cloud_off_rounded, color: AppColors.textPrimary, size: 36),
           const Gap(Space.sm),
-          Text(message, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.maroon)),
+          Text(message, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textPrimary)),
           if (onRetry != null) ...[
             const Gap(Space.md),
             FilledButton(onPressed: onRetry, child: const Text('Try again')),
@@ -262,9 +318,9 @@ class EmptyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlushCard(
         child: Column(children: [
-          Icon(icon, color: AppColors.mutedOnCard, size: 36),
+          Icon(icon, color: AppColors.textSecondary, size: 36),
           const Gap(Space.sm),
-          Text(message, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.mutedOnCard)),
+          Text(message, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textSecondary)),
         ]),
       );
 }
@@ -330,7 +386,7 @@ class PageScaffold extends StatelessWidget {
                 child: IconButton(
                   tooltip: 'Back',
                   onPressed: () => Navigator.of(context).maybePop(),
-                  icon: const Icon(Icons.arrow_back_rounded, color: AppColors.blush),
+                  icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
                 ),
               ),
             ),

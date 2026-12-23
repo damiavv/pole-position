@@ -22,10 +22,10 @@ class RaceCard extends StatelessWidget {
         label: '${race.event}, round ${race.round}, ${race.season}',
         excludeSemantics: true,
         child: Material(
-          color: selected ? AppColors.blush : AppColors.blush.withValues(alpha: 0.85),
+          color: selected ? AppColors.surfaceRaised : AppColors.surface,
           shape: RoundedRectangleBorder(
             borderRadius: Radii.cardRadius,
-            side: BorderSide(color: selected ? AppColors.selectedBorder : Colors.transparent, width: 2),
+            side: BorderSide(color: selected ? AppColors.primary : Colors.transparent, width: 2),
           ),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
@@ -50,7 +50,7 @@ class RaceCard extends StatelessWidget {
                         Text('Round ${race.round} · ${race.season}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(color: AppColors.mutedOnCard, fontSize: 11, fontWeight: FontWeight.w400)),
+                            style: const TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w400)),
                       ],
                     ),
                   ),
@@ -101,7 +101,7 @@ class _RaceCarouselState extends State<RaceCarousel> {
     _scrollToSelected(s);
     if (s.races.isEmpty) {
       return const SizedBox(
-          height: 40, child: Text('No races in this season yet.', style: TextStyle(color: AppColors.blush)));
+          height: 40, child: Text('No races in this season yet.', style: TextStyle(color: AppColors.textPrimary)));
     }
     return SizedBox(
       height: 76,
