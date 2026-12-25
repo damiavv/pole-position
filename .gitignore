@@ -11,3 +11,13 @@ FYP_Backend_Development_Report copy.docx
 FYP_Functional_Test_Cases.docx
 FYP_UAT_SUS_Materials.docx
 FYP_UAT_SUS_Results.xlsx
+
+# All reports and documents stay off GitHub (any name, anywhere in the repo)
+FYP_*
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.pdf
+~$*
