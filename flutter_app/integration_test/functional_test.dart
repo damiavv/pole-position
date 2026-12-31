@@ -40,6 +40,21 @@ Future<void> openTab(WidgetTester tester, String label) async {
   await settle(tester);
 }
 
+/// The what-if "Predict" button (the bottom navigation bar also has a "Predict" tab).
+Finder get predictButton =>
+    find.descendant(of: find.byWidgetPredicate((w) => w is ButtonStyleButton), matching: find.text('Predict'));
+
+/// Profile opens from the avatar button at the top of Home (no Profile tab since redesign v2).
+Future<void> openProfile(WidgetTester tester) async {
+  await openTab(tester, 'Home');
+  final button = find.byTooltip('Profile');
+  if (button.hitTestable().evaluate().isEmpty) {
+    await tester.scrollUntilVisible(button, -300, scrollable: pageList); // Home may be scrolled down
+  }
+  await tester.tap(button);
+  await settle(tester);
+}
+
 /// The page's main vertical list (not a sideways race carousel inside it).
 Finder get pageList =>
     find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).hitTestable().first;
@@ -76,13 +91,14 @@ void main() {
     final last = (await server.races(seasons.last)).last;
     await startApp(tester);
     expect(find.text('Round ${last.round} · ${last.season}'), findsOneWidget);
-    expect(find.text('PREDICTED WINNER'), findsOneWidget);
-    expect(find.text('RACE RESULT'), findsOneWidget);
+    expect(find.text('WHO WILL WIN?'), findsOneWidget);
+    expect(find.text('WHO WON?'), findsOneWidget);
   });
 
   testWidgets('FT02 changing the season shows that season\'s races', (tester) async {
     final last2025 = (await server.races(2025)).last;
     await startApp(tester);
+    await openTab(tester, 'Races');
     await chooseSeason(tester, 2025);
     expect(find.text('Round ${last2025.round} · 2025'), findsOneWidget);
   });
@@ -92,22 +108,26 @@ void main() {
     final other = races[races.length - 2];
     final p = await server.predict(2026, other.round);
     await startApp(tester);
+    await openTab(tester, 'Races');
     await tester.tap(find.text('Round ${other.round} · 2026'));
     await settle(tester);
-    expect(find.text(pct(p.drivers.first.winnerChance)), findsOneWidget);
+    expect(find.text(other.event.toUpperCase()), findsOneWidget); // result of the selected race
+    await openTab(tester, 'Predict'); // the selected race is shared
+    await tapText(tester, 'RACE WINNER');
+    expect(find.text(pct(p.drivers.first.winnerChance)), findsWidgets);
   });
 
   testWidgets('FT04 tabs keep their own pages and back returns step by step', (tester) async {
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     await tapText(tester, 'RACE WINNER');
-    await openTab(tester, 'Analytics');
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Predict');
     expect(find.text('MOST LIKELY WINNER'), findsOneWidget); // page kept when switching tabs
     await back(tester);
     expect(find.text('RACE OUTCOME'), findsOneWidget);
     await back(tester);
-    expect(find.text('PREDICTED WINNER'), findsOneWidget); // back on Home
+    expect(find.text('WHO WILL WIN?'), findsOneWidget); // back on Home
   });
 
   // ---------- Race results (FR2) ----------
@@ -115,7 +135,7 @@ void main() {
   testWidgets('FT05 race analysis shows the full result and grid vs finish', (tester) async {
     final r = await server.results(2026, 1);
     await startApp(tester);
-    await openTab(tester, 'Analytics');
+    await openTab(tester, 'Drivers & Teams');
     await tapText(tester, 'RACE ANALYSIS');
     await tapText(tester, 'AUSTRALIAN GP');
     expect(find.text('AUSTRALIAN GRAND PRIX'), findsOneWidget);
@@ -131,7 +151,7 @@ void main() {
     final d = await server.driverStandings(2026);
     final t = await server.teamStandings(2026);
     await startApp(tester);
-    await openTab(tester, 'Analytics');
+    await openTab(tester, 'Drivers & Teams');
     await tapText(tester, 'STANDINGS');
     await tapText(tester, 'DRIVER STANDINGS');
     expect(find.text(d.rows.first.driverName!), findsOneWidget);
@@ -146,7 +166,7 @@ void main() {
   testWidgets('FT07 standings after an earlier round', (tester) async {
     final after1 = await server.driverStandings(2026, afterRound: 1);
     await startApp(tester);
-    await openTab(tester, 'Analytics');
+    await openTab(tester, 'Drivers & Teams');
     await tapText(tester, 'STANDINGS');
     await tapText(tester, 'DRIVER STANDINGS');
     await tester.drag(find.byType(Slider), const Offset(-2000, 0));
@@ -161,7 +181,7 @@ void main() {
   testWidgets('FT08 driver page shows season statistics and charts', (tester) async {
     final leader = (await server.driverStandings(2026)).rows.first;
     await startApp(tester);
-    await openTab(tester, 'Analytics');
+    await openTab(tester, 'Drivers & Teams');
     await tapText(tester, 'DRIVER STATISTICS');
     await tapText(tester, leader.driverName!.toUpperCase());
     expect(find.text('P1 in the 2026 championship'), findsOneWidget);
@@ -173,7 +193,7 @@ void main() {
     final ver = await server.driver('VER', season: 2023);
     final pos = ver.seasons.firstWhere((x) => x.season == 2023).championshipPosition;
     await startApp(tester);
-    await openTab(tester, 'Analytics');
+    await openTab(tester, 'Drivers & Teams');
     await tapText(tester, 'DRIVER STATISTICS');
     await tapText(tester, 'MAX VERSTAPPEN');
     await chooseSeason(tester, 2023);
@@ -183,7 +203,7 @@ void main() {
   testWidgets('FT10 team page shows statistics and earlier team names', (tester) async {
     final audi = await server.team('Audi');
     await startApp(tester);
-    await openTab(tester, 'Analytics');
+    await openTab(tester, 'Drivers & Teams');
     await tapText(tester, 'TEAM STATISTICS');
     await tapText(tester, 'AUDI');
     expect(find.textContaining('Also raced as:'), findsOneWidget);
@@ -200,7 +220,7 @@ void main() {
     final ab = await server.compare(2026, [a, b]);
     final ac = await server.compare(2026, [a, c.driver!]);
     await startApp(tester);
-    await openTab(tester, 'Analytics');
+    await openTab(tester, 'Drivers & Teams');
     await tapText(tester, 'COMPARE DRIVERS');
     await tapText(tester, 'COMPARE TWO DRIVERS');
     expect(find.text('$a  ${ab.headToHead[a]} – ${ab.headToHead[b]}  $b'), findsOneWidget);
@@ -216,7 +236,7 @@ void main() {
   testWidgets('FT12 race winner prediction ranks all drivers', (tester) async {
     final p = await server.predict(2026, 23);
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     await tapText(tester, 'RACE WINNER');
     expect(find.text('MOST LIKELY WINNER'), findsOneWidget);
     expect(find.text(pct(p.drivers.first.winnerChance)), findsWidgets);
@@ -226,7 +246,7 @@ void main() {
   testWidgets('FT13 most likely podium', (tester) async {
     final top3 = (await server.predict(2026, 23)).byPodiumChance.take(3);
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     await tapText(tester, 'PODIUM FINISH');
     expect(find.text('MOST LIKELY PODIUM'), findsOneWidget);
     for (final d in top3) {
@@ -237,7 +257,7 @@ void main() {
   testWidgets('FT14 probability bars for winner and podium chances', (tester) async {
     final p = await server.predict(2026, 23);
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     await tapText(tester, 'PROBABILITY VISUALIZATION');
     await tapText(tester, 'WINNER CHANCES');
     expect(find.textContaining('All drivers add up to 100%'), findsOneWidget);
@@ -249,7 +269,7 @@ void main() {
 
   testWidgets('FT15 unseen-season note and disclaimer on prediction screens', (tester) async {
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     expect(find.textContaining('not guarantees'), findsWidgets);
     await tapText(tester, 'RACE WINNER');
     expect(find.textContaining('Unseen season'), findsOneWidget);
@@ -258,8 +278,8 @@ void main() {
 
   testWidgets('FT16 training season shows the in-sample note', (tester) async {
     await startApp(tester);
+    await openTab(tester, 'Predict');
     await chooseSeason(tester, 2025);
-    await openTab(tester, 'Predictions');
     await tapText(tester, 'RACE WINNER');
     expect(find.textContaining('Unseen season'), findsNothing);
     expect(find.textContaining('part of the data the models were trained on'), findsOneWidget);
@@ -270,10 +290,10 @@ void main() {
   testWidgets('FT17 what-if grid: reorder, predict, reset; nothing saved', (tester) async {
     final before = (await server.history(2026)).summary['races_predicted'];
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     await tapText(tester, 'WHAT-IF TOOL');
     await tapText(tester, 'WHAT-IF GRID');
-    await settle(tester, until: find.text('Predict'));
+    await settle(tester, until: predictButton);
     expect(find.textContaining('not a real one'), findsOneWidget);
 
     final down = find.byWidgetPredicate((w) => w is IconButton && (w.tooltip ?? '').endsWith(' down') &&
@@ -281,8 +301,8 @@ void main() {
     await scrollTo(tester, down.first);
     await tester.tap(down.first);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Predict'), -300, scrollable: pageList); // back up
-    await tester.tap(find.text('Predict'));
+    await tester.scrollUntilVisible(predictButton, -300, scrollable: pageList); // back up
+    await tester.tap(predictButton);
     await settle(tester, until: find.text('PREDICTED CHANCES'));
     expect(find.text('PREDICTED CHANCES'), findsOneWidget);
 
@@ -298,7 +318,7 @@ void main() {
   testWidgets('FT18 insights explain the prediction and show test accuracy', (tester) async {
     final info = await server.modelInfo();
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     await tapText(tester, 'PREDICTION INSIGHTS');
     await tapText(tester, 'WHY THIS PREDICTION?');
     expect(find.text('WHY THIS PREDICTION?'), findsWidgets);
@@ -314,7 +334,7 @@ void main() {
   testWidgets('FT19 history compares stored 2026 predictions with results', (tester) async {
     final h = await server.history(2026);
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     await tapText(tester, 'PREDICTION HISTORY');
     await tapText(tester, 'SAVED PREDICTIONS VS RESULTS');
     expect(find.text('UNSEEN SEASON'), findsWidgets);
@@ -325,8 +345,8 @@ void main() {
 
   testWidgets('FT20 history explains why training seasons are empty', (tester) async {
     await startApp(tester);
+    await openTab(tester, 'Predict');
     await chooseSeason(tester, 2025);
-    await openTab(tester, 'Predictions');
     await tapText(tester, 'PREDICTION HISTORY');
     await tapText(tester, 'SAVED PREDICTIONS VS RESULTS');
     expect(find.textContaining('trained on 2021–2025 races'), findsOneWidget);
@@ -352,16 +372,16 @@ void main() {
 
   testWidgets('FT22 favourite driver is highlighted and kept after restart', (tester) async {
     await startApp(tester);
-    await openTab(tester, 'Profile');
+    await openProfile(tester);
     await tester.tap(find.byTooltip('Change Favourite driver'));
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Max Verstappen (').last);
     await settle(tester);
 
     await startApp(tester, fresh: false); // restart, settings kept
-    await openTab(tester, 'Profile');
+    await openProfile(tester);
     expect(find.text('Max Verstappen'), findsOneWidget);
-    await openTab(tester, 'Analytics');
+    await openTab(tester, 'Drivers & Teams');
     await tapText(tester, 'DRIVER STATISTICS');
     final highlighted = find.byWidgetPredicate((w) => w is DriverAvatar && w.highlight && w.code == 'VER');
     expect(highlighted, findsWidgets);
@@ -370,19 +390,20 @@ void main() {
   testWidgets('FT23 default season is used when the app starts', (tester) async {
     final last2024 = (await server.races(2024)).last;
     await startApp(tester);
-    await openTab(tester, 'Profile');
+    await openProfile(tester);
     await tester.tap(find.byTooltip('Change Default season'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('2024').last);
     await settle(tester);
 
     await startApp(tester, fresh: false);
+    await openTab(tester, 'Races'); // Home always shows the latest race weekend
     expect(find.text('Round ${last2024.round} · 2024'), findsOneWidget);
   });
 
   testWidgets('FT24 about page shows data range, method and credits', (tester) async {
     await startApp(tester);
-    await openTab(tester, 'Profile');
+    await openProfile(tester);
     await tapText(tester, 'DATA AND METHODOLOGY');
     expect(find.textContaining('Races from 2021–2025 were used to train the models'), findsOneWidget);
     await back(tester);

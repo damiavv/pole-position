@@ -1,14 +1,14 @@
 // Pole Position: F1 statistics and race prediction app.
-// App shell: five tabs (Home, Analytics, Predictions, Fantasy, Profile), each with its
+// App shell: five tabs (Home, Races, Drivers & Teams, Predict, Fantasy), each with its
 // own navigation stack so switching tabs does not lose your place.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'screens/analytics/analytics_hub.dart';
+import 'screens/analytics/race_analysis_screen.dart';
 import 'screens/fantasy/fantasy_hub.dart';
 import 'screens/home/home_screen.dart';
 import 'screens/predictions/prediction_hub.dart';
-import 'screens/profile/profile_screen.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
 import 'state/app_state.dart';
@@ -70,7 +70,9 @@ class _AppShellState extends State<AppShell> {
   int _index = 0;
   final _navigatorKeys = List.generate(5, (_) => GlobalKey<NavigatorState>());
 
-  static const _roots = <Widget>[HomeScreen(), AnalyticsHub(), PredictionHub(), FantasyHub(), ProfileScreen()];
+  // Profile opens from the avatar button on Home (no Profile tab, DESIGN.md v2 section 3).
+  // Races and Drivers & Teams host the existing screens until redesign steps 3 and 4.
+  static const _roots = <Widget>[HomeScreen(), RaceAnalysisScreen(), AnalyticsHub(), PredictionHub(), FantasyHub()];
 
   void _onTab(int i) {
     if (i == _index) {
@@ -137,10 +139,10 @@ class _AppShellState extends State<AppShell> {
           onDestinationSelected: _onTab,
           destinations: const [
             NavigationDestination(icon: Icon(Icons.home_rounded), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.bar_chart_rounded), label: 'Analytics'),
-            NavigationDestination(icon: Icon(Icons.sports_score_rounded), label: 'Predictions'),
+            NavigationDestination(icon: Icon(Icons.flag_rounded), label: 'Races'),
+            NavigationDestination(icon: Icon(Icons.groups_rounded), label: 'Drivers & Teams'),
+            NavigationDestination(icon: Icon(Icons.insights_rounded), label: 'Predict'),
             NavigationDestination(icon: Icon(Icons.stars_rounded), label: 'Fantasy'),
-            NavigationDestination(icon: Icon(Icons.person_rounded), label: 'Profile'),
           ],
         ),
       ),

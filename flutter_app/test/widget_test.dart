@@ -55,36 +55,91 @@ void main() {
     final backend = await startApp(tester);
     expect(find.text('ABU DHABI GP'), findsOneWidget);
     expect(find.text('Round 23 · 2026'), findsOneWidget);
-    expect(find.text('PREDICTED WINNER'), findsOneWidget);
+    expect(find.text('WHO WILL WIN?'), findsOneWidget);
     expect(find.text('ANDREA KIMI ANTONELLI'), findsWidgets); // predicted favourite (30.9%)
     expect(find.text('30.9%'), findsOneWidget);
+    expect(find.text('WHO WON?'), findsOneWidget);
     expect(find.text('MAX VERSTAPPEN'), findsWidgets); // actual winner
-    expect(find.text('P1'), findsOneWidget);
+    expect(find.text('Practice'), findsOneWidget); // weekend timeline
+    expect(find.text('FINISHED'), findsOneWidget);
     expect(backend.requests.map((u) => u.path), containsAll(['/predict/2026/23', '/results/2026/23']));
+
+    // Championship snapshot: top 3 drivers and teams of the latest season.
+    await tester.scrollUntilVisible(find.text('CHAMPIONSHIP'), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('411 pts'), findsOneWidget); // ANT, 2026 leader
+    expect(find.text('Profile'), findsNothing); // no Profile tab any more
+    expect(find.byTooltip('Profile'), findsOneWidget); // avatar button on Home
   });
 
   testWidgets('season pill switches every screen to another season', (tester) async {
     final backend = await startApp(tester);
-    await tester.tap(find.byTooltip('Choose season').first);
+    await tester.tap(find.text('Races'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Choose season').hitTestable().first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('2025').last);
     await tester.pumpAndSettle();
     expect(find.text('Round 24 · 2025'), findsOneWidget);
-    expect(backend.requests.map((u) => u.path), contains('/predict/2025/24'));
+    expect(backend.requests.map((u) => u.path), contains('/results/2025/24'));
 
-    // The Predictions tab shares the selected race.
-    await tester.tap(find.text('Predictions'));
+    // The Predict tab shares the selected race.
+    await tester.tap(find.text('Predict'));
     await tester.pumpAndSettle();
     expect(find.text('Selected: Abu Dhabi Grand Prix, round 24'), findsOneWidget);
+
+    // Home always shows the latest race weekend.
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    expect(find.text('Round 23 · 2026'), findsOneWidget);
+  });
+
+  testWidgets('home "See full prediction" opens the latest race after another race was selected', (tester) async {
+    await startApp(tester);
+    await tester.tap(find.text('Races'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Choose season').hitTestable().first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('2025').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'See full prediction');
+    expect(find.text('MOST LIKELY WINNER'), findsOneWidget);
+    expect(find.textContaining('Unseen season'), findsOneWidget); // 2026 R23, not 2025
+  });
+
+  testWidgets('profile opens from the avatar on Home and back returns to Home', (tester) async {
+    await startApp(tester);
+    await tester.tap(find.byTooltip('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('PROFILE'), findsOneWidget);
+    await pressBack(tester);
+    expect(find.text('WHO WILL WIN?'), findsOneWidget);
+  });
+
+  testWidgets('favourite driver card shows the last race and championship position', (tester) async {
+    SharedPreferences.setMockInitialValues({'favourite_driver': 'VER'});
+    await startApp(tester);
+    await tester.scrollUntilVisible(find.text('YOUR DRIVER'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    expect(find.text('View stats'), findsOneWidget);
+    expect(find.text('ABU DHABI GP'), findsWidgets); // last race (VER won it)
+  });
+
+  testWidgets('"New to F1?" explains a race weekend', (tester) async {
+    await startApp(tester);
+    await tester.scrollUntilVisible(find.text('What is a Grand Prix weekend?'), 300, scrollable: find.byType(Scrollable).first);
+    await tapText(tester, 'What is a Grand Prix weekend?');
+    expect(find.textContaining('A Grand Prix weekend has three parts.'), findsOneWidget);
   });
 
   testWidgets('bottom navigation and Android back button', (tester) async {
     await startApp(tester);
-    await tester.tap(find.text('Analytics'));
+    await tester.tap(find.text('Drivers & Teams'));
     await tester.pumpAndSettle();
-    expect(find.text('ANALYTICS'), findsOneWidget);
+    expect(find.text('DRIVERS & TEAMS'), findsOneWidget);
 
-    await tester.tap(find.text('Predictions'));
+    await tester.tap(find.text('Predict'));
     await tester.pumpAndSettle();
     expect(find.text('RACE OUTCOME'), findsOneWidget);
     await tapText(tester, 'RACE WINNER');
@@ -95,12 +150,12 @@ void main() {
     expect(find.text('RACE OUTCOME'), findsOneWidget);
 
     await pressBack(tester); // from another tab, back goes to Home
-    expect(find.text('PREDICTED WINNER'), findsOneWidget);
+    expect(find.text('WHO WILL WIN?'), findsOneWidget);
   });
 
   testWidgets('qualifying prediction (stage 1): pole and top 10 with the real qualifying result', (tester) async {
     final backend = await startApp(tester);
-    await tester.tap(find.text('Predictions'));
+    await tester.tap(find.text('Predict'));
     await tester.pumpAndSettle();
     await tapText(tester, 'QUALIFYING');
     await tapText(tester, 'POLE POSITION');
@@ -127,7 +182,7 @@ void main() {
 
   testWidgets('race prediction pages are marked as stage 2 (after qualifying)', (tester) async {
     await startApp(tester);
-    await tester.tap(find.text('Predictions'));
+    await tester.tap(find.text('Predict'));
     await tester.pumpAndSettle();
     expect(find.text('Stage 2: uses the qualifying result'), findsNWidgets(2));
     await tapText(tester, 'RACE WINNER');
@@ -136,7 +191,7 @@ void main() {
 
   testWidgets('race winner screen marks 2026 as an unseen season and shows the disclaimer', (tester) async {
     await startApp(tester);
-    await tester.tap(find.text('Predictions'));
+    await tester.tap(find.text('Predict'));
     await tester.pumpAndSettle();
     await tapText(tester, 'RACE WINNER');
     expect(find.textContaining('Unseen season: the models were trained on 2021–2025'), findsOneWidget);

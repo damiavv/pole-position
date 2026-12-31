@@ -50,7 +50,9 @@ void main() {
     expect(find.text('FANTASY MODE'), findsOneWidget);
     expect(find.textContaining('Login is not set up'), findsOneWidget);
     expect(find.text('Sign in'), findsNothing);
-    await tester.tap(find.text('Profile'));
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Profile'));
     await tester.pumpAndSettle();
     expect(find.text('Login not set up'), findsOneWidget);
   });

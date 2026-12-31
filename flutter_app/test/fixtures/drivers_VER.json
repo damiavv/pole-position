@@ -1,0 +1,337 @@
+{
+ "driver": "VER",
+ "driver_name": "Max Verstappen",
+ "team": "Red Bull Racing",
+ "note": "Grand Prix points only. Sprint race points are not included in the dataset.",
+ "seasons": [
+  {
+   "season": 2021,
+   "teams": [
+    "Red Bull Racing"
+   ],
+   "championship_position": 1,
+   "races": 22,
+   "points": 388.5,
+   "wins": 10,
+   "podiums": 18,
+   "poles": 8,
+   "best_finish": 1,
+   "avg_finish": 4.14,
+   "avg_grid": 2.86,
+   "avg_qualifying": 2.82
+  },
+  {
+   "season": 2022,
+   "teams": [
+    "Red Bull Racing"
+   ],
+   "championship_position": 1,
+   "races": 22,
+   "points": 433.0,
+   "wins": 15,
+   "podiums": 17,
+   "poles": 8,
+   "best_finish": 1,
+   "avg_finish": 3.5,
+   "avg_grid": 3.41,
+   "avg_qualifying": 2.59
+  },
+  {
+   "season": 2023,
+   "teams": [
+    "Red Bull Racing"
+   ],
+   "championship_position": 1,
+   "races": 22,
+   "points": 530.0,
+   "wins": 19,
+   "podiums": 21,
+   "poles": 13,
+   "best_finish": 1,
+   "avg_finish": 1.27,
+   "avg_grid": 3.18,
+   "avg_qualifying": 3.0
+  },
+  {
+   "season": 2024,
+   "teams": [
+    "Red Bull Racing"
+   ],
+   "championship_position": 1,
+   "races": 24,
+   "points": 399.0,
+   "wins": 9,
+   "podiums": 14,
+   "poles": 10,
+   "best_finish": 1,
+   "avg_finish": 3.62,
+   "avg_grid": 3.54,
+   "avg_qualifying": 2.92
+  },
+  {
+   "season": 2025,
+   "teams": [
+    "Red Bull Racing"
+   ],
+   "championship_position": 2,
+   "races": 24,
+   "points": 389.0,
+   "wins": 8,
+   "podiums": 15,
+   "poles": 8,
+   "best_finish": 1,
+   "avg_finish": 3.67,
+   "avg_grid": 3.58,
+   "avg_qualifying": 3.5
+  },
+  {
+   "season": 2026,
+   "teams": [
+    "Red Bull Racing"
+   ],
+   "championship_position": 2,
+   "races": 23,
+   "points": 321.0,
+   "wins": 5,
+   "podiums": 14,
+   "poles": 2,
+   "best_finish": 1,
+   "avg_finish": 5.83,
+   "avg_grid": 5.91,
+   "avg_qualifying": 5.18
+  }
+ ],
+ "selected_season": 2026,
+ "rounds": [
+  {
+   "round": 1,
+   "event": "Australian Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": null,
+   "grid_position": 20,
+   "position": 6,
+   "points": 8.0,
+   "cumulative_points": 8.0
+  },
+  {
+   "round": 2,
+   "event": "Chinese Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 8,
+   "grid_position": 8,
+   "position": 16,
+   "points": 0.0,
+   "cumulative_points": 8.0
+  },
+  {
+   "round": 3,
+   "event": "Japanese Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 11,
+   "grid_position": 11,
+   "position": 8,
+   "points": 4.0,
+   "cumulative_points": 12.0
+  },
+  {
+   "round": 4,
+   "event": "Miami Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 2,
+   "grid_position": 2,
+   "position": 5,
+   "points": 10.0,
+   "cumulative_points": 22.0
+  },
+  {
+   "round": 5,
+   "event": "Canadian Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 6,
+   "grid_position": 6,
+   "position": 3,
+   "points": 15.0,
+   "cumulative_points": 37.0
+  },
+  {
+   "round": 6,
+   "event": "Monaco Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 2,
+   "grid_position": 2,
+   "position": 22,
+   "points": 0.0,
+   "cumulative_points": 37.0
+  },
+  {
+   "round": 7,
+   "event": "Barcelona Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 5,
+   "grid_position": 5,
+   "position": 4,
+   "points": 12.0,
+   "cumulative_points": 49.0
+  },
+  {
+   "round": 8,
+   "event": "Austrian Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 5,
+   "grid_position": 5,
+   "position": 2,
+   "points": 18.0,
+   "cumulative_points": 67.0
+  },
+  {
+   "round": 9,
+   "event": "British Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 7,
+   "grid_position": 7,
+   "position": 20,
+   "points": 0.0,
+   "cumulative_points": 67.0
+  },
+  {
+   "round": 10,
+   "event": "Belgian Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 2,
+   "grid_position": 2,
+   "position": 3,
+   "points": 15.0,
+   "cumulative_points": 82.0
+  },
+  {
+   "round": 11,
+   "event": "Hungarian Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 6,
+   "grid_position": 4,
+   "position": 2,
+   "points": 18.0,
+   "cumulative_points": 100.0
+  },
+  {
+   "round": 12,
+   "event": "Dutch Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 7,
+   "grid_position": 7,
+   "position": 22,
+   "points": 0.0,
+   "cumulative_points": 100.0
+  },
+  {
+   "round": 13,
+   "event": "Italian Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 6,
+   "grid_position": 5,
+   "position": 3,
+   "points": 15.0,
+   "cumulative_points": 115.0
+  },
+  {
+   "round": 14,
+   "event": "Spanish Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 3,
+   "grid_position": 3,
+   "position": 2,
+   "points": 18.0,
+   "cumulative_points": 133.0
+  },
+  {
+   "round": 15,
+   "event": "Azerbaijan Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 8,
+   "grid_position": 8,
+   "position": 2,
+   "points": 18.0,
+   "cumulative_points": 151.0
+  },
+  {
+   "round": 16,
+   "event": "Bahrain Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 1,
+   "grid_position": 1,
+   "position": 1,
+   "points": 25.0,
+   "cumulative_points": 176.0
+  },
+  {
+   "round": 17,
+   "event": "Singapore Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 1,
+   "grid_position": 1,
+   "position": 1,
+   "points": 25.0,
+   "cumulative_points": 201.0
+  },
+  {
+   "round": 18,
+   "event": "United States Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 2,
+   "grid_position": 2,
+   "position": 3,
+   "points": 15.0,
+   "cumulative_points": 216.0
+  },
+  {
+   "round": 19,
+   "event": "Mexico City Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 4,
+   "grid_position": 5,
+   "position": 1,
+   "points": 25.0,
+   "cumulative_points": 241.0
+  },
+  {
+   "round": 20,
+   "event": "São Paulo Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 16,
+   "grid_position": 21,
+   "position": 2,
+   "points": 18.0,
+   "cumulative_points": 259.0
+  },
+  {
+   "round": 21,
+   "event": "Las Vegas Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 2,
+   "grid_position": 1,
+   "position": 1,
+   "points": 25.0,
+   "cumulative_points": 284.0
+  },
+  {
+   "round": 22,
+   "event": "Qatar Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 6,
+   "grid_position": 6,
+   "position": 4,
+   "points": 12.0,
+   "cumulative_points": 296.0
+  },
+  {
+   "round": 23,
+   "event": "Abu Dhabi Grand Prix",
+   "team": "Red Bull Racing",
+   "qualifying_position": 4,
+   "grid_position": 4,
+   "position": 1,
+   "points": 25.0,
+   "cumulative_points": 321.0
+  }
+ ]
+}

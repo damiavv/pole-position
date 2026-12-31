@@ -102,7 +102,8 @@ Future<void> showHelp(BuildContext context, String term, {String? text}) => show
       context: context,
       useRootNavigator: true, // covers the bottom navigation bar too
       builder: (context) => SafeArea(
-        child: Padding(
+        // Scrolls when the text is long or the system text size is large.
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.xl),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(term.toUpperCase(), style: Theme.of(context).textTheme.titleMedium),

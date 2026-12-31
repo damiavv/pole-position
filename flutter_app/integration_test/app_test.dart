@@ -42,6 +42,10 @@ Future<void> openTab(WidgetTester tester, String label) async {
   await settle(tester);
 }
 
+/// The what-if "Predict" button (the bottom navigation bar also has a "Predict" tab).
+Finder get predictButton =>
+    find.descendant(of: find.byWidgetPredicate((w) => w is ButtonStyleButton), matching: find.text('Predict'));
+
 Future<void> tapText(WidgetTester tester, String text) async {
   final f = find.text(text).first;
   await tester.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).last);
@@ -88,7 +92,7 @@ void main() {
     final details = await server.driver(leader.driver!, season: season);
 
     await startApp(tester);
-    await openTab(tester, 'Analytics');
+    await openTab(tester, 'Drivers & Teams');
     await tapText(tester, 'STANDINGS');
     await tapText(tester, 'DRIVER STANDINGS');
     expect(find.text(leader.driverName!), findsOneWidget);
@@ -106,7 +110,7 @@ void main() {
     final history = await server.history(season);
 
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     await tapText(tester, 'RACE WINNER');
     expect(find.text('MOST LIKELY WINNER'), findsOneWidget);
     expect(find.text(pct(prediction.drivers.first.winnerChance)), findsWidgets);
@@ -130,16 +134,16 @@ void main() {
     final savedBefore = (await server.history(season)).summary['races_predicted'];
 
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     await tapText(tester, 'WHAT-IF TOOL');
     await tapText(tester, 'WHAT-IF GRID');
-    await settle(tester, until: find.text('Predict'));
+    await settle(tester, until: predictButton);
 
     // Move the pole sitter down one place, then predict.
     final down = find.byWidgetPredicate((w) => w is IconButton && (w.tooltip ?? '').startsWith('Move ') &&
         w.tooltip!.endsWith(' down') && w.onPressed != null);
     await tapVisible(tester, down.first);
-    await tapVisible(tester, find.text('Predict'), delta: -200); // back up from the order list
+    await tapVisible(tester, predictButton, delta: -200); // back up from the order list
     await settle(tester, until: find.text('PREDICTED CHANCES'));
     expect(find.text('PREDICTED CHANCES'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('MOST LIKELY PODIUM'), 300, scrollable: pageList);
@@ -156,7 +160,7 @@ void main() {
     final savedBefore = (await server.history(season)).summary['races_predicted'];
 
     await startApp(tester);
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Predict');
     await tapText(tester, 'QUALIFYING');
     await tapText(tester, 'POLE POSITION');
     await settle(tester, until: find.text('MOST LIKELY POLE'));
@@ -173,7 +177,7 @@ void main() {
     await settle(tester, until: find.text('Use predicted order as qualifying order'));
     expect(find.textContaining('Most likely pole:'), findsOneWidget);
     await tapVisible(tester, find.text('Use predicted order as qualifying order'));
-    await tapVisible(tester, find.text('Predict'));
+    await tapVisible(tester, predictButton);
     await settle(tester, until: find.text('PREDICTED CHANCES'));
     expect(find.text('PREDICTED CHANCES'), findsOneWidget);
 

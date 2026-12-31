@@ -49,6 +49,13 @@ with TestClient(main.app) as client:
         (OUT / file_name(p)).write_text(json.dumps(r.json(), ensure_ascii=False, indent=1), encoding="utf-8")
         print("saved", file_name(p))
 
+    # Paths with a query: the fake backend matches the path only (drivers_VER.json).
+    for p, name in [("/drivers/VER?season=2026", "drivers_VER.json")]:
+        r = client.get(p)
+        assert r.status_code == 200, (p, r.status_code)
+        (OUT / name).write_text(json.dumps(r.json(), ensure_ascii=False, indent=1), encoding="utf-8")
+        print("saved", name)
+
     # Fantasy Mode (test user): open race market, save the suggested team (replay: locks and
     # scores it), then the season summary with one scored race.
     auth = {"Authorization": "Bearer dev:fixture"}

@@ -41,6 +41,17 @@ Future<void> openTab(WidgetTester tester, String label) async {
   await settle(tester);
 }
 
+/// Profile opens from the avatar button at the top of Home (no Profile tab since redesign v2).
+Future<void> openProfile(WidgetTester tester) async {
+  await openTab(tester, 'Home');
+  final button = find.byTooltip('Profile');
+  if (button.hitTestable().evaluate().isEmpty) {
+    await tester.scrollUntilVisible(button, -300, scrollable: pageList); // Home may be scrolled down
+  }
+  await tester.tap(button);
+  await settle(tester);
+}
+
 /// Pushes [page] on the current tab's navigator.
 Future<void> open(WidgetTester tester, Widget page) async {
   final context = tester.element(find.byType(PageScaffold).hitTestable().first);
@@ -71,8 +82,18 @@ void main() {
     await shot(tester, '01_home');
     await scrollDown(tester, 520);
     await shot(tester, '02_home_scrolled');
+    await scrollDown(tester, 600);
+    await shot(tester, '02b_home_bottom');
+    await tester.tap(find.text('What is a Grand Prix weekend?'));
+    await tester.pumpAndSettle();
+    await shot(tester, '02c_new_to_f1_sheet');
+    await tester.tap(find.text('Got it'));
+    await tester.pumpAndSettle();
 
-    await openTab(tester, 'Predictions');
+    await openTab(tester, 'Races');
+    await shot(tester, '02d_races_tab');
+
+    await openTab(tester, 'Predict');
     await shot(tester, '03_predictions_hub');
     await open(tester, const RaceWinnerScreen());
     await shot(tester, '04_race_winner');
@@ -84,7 +105,7 @@ void main() {
     await shot(tester, '06_qualifying_pole');
     await back(tester);
 
-    await openTab(tester, 'Analytics');
+    await openTab(tester, 'Drivers & Teams');
     await shot(tester, '07_analytics_hub');
     await open(tester, const StandingsScreen());
     await shot(tester, '08_standings');
@@ -102,7 +123,7 @@ void main() {
 
     await openTab(tester, 'Fantasy');
     await shot(tester, '12_fantasy');
-    await openTab(tester, 'Profile');
+    await openProfile(tester);
     await shot(tester, '13_profile');
   });
 }

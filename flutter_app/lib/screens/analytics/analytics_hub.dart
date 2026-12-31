@@ -21,7 +21,7 @@ class AnalyticsHub extends StatelessWidget {
     final s = AppScope.of(context);
     final season = s.season!;
     return PageScaffold(
-      title: 'Analytics',
+      title: 'Drivers & Teams',
       trailing: SeasonPill(value: season, seasons: s.seasons, onChanged: s.setSeason),
       children: [
         FutureView<(Standings, Standings)>(
