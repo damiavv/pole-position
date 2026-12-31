@@ -3,16 +3,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
-FYP_Model_Training_Report.docx
-FYP_Model_Training_Report_filled.docx
-FYP_Backend_Development_Report.docx
-CLAUDE.md
-FYP_Backend_Development_Report copy.docx
-FYP_Functional_Test_Cases.docx
-FYP_UAT_SUS_Materials.docx
-FYP_UAT_SUS_Results.xlsx
 
-# All reports and documents stay off GitHub (any name, anywhere in the repo)
 FYP_*
 *.docx
 *.doc
