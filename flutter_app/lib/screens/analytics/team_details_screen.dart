@@ -75,7 +75,7 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
                   sel?.championshipPosition == null
                       ? '${t.selectedSeason}'
                       : 'P${sel!.championshipPosition} in the ${t.selectedSeason} constructors\' championship',
-                  style: const TextStyle(color: AppColors.textPrimary, fontSize: 15, fontWeight: FontWeight.w600),
+                  style: TextStyle(color: AppColors.textPrimary, fontSize: 15, fontWeight: FontWeight.w600),
                 ),
               ),
               IconButton(
@@ -87,7 +87,7 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
             if (t.relatedNames.isNotEmpty) ...[
               const Gap(Space.sm),
               Text('Also raced as: ${t.relatedNames.join(', ')} (separate entries in the data).',
-                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             ],
             const Gap(Space.lg),
             if (sel != null)
@@ -108,7 +108,7 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
             const Gap(Space.md),
             StatChartCard(
               title: 'Wins and podiums per season',
-              legend: const ChartLegend(items: [
+              legend: ChartLegend(items: [
                 ('Wins', AppColors.primary, false),
                 ('Podiums', AppColors.success, false),
               ]),
@@ -138,7 +138,7 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
                 ]),
               ),
             const Gap(Space.md),
-            Text(t.note, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+            Text(t.note, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ],
         );
       },
@@ -156,13 +156,13 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(d.driverName.toUpperCase(),
-                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 14, fontWeight: FontWeight.w600)),
-                Text('${d.races} races', style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                    style: TextStyle(color: AppColors.textSecondary, fontSize: 14, fontWeight: FontWeight.w600)),
+                Text('${d.races} races', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
               ]),
             ),
             Text('${pts(d.points)} pts',
-                style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700)),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
+                style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700)),
+            Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
           ]),
         ),
       );

@@ -36,12 +36,12 @@ class DriversListScreen extends StatelessWidget {
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(r.driverName!.toUpperCase(), style: Theme.of(context).textTheme.titleSmall),
-                        Text(r.team, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                        Text(r.team, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                       ]),
                     ),
                     Text('${pts(r.points)} pts',
-                        style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
-                    const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
+                        style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
+                    Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
                   ]),
                 ),
               ),

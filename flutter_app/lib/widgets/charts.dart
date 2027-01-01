@@ -19,7 +19,7 @@ class StatChartCard extends StatelessWidget {
         decoration: BoxDecoration(color: AppColors.surface, borderRadius: Radii.cardRadius),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(title.toUpperCase(), style: Theme.of(context).textTheme.titleSmall),
-          if (subtitle != null) Text(subtitle!, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+          if (subtitle != null) Text(subtitle!, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           const Gap(Space.md),
           SizedBox(height: height, child: child),
           if (legend != null) ...[const Gap(Space.sm), legend!],
@@ -52,7 +52,7 @@ class ChartLegend extends StatelessWidget {
                 child: CustomPaint(painter: _LegendLine(color, dashed)),
               ),
               const Gap(Space.xs),
-              Text(label, style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600)),
+              Text(label, style: TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600)),
             ]),
         ],
       );
@@ -87,7 +87,7 @@ class _LegendLine extends CustomPainter {
 bool _offInterval(double v, TitleMeta meta) =>
     v == meta.max && v != meta.min && (v / meta.appliedInterval - (v / meta.appliedInterval).round()).abs() > 1e-6;
 
-const _axisStyle = TextStyle(color: AppColors.textSecondary, fontSize: 10, fontWeight: FontWeight.w500);
+TextStyle get _axisStyle => TextStyle(color: AppColors.textSecondary, fontSize: 10, fontWeight: FontWeight.w500);
 
 /// Line chart with x = round. If [reversed], y is a position and P1 is at the top.
 class SeriesLineChart extends StatelessWidget {
@@ -114,7 +114,7 @@ class SeriesLineChart extends StatelessWidget {
     double flip(double y) => reversed ? -y : y;
     final allX = [for (final s in series) for (final p in s.spots) if (p != FlSpot.nullSpot) p.x];
     if (allX.isEmpty) {
-      return const Center(child: Text('No data', style: TextStyle(color: AppColors.textSecondary)));
+      return Center(child: Text('No data', style: TextStyle(color: AppColors.textSecondary)));
     }
     final minX = allX.reduce((a, b) => a < b ? a : b);
     final maxX = allX.reduce((a, b) => a > b ? a : b);
@@ -143,7 +143,7 @@ class SeriesLineChart extends StatelessWidget {
         lineBarsData: bars,
         gridData: FlGridData(
           drawVerticalLine: false,
-          getDrawingHorizontalLine: (_) => const FlLine(color: AppColors.divider, strokeWidth: 1),
+          getDrawingHorizontalLine: (_) => FlLine(color: AppColors.divider, strokeWidth: 1),
         ),
         borderData: FlBorderData(show: false),
         titlesData: FlTitlesData(
@@ -209,7 +209,7 @@ class GroupedBarChart extends StatelessWidget {
         maxY: maxV < 4 ? 4 : (maxV * 1.15).ceilToDouble(),
         gridData: FlGridData(
           drawVerticalLine: false,
-          getDrawingHorizontalLine: (_) => const FlLine(color: AppColors.divider, strokeWidth: 1),
+          getDrawingHorizontalLine: (_) => FlLine(color: AppColors.divider, strokeWidth: 1),
         ),
         borderData: FlBorderData(show: false),
         barGroups: [
@@ -256,7 +256,7 @@ class GroupedBarChart extends StatelessWidget {
             fitInsideVertically: true,
             getTooltipItem: (group, _, rod, rodIndex) => BarTooltipItem(
               '${labels[group.x]} · ${series[rodIndex].$1}: ${rod.toY.toStringAsFixed(0)}',
-              const TextStyle(color: AppColors.textPrimary, fontSize: 11, fontWeight: FontWeight.w600),
+              TextStyle(color: AppColors.textPrimary, fontSize: 11, fontWeight: FontWeight.w600),
             ),
           ),
         ),

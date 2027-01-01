@@ -55,7 +55,7 @@ class _SignedOut extends StatelessWidget {
             children: [
               Text('FANTASY MODE', style: Theme.of(context).textTheme.titleMedium),
               const Gap(Space.sm),
-              const Text(
+              Text(
                 'Pick 5 drivers and 1 team within a \$100M budget, then score points from the real race. '
                 'New to fantasy games? Each driver shows the points our prediction models expect and a '
                 'one-line reason, and "Suggested team" builds the best predicted team for you.',
@@ -72,7 +72,7 @@ class _SignedOut extends StatelessWidget {
             onPressed: () => push(context, const SignInScreen(createAccount: true)),
             style: OutlinedButton.styleFrom(
               foregroundColor: AppColors.textPrimary,
-              side: const BorderSide(color: AppColors.textPrimary),
+              side: BorderSide(color: AppColors.textPrimary),
               shape: const StadiumBorder(),
             ),
             child: const Text('Create account'),
@@ -126,7 +126,7 @@ class _SeasonViewState extends State<_SeasonView> {
                 'Signed in as ${s.auth.userLabel}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
             ),
             TextButton(
@@ -150,7 +150,7 @@ class _SeasonViewState extends State<_SeasonView> {
                 onTap: () => push(context, const FantasyRulesScreen()),
               ),
               SectionHeading('${fs.season} races', top: Space.md),
-              const Text(
+              Text(
                 'Replay races already happened: pick a team as if before the race. The result stays hidden '
                 'until you save, and saving locks the team.',
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
@@ -176,20 +176,20 @@ class _SummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'SEASON TOTAL',
             style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1),
           ),
           Text(
             '${fs.totalPoints} pts',
-            style: const TextStyle(color: AppColors.textPrimary, fontSize: 32, fontWeight: FontWeight.w700),
+            style: TextStyle(color: AppColors.textPrimary, fontSize: 32, fontWeight: FontWeight.w700),
           ),
           Text(
             fs.racesScored == 0
                 ? 'No races scored yet. Pick a team for a race below.'
                 : '${fs.racesScored} race${fs.racesScored == 1 ? '' : 's'} scored · suggested teams: ${fs.suggestedTotalPoints} pts '
                       '(${diff >= 0 ? '+' : ''}$diff for you)',
-            style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
         ],
       ),
@@ -229,9 +229,9 @@ class _RaceRow extends StatelessWidget {
                 children: [
                   Text(
                     race.event,
-                    style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 14),
+                    style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 14),
                   ),
-                  Text(sub, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                  Text(sub, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                 ],
               ),
             ),
@@ -243,7 +243,7 @@ class _RaceRow extends StatelessWidget {
                 fontSize: 13,
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: AppColors.textPrimary),
+            Icon(Icons.chevron_right_rounded, color: AppColors.textPrimary),
           ],
         ),
       ),

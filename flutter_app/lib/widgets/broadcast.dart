@@ -62,10 +62,10 @@ class TeamStripe extends StatelessWidget {
 
 /// Red bar on a dark track. [fraction] is 0–1 of the bar's width.
 class ChanceBar extends StatelessWidget {
-  const ChanceBar({super.key, required this.fraction, this.height = 8, this.color = AppColors.primary});
+  const ChanceBar({super.key, required this.fraction, this.height = 8, this.color});
   final double fraction;
   final double height;
-  final Color color;
+  final Color? color; // default: primary
 
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -74,7 +74,7 @@ class ChanceBar extends StatelessWidget {
           Container(height: height, color: AppColors.surfaceRaised),
           FractionallySizedBox(
             widthFactor: fraction.clamp(0.0, 1.0),
-            child: Container(height: height, color: color),
+            child: Container(height: height, color: color ?? AppColors.primary),
           ),
         ]),
       );
@@ -135,21 +135,21 @@ class TermLabel extends StatelessWidget {
 
 /// Small rounded label, e.g. "+5 places" or "DNS". Always text, never colour alone.
 class InfoBadge extends StatelessWidget {
-  const InfoBadge(this.text, {super.key, this.color = AppColors.surfaceRaised, this.textColor});
+  const InfoBadge(this.text, {super.key, this.color, this.textColor});
   final String text;
-  final Color color;
+  final Color? color; // default: surfaceRaised
   final Color? textColor;
 
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(999)),
+        decoration: BoxDecoration(color: color ?? AppColors.surfaceRaised, borderRadius: BorderRadius.circular(999)),
         child: Text(
           text,
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
-            color: textColor ?? (color == AppColors.surfaceRaised ? AppColors.textPrimary : AppColors.background),
+            color: textColor ?? (color == null ? AppColors.textPrimary : AppColors.readableOn(color!)),
             fontFeatures: tabular,
           ),
         ),

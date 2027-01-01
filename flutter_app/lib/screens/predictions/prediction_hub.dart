@@ -34,7 +34,7 @@ class PredictionHub extends StatelessWidget {
         const Gap(Space.md),
         if (race != null)
           Text('Selected: ${race.event}, round ${race.round}',
-              style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
         const Gap(Space.lg),
         AccordionSection(title: 'Qualifying', icon: Icons.timer_rounded, children: [
           AccordionRow(

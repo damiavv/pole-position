@@ -51,13 +51,13 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
                   InkWell(
                     onTap: () => push(context, TeamDetailsScreen(team: team, season: d.selectedSeason)),
                     child: Text(sel?.teams.join(' / ') ?? team,
-                        style: const TextStyle(color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w600)),
+                        style: TextStyle(color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w600)),
                   ),
                   Text(
                       sel?.championshipPosition == null
                           ? '${d.selectedSeason}'
                           : 'P${sel!.championshipPosition} in the ${d.selectedSeason} championship',
-                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                      style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
                 ]),
               ),
               IconButton(
@@ -127,7 +127,7 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
             StatChartCard(
               title: 'Wins, podiums and poles',
               subtitle: 'Per season (poles = qualified P1)',
-              legend: const ChartLegend(items: [
+              legend: ChartLegend(items: [
                 ('Wins', AppColors.primary, false),
                 ('Podiums', AppColors.success, false),
                 ('Poles', AppColors.warning, false),
@@ -142,7 +142,7 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
               ),
             ),
             const Gap(Space.md),
-            Text(d.note, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+            Text(d.note, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ],
         );
       },

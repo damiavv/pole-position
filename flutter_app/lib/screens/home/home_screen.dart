@@ -39,7 +39,7 @@ class HomeScreen extends StatelessWidget {
               IconButton(
                 tooltip: 'Search',
                 onPressed: () => push(context, const SearchScreen()),
-                icon: const Icon(Icons.search_rounded, color: AppColors.textPrimary, size: 28),
+                icon: Icon(Icons.search_rounded, color: AppColors.textPrimary, size: 28),
               ),
               const _ProfileButton(),
             ]),
@@ -98,7 +98,7 @@ class _ProfileButton extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: AppColors.divider),
           ),
-          child: const Icon(Icons.person_rounded, color: AppColors.textPrimary, size: 22),
+          child: Icon(Icons.person_rounded, color: AppColors.textPrimary, size: 22),
         ),
       );
 }
@@ -112,7 +112,7 @@ class _HeroRaceCard extends StatelessWidget {
   Widget build(BuildContext context) => BlushCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            const Expanded(
+            Expanded(
               child: Text('THIS RACE WEEKEND',
                   style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
             ),
@@ -134,7 +134,7 @@ class _HeroRaceCard extends StatelessWidget {
                 Text('Round ${race.round} · ${race.season}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                    style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
               ]),
             ),
           ]),
@@ -226,7 +226,7 @@ class _WhoWillWin extends StatelessWidget {
                 maxValue: top.first.winnerChance,
                 highlight: top[i].driver == s.favouriteDriver,
               ),
-            const Row(children: [
+            Row(children: [
               Flexible(
                 child: Text('Win chance before the race. Estimates, not guarantees.',
                     style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
@@ -258,7 +258,7 @@ class _WhoWon extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             CardHeader('Who won?', action: 'Full result', onAction: () => _openFor(context, race, const RaceDetailScreen())),
             if (podium.isEmpty)
-              const Text('No result yet.', style: TextStyle(color: AppColors.textSecondary))
+              Text('No result yet.', style: TextStyle(color: AppColors.textSecondary))
             else
               for (final e in podium)
                 _DriverLine(
@@ -333,7 +333,7 @@ class _DriverLine extends StatelessWidget {
                           Text(team,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                              style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                       ]),
                     ),
                     const Gap(Space.sm),
@@ -382,15 +382,15 @@ class _YourDriver extends StatelessWidget {
                   Text((d?.driverName ?? code).toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: AppColors.textPrimary, fontSize: 15, fontWeight: FontWeight.w600)),
+                      style: TextStyle(color: AppColors.textPrimary, fontSize: 15, fontWeight: FontWeight.w600)),
                   if (d != null)
-                    Text(d.team, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                    Text(d.team, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                 ]),
               ),
             ]),
             const Gap(Space.md),
             if (!raced)
-              Text('No races in $season.', style: const TextStyle(color: AppColors.textSecondary))
+              Text('No races in $season.', style: TextStyle(color: AppColors.textSecondary))
             else
               Row(children: [
                 Expanded(
@@ -427,13 +427,13 @@ class _MiniStat extends StatelessWidget {
         decoration: BoxDecoration(color: AppColors.surfaceRaised, borderRadius: BorderRadius.circular(12)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(label.toUpperCase(),
-              style: const TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.8)),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.8)),
           Text(value, style: headingFont(fontSize: 28, color: AppColors.textPrimary)),
           if (detail != null)
             Text(detail!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
         ]),
       );
 }
@@ -460,7 +460,7 @@ class _ChampionshipSnapshot extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             CardHeader('Championship', action: 'Full standings', onAction: () => openStandings(false)),
             Text('$season · after round ${drivers.afterRound}',
-                style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             const Gap(Space.md),
             const _SubHeading('Drivers'),
             for (final r in drivers.rows.take(3))
@@ -485,7 +485,7 @@ class _ChampionshipSnapshot extends StatelessWidget {
                 onTap: () => openStandings(true),
               ),
             const Gap(Space.sm),
-            const Text('Grand Prix points only. Sprint points are not included.',
+            Text('Grand Prix points only. Sprint points are not included.',
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ]),
         );
@@ -501,7 +501,7 @@ class _SubHeading extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: Space.xs),
         child: Text(text.toUpperCase(),
-            style: const TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
       );
 }
 
@@ -523,17 +523,17 @@ class _NewToF1 extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(color: AppColors.surfaceRaised, borderRadius: BorderRadius.circular(12)),
-            child: const Icon(Icons.school_rounded, color: AppColors.primary),
+            child: Icon(Icons.school_rounded, color: AppColors.primary),
           ),
           const Gap(Space.md),
-          const Expanded(
+          Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('NEW TO F1?', style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
               Text('What is a Grand Prix weekend?',
                   style: TextStyle(color: AppColors.textPrimary, fontSize: 15, fontWeight: FontWeight.w600)),
             ]),
           ),
-          const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
+          Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
         ]),
       );
 }

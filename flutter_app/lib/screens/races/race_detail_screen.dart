@@ -47,7 +47,7 @@ class _RaceDetailScreenState extends State<RaceDetailScreen> {
             Expanded(
               child: Text(
                 'Round ${race.round} · ${race.season}',
-                style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
               ),
             ),
             const InfoBadge('FINISHED'),
@@ -132,7 +132,7 @@ class _ListHeader extends StatelessWidget {
   final String? leftTerm;
   final String right;
   final String? rightTerm;
-  static const _style = TextStyle(
+  static TextStyle get _style => TextStyle(
     color: AppColors.textSecondary,
     fontSize: 11,
     fontWeight: FontWeight.w700,
@@ -208,7 +208,7 @@ class TowerRow extends StatelessWidget {
                                 e.driverName.toUpperCase(),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   color: AppColors.textPrimary,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
@@ -221,7 +221,7 @@ class TowerRow extends StatelessWidget {
                                 runSpacing: 2,
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
-                                  Text(e.team, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                                  Text(e.team, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                                   ...badges,
                                 ],
                               ),
@@ -275,7 +275,7 @@ class _ResultTab extends StatelessWidget {
           ),
         ),
         const Gap(Space.md),
-        const Row(
+        Row(
           children: [
             Expanded(
               child: Text(
@@ -286,7 +286,7 @@ class _ResultTab extends StatelessWidget {
             HelpIcon('Places gained', size: 16),
           ],
         ),
-        const Text(
+        Text(
           'Drivers who did not finish are listed in the position given in the data.',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
         ),
@@ -311,13 +311,13 @@ class _QualifyingTab extends StatelessWidget {
           BlushCard(
             child: Row(
               children: [
-                const Icon(Icons.timer_rounded, color: AppColors.primary),
+                Icon(Icons.timer_rounded, color: AppColors.primary),
                 const Gap(Space.md),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const TermLabel(
+                      TermLabel(
                         'POLE POSITION',
                         term: 'Pole position',
                         style: TextStyle(
@@ -333,7 +333,7 @@ class _QualifyingTab extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: headingFont(fontSize: 22, color: AppColors.textPrimary),
                       ),
-                      Text(pole.team, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                      Text(pole.team, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                     ],
                   ),
                 ),
@@ -356,7 +356,7 @@ class _QualifyingTab extends StatelessWidget {
                   value: gridLabel(e.gridPosition),
                   badges: [
                     if (e.qualifyingPosition == 1)
-                      const InfoBadge('POLE', color: AppColors.primaryStrong, textColor: AppColors.onPrimary),
+                      InfoBadge('POLE', color: AppColors.primaryStrong, textColor: AppColors.onPrimary),
                     if (e.qualifyingPosition == null) const InfoBadge('NO TIME'),
                     if (e.gridPosition == 0)
                       const InfoBadge('PIT LANE')
@@ -373,7 +373,7 @@ class _QualifyingTab extends StatelessWidget {
           ),
         ),
         const Gap(Space.md),
-        const Text(
+        Text(
           'The grid can differ from qualifying because of penalties or pit-lane starts (PL). '
           'NO TIME = no qualifying time in the data.',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
@@ -410,12 +410,12 @@ class _AnalysisTab extends StatelessWidget {
                 Text(
                   '${best.$1.driverName} gained ${best.$2} ${best.$2 == 1 ? 'place' : 'places'} '
                   '(grid ${gridLabel(best.$1.gridPosition)} → P${best.$1.position}).',
-                  style: const TextStyle(color: AppColors.textPrimary, fontSize: 13),
+                  style: TextStyle(color: AppColors.textPrimary, fontSize: 13),
                 ),
               const Gap(Space.md),
               for (final (e, g) in moves) _GainBar(e: e, gained: g, maxAbs: maxAbs),
               const Gap(Space.sm),
-              const Row(
+              Row(
                 children: [
                   Expanded(
                     child: Text(
@@ -435,7 +435,7 @@ class _AnalysisTab extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
           child: Column(
             children: [
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(vertical: Space.sm),
                 child: Row(
                   children: [Expanded(child: Text('START → FINISH', style: _ListHeader._style))],
@@ -446,7 +446,7 @@ class _AnalysisTab extends StatelessWidget {
                 _StartFinishRow(e: e, field: field),
               ],
               const Gap(Space.sm),
-              const Text(
+              Text(
                 'PL = pit-lane start (counted as the back of the grid).',
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 11),
               ),
@@ -545,7 +545,7 @@ class _StartFinishRow extends StatelessWidget {
                 e.driverName.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600),
+                style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600),
               ),
             ),
             Text(

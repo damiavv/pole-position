@@ -28,7 +28,7 @@ class RacesScreen extends StatelessWidget {
         else ...[
           Text(
             '${s.races.length} races in ${s.season}. Tap a race for the result, qualifying and analysis.',
-            style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
           const Gap(Space.md),
           for (final r in s.races)
@@ -97,7 +97,7 @@ class RaceCalendarCard extends StatelessWidget {
                       'Round ${race.round} · ${race.season}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                      style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
                     ),
                   ],
                 ),
@@ -142,7 +142,7 @@ class _WinnerState extends State<_Winner> {
         return Container(
           width: 34,
           height: 34,
-          decoration: const BoxDecoration(color: AppColors.surfaceRaised, shape: BoxShape.circle),
+          decoration: BoxDecoration(color: AppColors.surfaceRaised, shape: BoxShape.circle),
         );
       }
       final fav = AppScope.of(context).favouriteDriver;

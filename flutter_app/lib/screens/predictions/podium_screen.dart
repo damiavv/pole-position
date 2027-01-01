@@ -24,7 +24,7 @@ class PodiumScreen extends StatelessWidget {
         final next = ranked.skip(3).take(7).toList();
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const Gap(Space.sm),
-          const Center(
+          Center(
             child: Text('MOST LIKELY PODIUM',
                 style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, letterSpacing: 2)),
           ),
@@ -35,7 +35,7 @@ class PodiumScreen extends StatelessWidget {
           ),
           Container(height: 6, color: AppColors.background),
           const Gap(Space.md),
-          const Text(
+          Text(
             'The model estimates each driver\'s chance of finishing in the top 3. It does not predict '
             'the order on the podium, so the blocks are sorted by podium chance.',
             style: TextStyle(color: AppColors.textSecondary, fontSize: 12),

@@ -34,7 +34,7 @@ class FantasyRulesScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'FINISHING POSITION POINTS',
                   style: TextStyle(
                     color: AppColors.textSecondary,
@@ -57,13 +57,13 @@ class FantasyRulesScreen extends StatelessWidget {
                         ),
                         child: Text(
                           'P${e.key}: ${e.value}',
-                          style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w700),
+                          style: TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w700),
                         ),
                       ),
                   ],
                 ),
                 const Gap(Space.sm),
-                const Text(
+                Text(
                   'Example: starts P8, finishes P5 → 10 + 3 places gained = 13 points.',
                   style: TextStyle(color: AppColors.textPrimary, fontSize: 12),
                 ),
@@ -111,7 +111,7 @@ class _RuleCard extends StatelessWidget {
               children: [
                 Text(
                   title.toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
@@ -119,7 +119,7 @@ class _RuleCard extends StatelessWidget {
                   ),
                 ),
                 const Gap(Space.xs),
-                Text(text, style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, height: 1.35)),
+                Text(text, style: TextStyle(color: AppColors.textPrimary, fontSize: 13, height: 1.35)),
               ],
             ),
           ),

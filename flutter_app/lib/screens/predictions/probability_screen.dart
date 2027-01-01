@@ -60,7 +60,7 @@ class _ProbabilityScreenState extends State<ProbabilityScreen> {
                     'Bars use a 0–100% scale.'
                 : 'Winner chance: the estimated chance of winning. All drivers add up to 100%. '
                     'Bars are scaled to the most likely winner.',
-            style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
         ]);
       },

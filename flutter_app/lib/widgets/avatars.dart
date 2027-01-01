@@ -72,7 +72,7 @@ class FlagCircle extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: const BoxDecoration(color: AppColors.surfaceRaised, shape: BoxShape.circle),
+      decoration: BoxDecoration(color: AppColors.surfaceRaised, shape: BoxShape.circle),
       child: code == null
           ? Icon(Icons.flag_rounded, size: size * 0.6, color: AppColors.textPrimary)
           : Text(

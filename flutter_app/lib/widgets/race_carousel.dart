@@ -50,7 +50,7 @@ class RaceCard extends StatelessWidget {
                         Text('Round ${race.round} · ${race.season}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w400)),
+                            style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w400)),
                       ],
                     ),
                   ),
@@ -100,7 +100,7 @@ class _RaceCarouselState extends State<RaceCarousel> {
     final s = AppScope.of(context);
     _scrollToSelected(s);
     if (s.races.isEmpty) {
-      return const SizedBox(
+      return SizedBox(
           height: 40, child: Text('No races in this season yet.', style: TextStyle(color: AppColors.textPrimary)));
     }
     return SizedBox(

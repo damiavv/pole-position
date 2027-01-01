@@ -62,7 +62,7 @@ class _Section extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title.toUpperCase(), style: Theme.of(context).textTheme.titleSmall),
             const Gap(Space.xs),
-            Text(text, style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, height: 1.4)),
+            Text(text, style: TextStyle(color: AppColors.textPrimary, fontSize: 13, height: 1.4)),
           ]),
         ),
       );

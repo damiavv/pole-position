@@ -144,7 +144,7 @@ class _WhatIfState extends State<_WhatIf> {
     final s = AppScope.of(context);
     final buttonStyle = OutlinedButton.styleFrom(
       foregroundColor: AppColors.textPrimary,
-      side: const BorderSide(color: AppColors.textPrimary),
+      side: BorderSide(color: AppColors.textPrimary),
       shape: const StadiumBorder(),
     );
     return PageScaffold(
@@ -158,10 +158,10 @@ class _WhatIfState extends State<_WhatIf> {
         Text(
           'An extra race after ${widget.last.event} ${widget.last.season}, with the same line-up. '
           'Form and points come from the ${widget.last.season} season. What-if results are not saved.',
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
         ),
         const SectionHeading('Stage 1 · before qualifying', top: Space.lg),
-        const Text(
+        Text(
           'Predict qualifying from the line-up only (recent qualifying, form and points).',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
         ),
@@ -177,14 +177,14 @@ class _WhatIfState extends State<_WhatIf> {
           Text(
             'Most likely pole: ${q.drivers.first.driverName} (${pct(q.drivers.first.poleChance)}). '
             'Pole is hard to predict; the top 10 is more reliable.',
-            style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600),
+            style: TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w600),
           ),
           const Gap(Space.sm),
           BlushCard(
             radius: Radii.large,
             padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(top: Space.sm),
                 child: Text('PREDICTED TOP 10 (TOP-10 CHANCE)',
                     style: TextStyle(
@@ -207,7 +207,7 @@ class _WhatIfState extends State<_WhatIf> {
           ),
         ],
         const SectionHeading('Stage 2 · after qualifying', top: Space.lg),
-        const Text(
+        Text(
           'Drag drivers (or use the arrows) to set the qualifying order; the grid follows it. '
           'Then predict the race winner and podium.',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
@@ -259,7 +259,7 @@ class _WhatIfState extends State<_WhatIf> {
                   SizedBox(
                     width: 34,
                     child: Text('P${i + 1}',
-                        style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 13)),
+                        style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 13)),
                   ),
                   DriverAvatar(code: e.driver, team: e.team, size: 30),
                   const Gap(Space.sm),
@@ -267,7 +267,7 @@ class _WhatIfState extends State<_WhatIf> {
                     child: Text(e.driverName.toUpperCase(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600)),
+                        style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600)),
                   ),
                   IconButton(
                     tooltip: 'Move ${e.driver} up',
@@ -287,7 +287,7 @@ class _WhatIfState extends State<_WhatIf> {
                   ),
                   ReorderableDragStartListener(
                     index: i,
-                    child: const Padding(
+                    child: Padding(
                       padding: EdgeInsets.all(Space.md),
                       child: Icon(Icons.drag_handle_rounded, color: AppColors.textSecondary),
                     ),

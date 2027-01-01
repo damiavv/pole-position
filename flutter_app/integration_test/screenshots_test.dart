@@ -137,5 +137,41 @@ void main() {
     await shot(tester, '12_fantasy');
     await openProfile(tester);
     await shot(tester, '13_profile');
+
+    // Light theme: Profile -> Appearance -> Light, then the main screens again.
+    await tester.scrollUntilVisible(find.byTooltip('Change Appearance'), 200, scrollable: pageList);
+    await tester.tap(find.byTooltip('Change Appearance'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Light').last);
+    await settle(tester);
+    await shot(tester, 'L01_profile');
+    await back(tester);
+    await tester.drag(pageList, const Offset(0, 3000)); // Home back to the top
+    await settle(tester);
+    await shot(tester, 'L02_home');
+    await scrollDown(tester, 520);
+    await shot(tester, 'L03_home_scrolled');
+    await openTab(tester, 'Races');
+    await shot(tester, 'L04_races');
+    await open(tester, const RaceDetailScreen());
+    await shot(tester, 'L05_race_result');
+    await tester.tap(find.text('Analysis'));
+    await settle(tester);
+    await shot(tester, 'L06_race_analysis');
+    await back(tester);
+    await openTab(tester, 'Predict');
+    await open(tester, const RaceWinnerScreen());
+    await shot(tester, 'L07_race_winner');
+    await back(tester);
+    await open(tester, const PodiumScreen());
+    await shot(tester, 'L08_podium');
+    await back(tester);
+    await openTab(tester, 'Drivers & Teams');
+    await open(tester, const DriverDetailsScreen(code: 'ANT'));
+    await scrollDown(tester, 420);
+    await shot(tester, 'L09_driver_charts');
+    await back(tester);
+    await openTab(tester, 'Fantasy');
+    await shot(tester, 'L10_fantasy');
   });
 }

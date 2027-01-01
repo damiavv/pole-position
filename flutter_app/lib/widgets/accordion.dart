@@ -47,7 +47,7 @@ class _AccordionSectionState extends State<AccordionSection> {
                     AnimatedRotation(
                       turns: _open ? 0.5 : 0,
                       duration: const Duration(milliseconds: 200),
-                      child: const Icon(Icons.expand_more_rounded, color: AppColors.textPrimary),
+                      child: Icon(Icons.expand_more_rounded, color: AppColors.textPrimary),
                     ),
                   ]),
                 ),
@@ -91,16 +91,16 @@ class AccordionRow extends StatelessWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(text.toUpperCase(),
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: AppColors.textSecondary, fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
                   if (subtitle != null)
-                    Text(subtitle!, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                    Text(subtitle!, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                 ]),
               ),
               if (trailingText != null)
                 Text(trailingText!,
-                    style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700)),
-              if (onTap != null) const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
+                    style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700)),
+              if (onTap != null) Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
             ]),
           ),
         ),
@@ -130,7 +130,7 @@ class ShortcutRow extends StatelessWidget {
                   Icon(icon, color: AppColors.textPrimary, size: 22),
                   const Gap(Space.md),
                   Expanded(child: Text(title.toUpperCase(), style: Theme.of(context).textTheme.titleMedium)),
-                  const Icon(Icons.chevron_right_rounded, color: AppColors.textPrimary),
+                  Icon(Icons.chevron_right_rounded, color: AppColors.textPrimary),
                 ]),
               ),
             ),

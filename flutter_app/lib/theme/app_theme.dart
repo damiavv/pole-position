@@ -1,5 +1,6 @@
 // ThemeData built from design/DESIGN.md v2 (sections 2 and 3).
-// Dark "race-weekend broadcast" theme: carbon-black background, dark cards, racing red,
+// "Race-weekend broadcast" theme, dark (default) or light (AppColors.brightness): carbon-black or light-grey
+// background, dark or white cards, racing red,
 // Barlow Condensed for headings and numbers, Inter for body text.
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -20,7 +21,7 @@ TextStyle headingFont({double? fontSize, FontWeight fontWeight = FontWeight.w700
 const tabular = [FontFeature.tabularFigures()];
 
 ThemeData buildAppTheme() {
-  final base = ThemeData(useMaterial3: true, brightness: Brightness.dark);
+  final base = ThemeData(useMaterial3: true, brightness: AppColors.brightness);
   final text = GoogleFonts.interTextTheme(base.textTheme).apply(
     bodyColor: AppColors.textPrimary,
     displayColor: AppColors.textPrimary,
@@ -28,7 +29,7 @@ ThemeData buildAppTheme() {
 
   return base.copyWith(
     scaffoldBackgroundColor: AppColors.background,
-    colorScheme: const ColorScheme.dark(
+    colorScheme: (AppColors.isDark ? ColorScheme.dark : ColorScheme.light)(
       primary: AppColors.primary,
       onPrimary: AppColors.onPrimary,
       secondary: AppColors.primaryText,
@@ -61,8 +62,8 @@ ThemeData buildAppTheme() {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
-    dividerTheme: const DividerThemeData(color: AppColors.divider, thickness: 1, space: 1),
-    iconTheme: const IconThemeData(color: AppColors.textPrimary),
+    dividerTheme: DividerThemeData(color: AppColors.divider, thickness: 1, space: 1),
+    iconTheme: IconThemeData(color: AppColors.textPrimary),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.surface,
       height: 72,
@@ -100,7 +101,7 @@ ThemeData buildAppTheme() {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.textPrimary,
-        side: const BorderSide(color: AppColors.divider, width: 1.5),
+        side: BorderSide(color: AppColors.divider, width: 1.5),
         textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600),
         minimumSize: const Size(0, 48),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -113,12 +114,12 @@ ThemeData buildAppTheme() {
         minimumSize: const Size(48, 48),
       ),
     ),
-    sliderTheme: const SliderThemeData(
+    sliderTheme: SliderThemeData(
       activeTrackColor: AppColors.primary,
       inactiveTrackColor: AppColors.surfaceRaised,
       thumbColor: AppColors.primary,
     ),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(
+    progressIndicatorTheme: ProgressIndicatorThemeData(
       color: AppColors.primary,
       linearTrackColor: AppColors.surfaceRaised,
     ),
@@ -130,17 +131,17 @@ ThemeData buildAppTheme() {
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        borderSide: BorderSide(color: AppColors.primary, width: 1.5),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     ),
-    textSelectionTheme: const TextSelectionThemeData(cursorColor: AppColors.primary),
+    textSelectionTheme: TextSelectionThemeData(cursorColor: AppColors.primary),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: AppColors.surfaceRaised,
       contentTextStyle: GoogleFonts.inter(color: AppColors.textPrimary),
       behavior: SnackBarBehavior.floating,
     ),
-    bottomSheetTheme: const BottomSheetThemeData(
+    bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: AppColors.surfaceRaised,
       showDragHandle: true,
       dragHandleColor: AppColors.textSecondary,
@@ -150,7 +151,7 @@ ThemeData buildAppTheme() {
       titleTextStyle: headingFont(fontSize: 22, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
       contentTextStyle: GoogleFonts.inter(fontSize: 14, color: AppColors.textPrimary),
     ),
-    popupMenuTheme: const PopupMenuThemeData(color: AppColors.surfaceRaised),
+    popupMenuTheme: PopupMenuThemeData(color: AppColors.surfaceRaised),
     tabBarTheme: TabBarThemeData(
       indicatorColor: AppColors.primary,
       labelColor: AppColors.textPrimary,

@@ -41,17 +41,17 @@ class WinnerRanking extends StatelessWidget {
           const Gap(Space.lg),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('MOST LIKELY WINNER',
+              Text('MOST LIKELY WINNER',
                   style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
               Text(top.driverName.toUpperCase(), style: Theme.of(context).textTheme.titleMedium),
-              Text(top.team, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
-              Text(_startText(top), style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+              Text(top.team, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+              Text(_startText(top), style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             ]),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(pct(top.winnerChance),
-                style: const TextStyle(color: AppColors.textPrimary, fontSize: 32, fontWeight: FontWeight.w700)),
-            const Text('winner chance', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                style: TextStyle(color: AppColors.textPrimary, fontSize: 32, fontWeight: FontWeight.w700)),
+            Text('winner chance', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
           ]),
         ]),
       ),
@@ -72,7 +72,7 @@ class WinnerRanking extends StatelessWidget {
         ]),
       ),
       const Gap(Space.sm),
-      const Text('Winner chances of all drivers add up to 100%.',
+      Text('Winner chances of all drivers add up to 100%.',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
     ]);
   }

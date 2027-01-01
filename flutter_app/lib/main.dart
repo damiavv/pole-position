@@ -3,6 +3,7 @@
 // own navigation stack so switching tabs does not lose your place.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'screens/analytics/analytics_hub.dart';
 import 'screens/fantasy/fantasy_hub.dart';
@@ -21,8 +22,18 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Fantasy Mode login (Firebase); the rest of the app works without it.
   final auth = await AuthService.create();
+  // Appearance setting before the first frame, so a light-theme user never sees a dark flash.
+  final mode = AppState.themeModeFromName((await SharedPreferences.getInstance()).getString('theme_mode'));
+  AppColors.brightness = brightnessFor(mode);
   runApp(PolePositionApp(auth: auth));
 }
+
+/// Theme to use for an Appearance setting ("system" follows the phone's dark/light setting).
+Brightness brightnessFor(ThemeMode mode) => switch (mode) {
+      ThemeMode.light => Brightness.light,
+      ThemeMode.dark => Brightness.dark,
+      ThemeMode.system => WidgetsBinding.instance.platformDispatcher.platformBrightness,
+    };
 
 class PolePositionApp extends StatefulWidget {
   const PolePositionApp({super.key, this.api, this.auth});
@@ -32,11 +43,37 @@ class PolePositionApp extends StatefulWidget {
   State<PolePositionApp> createState() => _PolePositionAppState();
 }
 
-class _PolePositionAppState extends State<PolePositionApp> {
+class _PolePositionAppState extends State<PolePositionApp> with WidgetsBindingObserver {
   late final AppState _state = AppState(widget.api ?? ApiClient(), auth: widget.auth)..init();
 
   @override
+  void initState() {
+    super.initState();
+    _state.addListener(_applyTheme);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangePlatformBrightness() => _applyTheme(); // phone switched dark/light ("Same as device")
+
+  /// Switches the colour tokens when the Appearance setting (or the phone's theme) changes, then rebuilds
+  /// every widget (also const ones, which read the tokens in build) without losing tab stacks or state.
+  void _applyTheme() {
+    final b = brightnessFor(_state.themeMode);
+    if (b == AppColors.brightness || !mounted) return;
+    setState(() => AppColors.brightness = b);
+    void rebuild(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(rebuild);
+    }
+
+    (context as Element).visitChildren(rebuild);
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _state.removeListener(_applyTheme);
     _state.dispose();
     super.dispose();
   }

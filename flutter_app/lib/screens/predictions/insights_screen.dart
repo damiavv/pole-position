@@ -103,12 +103,12 @@ class _WhyCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('${d.rank}. ${d.driverName.toUpperCase()}', style: Theme.of(context).textTheme.titleSmall),
               Text('Winner ${pct(d.winnerChance)} · Podium ${pct(d.podiumChance)}',
-                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             ]),
           ),
         ]),
         const Gap(Space.sm),
-        Text(reasonFor(d), style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600)),
+        Text(reasonFor(d), style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600)),
         const Gap(Space.sm),
         Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
           for (final (label, value) in facts)
@@ -116,8 +116,8 @@ class _WhyCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(color: AppColors.surfaceRaised, borderRadius: BorderRadius.circular(8)),
               child: Text.rich(TextSpan(children: [
-                TextSpan(text: '$label: ', style: const TextStyle(color: AppColors.textSecondary)),
-                TextSpan(text: value, style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
+                TextSpan(text: '$label: ', style: TextStyle(color: AppColors.textSecondary)),
+                TextSpan(text: value, style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
               ]), style: const TextStyle(fontSize: 12)),
             ),
         ]),
@@ -139,7 +139,7 @@ class _ImportanceCard extends StatelessWidget {
         Text(
           'The ${m.winnerModel} (winner) and ${m.podiumModel} (podium) models use 8 pre-race values. '
           'The most important, from most to least:',
-          style: const TextStyle(color: AppColors.textPrimary, fontSize: 13),
+          style: TextStyle(color: AppColors.textPrimary, fontSize: 13),
         ),
         const Gap(Space.sm),
         for (final (i, f) in order.indexed)
@@ -150,17 +150,17 @@ class _ImportanceCard extends StatelessWidget {
                 width: 24,
                 height: 24,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
                 child: Text('${i + 1}',
-                    style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 12)),
+                    style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 12)),
               ),
               const Gap(Space.sm),
               Text(featureLabels[f] ?? f,
-                  style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600, fontSize: 13)),
+                  style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600, fontSize: 13)),
             ]),
           ),
         const Gap(Space.sm),
-        const Text('Points before the race add little, and the "no history" flags almost nothing.',
+        Text('Points before the race add little, and the "no history" flags almost nothing.',
             style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
       ]),
     );
@@ -188,7 +188,7 @@ class AccuracyCard extends StatelessWidget {
                         color: AppColors.textPrimary, fontSize: 13, fontWeight: r.isBaseline ? FontWeight.w400 : FontWeight.w600)),
               ),
               Text('${r.correct}  (${(r.rate * 100).toStringAsFixed(1)}%)',
-                  style: const TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700)),
+                  style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700)),
             ]),
           ),
       ]);
@@ -197,14 +197,14 @@ class AccuracyCard extends StatelessWidget {
     return BlushCard(
       radius: Radii.large,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('Tested on the 24 races of 2025 (models trained on 2021–2024):',
+        Text('Tested on the 24 races of 2025 (models trained on 2021–2024):',
             style: TextStyle(color: AppColors.textPrimary, fontSize: 13)),
         const Gap(Space.md),
         block('Winner: top pick won', m.test['winner'] ?? const []),
         const Gap(Space.md),
         block('Podium: top 3 picks on the podium', m.test['podium'] ?? const []),
         const Gap(Space.md),
-        const Text(
+        Text(
           'In 2025 the simple grid rule (the driver starting first wins; the first three on the grid make the '
           'podium) was right slightly more often than the models. In the earlier test seasons (2022–2024) the '
           'models were slightly better. The difference is small, and 24 races is a small test.',

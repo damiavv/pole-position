@@ -47,7 +47,7 @@ class ResultsTable extends StatelessWidget {
                   flex: c.flex,
                   child: Text(c.label,
                       textAlign: c.align,
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: AppColors.textSecondary, fontWeight: FontWeight.w800, fontSize: 13, letterSpacing: 0.5)),
                 ),
             ]),

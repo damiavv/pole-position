@@ -56,7 +56,7 @@ class ProbabilityBarRow extends StatelessWidget {
                           child: Text(driver.driverName.toUpperCase(),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
                         ),
                         if (caption != null) ...[
@@ -65,7 +65,7 @@ class ProbabilityBarRow extends StatelessWidget {
                             child: Text(caption!,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                                style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
                           ),
                         ],
                       ]),
@@ -131,7 +131,7 @@ class _PodiumBlock extends StatelessWidget {
   final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
-    const nameColor = AppColors.textPrimary;
+    final nameColor = AppColors.textPrimary;
     return Semantics(
       label: '${driver.driverName}, podium chance ${pct(driver.podiumChance)}',
       excludeSemantics: true,
@@ -148,7 +148,7 @@ class _PodiumBlock extends StatelessWidget {
             Text(driver.team,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
           const Gap(Space.xs),
           Container(
             height: height,
@@ -156,7 +156,7 @@ class _PodiumBlock extends StatelessWidget {
             alignment: Alignment.topCenter,
             padding: const EdgeInsets.only(top: Space.md),
             // Red block with white text (primaryStrong keeps white text above 4.5:1).
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.primaryStrong,
               borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
             ),

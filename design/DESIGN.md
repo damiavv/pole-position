@@ -30,7 +30,7 @@ Principles (from the brief):
 
 Inspired by TV timing graphics (timing tower, position boxes, team-colour stripes), **without** official F1 branding, logos or fonts.
 
-### 2.1 Colours (dark theme)
+### 2.1 Colours (dark theme; light theme below)
 
 | Token | Hex | Use |
 |---|---|---|
@@ -78,7 +78,24 @@ Inspired by TV timing graphics (timing tower, position boxes, team-colour stripe
 | Alfa Romeo Racing / Alfa Romeo / Kick Sauber / Audi | `#B12039` / `#B12039` / `#01A10E` / `#9B1B30` |
 | Cadillac F1 Team | `#3C3C3C` (approximate; lightened to `#8A8A96` for lines and stripes on dark, see 2.4) |
 
-Light theme (brief: optional, background `#F6F6F9`, surface `#FFFFFF`): **not built in v2**, see section 9.
+**Light theme (added 2027-01-01 at the user's request).** Profile → **Appearance**: Dark (default) / Light / Same as device (follows the phone; saved on the device as `theme_mode`). Same token names; `AppColors` returns the colour of the current theme and the app rebuilds every screen when it changes (tab stacks are kept).
+
+| Token | Light hex | Contrast on `background` / `surface` / `surfaceRaised` |
+|---|---|---|
+| `background` | `#F4F4F7` | – |
+| `surface` | `#FFFFFF` | – |
+| `surfaceRaised` | `#E9E9EF` | – |
+| `primary` | `#E63946` | 3.8 / 4.2 / 3.5 (fills, bars, icons only) |
+| `primaryStrong` | `#D62839` | white text on it 5.0 |
+| `primaryText` | `#C1121F` | 5.7 / 6.2 / 5.2 |
+| `textPrimary` | `#15151E` | 16.5 / 18.1 / 15.0 |
+| `textSecondary` | `#575768` | 6.4 / 7.1 / 5.9 |
+| `divider` | `#D9D9E1` | decorative |
+| `success` | `#0B7A6F` | 4.8 / 5.2 / 4.3; white text on it 5.2 |
+| `warning` | `#A35200` | 5.1 / 5.6 / 4.6; white text on it 5.6 |
+| `gain` (places-gained arrow) | `#1A7F37` (dark theme `#3DDC84`) | 4.6 / 5.1 / 4.2 |
+
+Badge text on `success` / `warning` is white or near-black, whichever contrasts more (`AppColors.readableOn`). Team colours are the same in both themes; very dark team colours are lightened only on the dark theme.
 
 ### 2.2 Typography (free Google Fonts, via `google_fonts`)
 
@@ -267,7 +284,7 @@ Theme files: `lib/theme/app_colors.dart` (tokens above + team colours), `app_spa
 | Practice in the weekend timeline | Shown as a stage label only | No practice data (removed in v1) |
 | "Gap" column in results | **Points** column | No race times in the dataset |
 | "DNF" badges | **"DNS"** only (no finishing position) | DNF/DSQ drivers get a back-of-field position in the data and can't be told apart from finishers |
-| Optional light theme | **Not built** (dark only) | Optional in the brief; can be added later |
+| Optional light theme | **Built** (2027-01-01): Appearance setting Dark (default) / Light / Same as device | Added at the user's request; dark stays the default look |
 | Favourite / Contender / Outside chance | Favourite = top pick; Contender ≥ 10%; Outside chance < 10% | Brief gives no thresholds |
 | `primary` `#E63946` for everything red | Plus `primaryStrong` (fills with white text) and `primaryText` (red text) | `#E63946` fails 4.5:1 for white text and for small text on cards |
 

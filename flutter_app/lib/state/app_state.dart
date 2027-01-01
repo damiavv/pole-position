@@ -1,5 +1,6 @@
 // Shared app state: selected season and race (shared by every race carousel),
-// and the Profile settings stored on the device (favourites, default season).
+// and the Profile settings stored on the device (favourites, default season, appearance).
+import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -31,7 +32,12 @@ class AppState extends ChangeNotifier {
   String? favouriteDriver; // driver code, e.g. "NOR"
   String? favouriteTeam; // dataset team name
   int? defaultSeason;
+  ThemeMode themeMode = ThemeMode.dark; // Appearance: dark (default), light or same as the device
   SharedPreferences? _prefs;
+
+  /// Saved name ("dark", "light", "system") -> ThemeMode; unknown or missing = dark.
+  static ThemeMode themeModeFromName(String? name) =>
+      ThemeMode.values.where((m) => m.name == name).firstOrNull ?? ThemeMode.dark;
 
   Race? get race {
     for (final r in races) {
@@ -51,6 +57,7 @@ class AppState extends ChangeNotifier {
       favouriteDriver = _prefs!.getString('favourite_driver');
       favouriteTeam = _prefs!.getString('favourite_team');
       defaultSeason = _prefs!.getInt('default_season');
+      themeMode = themeModeFromName(_prefs!.getString('theme_mode'));
       seasons = await api.seasons();
       final start = (defaultSeason != null && seasons.contains(defaultSeason)) ? defaultSeason! : seasons.last;
       await _loadSeason(start);
@@ -94,6 +101,12 @@ class AppState extends ChangeNotifier {
   Future<void> setFavouriteTeam(String? team) async {
     favouriteTeam = team;
     team == null ? await _prefs?.remove('favourite_team') : await _prefs?.setString('favourite_team', team);
+    notifyListeners();
+  }
+
+  Future<void> setThemeMode(ThemeMode m) async {
+    themeMode = m;
+    await _prefs?.setString('theme_mode', m.name);
     notifyListeners();
   }
 

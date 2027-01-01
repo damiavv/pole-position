@@ -1,22 +1,30 @@
-// Colour tokens from design/DESIGN.md v2 (section 2.1): "race-weekend broadcast", dark theme.
+// Colour tokens from design/DESIGN.md v2 (section 2.1): "race-weekend broadcast".
+// Dark theme (default) and light theme: every token is a getter that returns the colour of the
+// current [brightness]. The app changes [brightness] and rebuilds every screen (see main.dart).
 import 'package:flutter/material.dart';
 
 class AppColors {
   AppColors._();
 
-  static const background = Color(0xFF121218); // app background (carbon black)
-  static const surface = Color(0xFF1E1E28); // cards, bottom navigation bar
-  static const surfaceRaised = Color(0xFF2A2A36); // selected card, bottom sheet, bar track, skeletons
-  static const primary = Color(0xFFE63946); // racing red: bars, selected tab, icons (not small text)
-  static const primaryStrong = Color(0xFFDC3341); // red fills with white text (white 4.6:1)
-  static const primaryText = Color(0xFFFF5A66); // red text on dark (4.7:1 or more)
+  /// Theme in use; set by the app from the Appearance setting (Profile).
+  static Brightness brightness = Brightness.dark;
+  static bool get isDark => brightness == Brightness.dark;
+
+  static Color _pick(int dark, int light) => Color(isDark ? dark : light);
+
+  static Color get background => _pick(0xFF121218, 0xFFF4F4F7); // app background (carbon black / light grey)
+  static Color get surface => _pick(0xFF1E1E28, 0xFFFFFFFF); // cards, bottom navigation bar
+  static Color get surfaceRaised => _pick(0xFF2A2A36, 0xFFE9E9EF); // selected card, bottom sheet, bar track, skeletons
+  static Color get primary => _pick(0xFFE63946, 0xFFE63946); // racing red: bars, selected tab, icons (not small text)
+  static Color get primaryStrong => _pick(0xFFDC3341, 0xFFD62839); // red fills with white text (white 4.6:1 / 5.0:1)
+  static Color get primaryText => _pick(0xFFFF5A66, 0xFFC1121F); // red text (4.7:1 or more on dark / 5.1:1 or more on light)
   static const onPrimary = Color(0xFFFFFFFF);
-  static const textPrimary = Color(0xFFF5F5F7);
-  static const textSecondary = Color(0xFFA0A0B0);
-  static const divider = Color(0xFF33333F);
-  static const success = Color(0xFF2EC4B6); // correct prediction, places gained
-  static const warning = Color(0xFFFFB703); // places lost, outside chance
-  static const gain = Color(0xFF3DDC84); // green up-arrow for places gained in race results (loss uses primaryText)
+  static Color get textPrimary => _pick(0xFFF5F5F7, 0xFF15151E);
+  static Color get textSecondary => _pick(0xFFA0A0B0, 0xFF575768);
+  static Color get divider => _pick(0xFF33333F, 0xFFD9D9E1);
+  static Color get success => _pick(0xFF2EC4B6, 0xFF0B7A6F); // correct prediction, places gained
+  static Color get warning => _pick(0xFFFFB703, 0xFFA35200); // places lost, outside chance
+  static Color get gain => _pick(0xFF3DDC84, 0xFF1A7F37); // green up-arrow for places gained in race results (loss uses primaryText)
 
   /// Team colours (dataset team names; DESIGN.md 2.1).
   static const teams = <String, Color>{
@@ -43,12 +51,19 @@ class AppColors {
   static Color team(String? name) => teams[name] ?? textSecondary;
 
   /// Team colour for lines and stripes on dark cards: very dark colours are lightened so
-  /// they stay visible (e.g. Cadillac, AlphaTauri).
+  /// they stay visible (e.g. Cadillac, AlphaTauri). On the light theme the team colour is used as it is.
   static Color teamOnDark(String? name) {
     final c = team(name);
-    if (c.computeLuminance() >= 0.06) return c;
+    if (!isDark || c.computeLuminance() >= 0.06) return c;
     final hsl = HSLColor.fromColor(c);
     return hsl.withLightness((hsl.lightness + 0.32).clamp(0.0, 0.75)).toColor();
+  }
+
+  /// White or near-black text, whichever has the higher contrast on [fill] (badges).
+  static Color readableOn(Color fill) {
+    const dark = Color(0xFF121218);
+    final l = fill.computeLuminance();
+    return (1.05 / (l + 0.05)) >= ((l + 0.05) / (dark.computeLuminance() + 0.05)) ? onPrimary : dark;
   }
 
   /// Black or white text, whichever reads better on [background].

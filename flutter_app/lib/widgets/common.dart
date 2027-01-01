@@ -101,7 +101,7 @@ class SeasonPill extends StatelessWidget {
         for (final s in seasons.reversed)
           PopupMenuItem(
             value: s,
-            child: Text('$s', style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
+            child: Text('$s', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
           ),
       ],
       child: Container(
@@ -115,7 +115,7 @@ class SeasonPill extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Text('${value ?? '–'}',
               style: headingFont(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 18)),
-          const Icon(Icons.arrow_drop_down_rounded, color: AppColors.textSecondary),
+          Icon(Icons.arrow_drop_down_rounded, color: AppColors.textSecondary),
         ]),
       ),
     );
@@ -124,15 +124,15 @@ class SeasonPill extends StatelessWidget {
 
 /// Plain dark card with padding (the name is kept from v1; it is the v2 `surface` card).
 class BlushCard extends StatelessWidget {
-  const BlushCard({super.key, required this.child, this.padding = const EdgeInsets.all(Space.lg), this.radius = Radii.card, this.onTap, this.color = AppColors.surface});
+  const BlushCard({super.key, required this.child, this.padding = const EdgeInsets.all(Space.lg), this.radius = Radii.card, this.onTap, this.color});
   final Widget child;
   final EdgeInsetsGeometry padding;
   final double radius;
   final VoidCallback? onTap;
-  final Color color;
+  final Color? color; // default: surface
   @override
   Widget build(BuildContext context) => Material(
-        color: color,
+        color: color ?? AppColors.surface,
         borderRadius: BorderRadius.circular(radius),
         clipBehavior: Clip.antiAlias,
         child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child)),
@@ -169,10 +169,10 @@ class DisclaimerBanner extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.sm),
         decoration: BoxDecoration(color: AppColors.surfaceRaised, borderRadius: Radii.cardRadius),
         child: Row(children: [
-          const Icon(Icons.info_outline_rounded, color: AppColors.textPrimary, size: 18),
+          Icon(Icons.info_outline_rounded, color: AppColors.textPrimary, size: 18),
           const Gap(Space.sm),
           Expanded(
-            child: Text(text, style: const TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w500)),
+            child: Text(text, style: TextStyle(color: AppColors.textPrimary, fontSize: 12, fontWeight: FontWeight.w500)),
           ),
         ]),
       );
@@ -222,7 +222,7 @@ class StatTile extends StatelessWidget {
           Row(children: [
             Expanded(
               child: Text(label.toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.3),
                   maxLines: 2),
             ),
@@ -300,9 +300,9 @@ class ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlushCard(
         child: Column(children: [
-          const Icon(Icons.cloud_off_rounded, color: AppColors.textPrimary, size: 36),
+          Icon(Icons.cloud_off_rounded, color: AppColors.textPrimary, size: 36),
           const Gap(Space.sm),
-          Text(message, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textPrimary)),
+          Text(message, textAlign: TextAlign.center, style: TextStyle(color: AppColors.textPrimary)),
           if (onRetry != null) ...[
             const Gap(Space.md),
             FilledButton(onPressed: onRetry, child: const Text('Try again')),
@@ -320,7 +320,7 @@ class EmptyView extends StatelessWidget {
         child: Column(children: [
           Icon(icon, color: AppColors.textSecondary, size: 36),
           const Gap(Space.sm),
-          Text(message, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textSecondary)),
+          Text(message, textAlign: TextAlign.center, style: TextStyle(color: AppColors.textSecondary)),
         ]),
       );
 }
@@ -386,7 +386,7 @@ class PageScaffold extends StatelessWidget {
                 child: IconButton(
                   tooltip: 'Back',
                   onPressed: () => Navigator.of(context).maybePop(),
-                  icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
+                  icon: Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
                 ),
               ),
             ),

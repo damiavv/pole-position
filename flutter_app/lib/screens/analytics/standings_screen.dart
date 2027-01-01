@@ -48,7 +48,7 @@ class _StandingsScreenState extends State<StandingsScreen> {
         if (total > 1) ...[
           const Gap(Space.md),
           Text('After round $shown of $total',
-              style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
+              style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
           Slider(
             min: 1,
             max: total.toDouble(),
@@ -71,7 +71,7 @@ class _StandingsScreenState extends State<StandingsScreen> {
           builder: (context, st) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             _teams ? _teamTable(context, st, season) : _driverTable(context, st, season, s.favouriteDriver),
             const Gap(Space.md),
-            Text(st.note, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+            Text(st.note, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ]),
         ),
       ],
@@ -96,7 +96,7 @@ class _StandingsScreenState extends State<StandingsScreen> {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       CellText(r.driverName!, bold: true),
-                      Text(r.team, style: const TextStyle(color: AppColors.textSecondary, fontSize: 11), maxLines: 1),
+                      Text(r.team, style: TextStyle(color: AppColors.textSecondary, fontSize: 11), maxLines: 1),
                     ]),
                   ),
                 ]),
