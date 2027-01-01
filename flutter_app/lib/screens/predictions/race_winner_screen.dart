@@ -43,6 +43,9 @@ class WinnerRanking extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('MOST LIKELY WINNER',
                   style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+              const Gap(Space.xs),
+              const ChanceTag('Favourite'),
+              const Gap(Space.xs),
               Text(top.driverName.toUpperCase(), style: Theme.of(context).textTheme.titleMedium),
               Text(top.team, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
               Text(_startText(top), style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
@@ -67,12 +70,17 @@ class WinnerRanking extends StatelessWidget {
               value: d.winnerChance,
               maxValue: top.winnerChance,
               highlight: d.driver == s.favouriteDriver,
+              tag: chanceLabel(d.rank, d.winnerChance),
               onTap: () => push(context, DriverDetailsScreen(code: d.driver, season: p.season)),
             ),
         ]),
       ),
       const Gap(Space.sm),
       Text('Winner chances of all drivers add up to 100%.',
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+      const Gap(Space.xs),
+      Text('Favourite = our top pick. Contender = 10% or more. Outside chance = under 10%. '
+          'Bars are scaled to the favourite.',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
     ]);
   }

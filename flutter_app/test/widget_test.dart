@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pole_position/main.dart';
 import 'package:pole_position/screens/predictions/history_screen.dart';
 import 'package:pole_position/state/app_state.dart';
+import 'package:pole_position/widgets/prediction_widgets.dart';
 import 'package:pole_position/theme/app_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,6 +37,10 @@ Future<void> showScreen(WidgetTester tester, Widget screen) async {
 }
 
 Future<void> tapText(WidgetTester tester, String text) async {
+  if (find.text(text).evaluate().isEmpty) {
+    // Not built yet in the lazy page list: scroll down until it is.
+    await tester.scrollUntilVisible(find.text(text), 300, scrollable: find.byType(Scrollable).hitTestable().first);
+  }
   await tester.ensureVisible(find.text(text).first);
   await tester.pumpAndSettle();
   await tester.tap(find.text(text).first);
@@ -141,13 +146,13 @@ void main() {
 
     await tester.tap(find.text('Predict'));
     await tester.pumpAndSettle();
-    expect(find.text('RACE OUTCOME'), findsOneWidget);
-    await tapText(tester, 'RACE WINNER');
+    expect(find.text('WHO WILL TAKE POLE?'), findsOneWidget);
+    await tapText(tester, 'All drivers');
     expect(find.text('MOST LIKELY WINNER'), findsOneWidget);
 
     await pressBack(tester); // closes the pushed page, stays on the tab
     expect(find.text('MOST LIKELY WINNER'), findsNothing);
-    expect(find.text('RACE OUTCOME'), findsOneWidget);
+    expect(find.text('WHO WILL WIN?'), findsOneWidget); // hub card the link was on
 
     await pressBack(tester); // from another tab, back goes to Home
     expect(find.text('WHO WILL WIN?'), findsOneWidget);
@@ -157,8 +162,7 @@ void main() {
     final backend = await startApp(tester);
     await tester.tap(find.text('Predict'));
     await tester.pumpAndSettle();
-    await tapText(tester, 'QUALIFYING');
-    await tapText(tester, 'POLE POSITION');
+    await tapText(tester, 'Pole chances');
     expect(backend.requests.map((u) => u.path), contains('/predict/qualifying/2026/23'));
     expect(find.textContaining('Stage 1 · before qualifying'), findsOneWidget);
     expect(find.text('MOST LIKELY POLE'), findsOneWidget);
@@ -184,16 +188,57 @@ void main() {
     await startApp(tester);
     await tester.tap(find.text('Predict'));
     await tester.pumpAndSettle();
-    expect(find.text('Stage 2: uses the qualifying result'), findsNWidgets(2));
-    await tapText(tester, 'RACE WINNER');
+    expect(find.text('STAGE 1 · BEFORE QUALIFYING'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('WHO WILL FINISH ON THE PODIUM?'), 300,
+        scrollable: find.byType(Scrollable).hitTestable().first);
+    expect(find.text('STAGE 2 · AFTER QUALIFYING'), findsNWidgets(2)); // win + podium cards
+    await tapText(tester, 'All drivers');
     expect(find.textContaining('Stage 2 · after qualifying'), findsOneWidget);
+  });
+
+  testWidgets('predict hub shows the questions in race-weekend order with previews', (tester) async {
+    await startApp(tester);
+    await tester.tap(find.text('Predict'));
+    await tester.pumpAndSettle();
+    final list = find.byType(Scrollable).hitTestable().first;
+    // Stage 1: pole chances and the real pole sitter (2026 R23).
+    expect(find.text('WHO WILL TAKE POLE?'), findsOneWidget);
+    expect(find.text('18.3%'), findsOneWidget); // NOR, most likely pole
+    expect(find.text('Result: Isack Hadjar took pole (ranked 7 here).'), findsOneWidget);
+    // Stage 2: win chances with labels.
+    await tester.scrollUntilVisible(find.text('WHO WILL WIN?'), 300, scrollable: list);
+    expect(find.text('30.9%'), findsOneWidget); // ANT
+    expect(find.text('FAVOURITE'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('WHO WILL FINISH ON THE PODIUM?'), 300, scrollable: list);
+    await tester.scrollUntilVisible(find.text('WHY?'), 300, scrollable: list);
+    // Track record from the stored 2026 predictions.
+    await tester.scrollUntilVisible(find.text('Our top pick won 14 of 23 races this season.'), 300, scrollable: list);
+    expect(find.text('14/23'), findsOneWidget);
+    expect(find.text('43 of 69 top-3 picks finished on the podium.'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('NOT A REAL RACE'), 300, scrollable: list);
+    await tapText(tester, 'Prediction history');
+    expect(find.text('43/69'), findsOneWidget);
+  });
+
+  testWidgets('win labels: favourite, contender (10% or more), outside chance', (tester) async {
+    expect(chanceLabel(1, 0.05), 'Favourite');
+    expect(chanceLabel(2, 0.10), 'Contender');
+    expect(chanceLabel(3, 0.099), 'Outside chance');
+    await startApp(tester);
+    await tester.tap(find.text('Predict'));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'All drivers');
+    // 2026 R23: ANT favourite; HAD, VER, NOR 10% or more; 18 drivers under 10%.
+    expect(find.text('FAVOURITE'), findsOneWidget);
+    expect(find.text('CONTENDER'), findsNWidgets(3));
+    expect(find.text('OUTSIDE CHANCE'), findsNWidgets(18));
   });
 
   testWidgets('race winner screen marks 2026 as an unseen season and shows the disclaimer', (tester) async {
     await startApp(tester);
     await tester.tap(find.text('Predict'));
     await tester.pumpAndSettle();
-    await tapText(tester, 'RACE WINNER');
+    await tapText(tester, 'All drivers');
     expect(find.textContaining('Unseen season: the models were trained on 2021–2025'), findsOneWidget);
     expect(find.textContaining('not guarantees'), findsWidgets);
     expect(find.text('Winner chances of all drivers add up to 100%.'), findsOneWidget);

@@ -47,9 +47,12 @@ Finder get predictButton =>
     find.descendant(of: find.byWidgetPredicate((w) => w is ButtonStyleButton), matching: find.text('Predict'));
 
 Future<void> tapText(WidgetTester tester, String text) async {
-  final f = find.text(text).first;
-  await tester.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).last);
-  await tester.tap(f);
+  // Scroll down step by step (cards below may still be loading) until the text can really be tapped.
+  for (var i = 0; i < 40 && find.text(text).hitTestable().evaluate().isEmpty; i++) {
+    await tester.drag(pageList, const Offset(0, -200));
+    await settle(tester);
+  }
+  await tester.tap(find.text(text).hitTestable().first);
   await settle(tester);
 }
 
@@ -110,7 +113,7 @@ void main() {
 
     await startApp(tester);
     await openTab(tester, 'Predict');
-    await tapText(tester, 'RACE WINNER');
+    await tapText(tester, 'All drivers');
     expect(find.text('MOST LIKELY WINNER'), findsOneWidget);
     expect(find.text(pct(prediction.drivers.first.winnerChance)), findsWidgets);
     if (prediction.unseenSeason) {
@@ -119,8 +122,7 @@ void main() {
 
     await tester.binding.handlePopRoute(); // Android back
     await settle(tester);
-    await tapText(tester, 'PREDICTION HISTORY');
-    await tapText(tester, 'SAVED PREDICTIONS VS RESULTS');
+    await tapText(tester, 'Prediction history');
     final done = history.summary['races_with_result'] ?? 0;
     if (done > 0) {
       expect(find.text('${history.summary['winner_correct']}/$done'), findsOneWidget);
@@ -134,8 +136,7 @@ void main() {
 
     await startApp(tester);
     await openTab(tester, 'Predict');
-    await tapText(tester, 'WHAT-IF TOOL');
-    await tapText(tester, 'WHAT-IF GRID');
+    await tapText(tester, 'What-if grid');
     await settle(tester, until: predictButton);
 
     // Move the pole sitter down one place, then predict.
@@ -160,8 +161,7 @@ void main() {
 
     await startApp(tester);
     await openTab(tester, 'Predict');
-    await tapText(tester, 'QUALIFYING');
-    await tapText(tester, 'POLE POSITION');
+    await tapText(tester, 'Pole chances');
     await settle(tester, until: find.text('MOST LIKELY POLE'));
     expect(find.text('MOST LIKELY POLE'), findsOneWidget);
     expect(find.text(q.drivers.first.driverName.toUpperCase()), findsWidgets);
@@ -169,8 +169,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await settle(tester);
-    await tapText(tester, 'WHAT-IF TOOL');
-    await tapText(tester, 'WHAT-IF GRID');
+    await tapText(tester, 'What-if grid');
     await settle(tester, until: find.text('Predict qualifying'));
     await tapVisible(tester, find.text('Predict qualifying'));
     await settle(tester, until: find.text('Use predicted order as qualifying order'));

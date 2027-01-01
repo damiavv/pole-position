@@ -109,6 +109,12 @@ void main() {
 
     await openTab(tester, 'Predict');
     await shot(tester, '03_predictions_hub');
+    await scrollDown(tester, 650);
+    await shot(tester, '03b_hub_podium_why');
+    await scrollDown(tester, 650);
+    await shot(tester, '03c_hub_track_record');
+    await tester.drag(pageList, const Offset(0, 3000)); // back to the top
+    await settle(tester);
     await open(tester, const RaceWinnerScreen());
     await shot(tester, '04_race_winner');
     await back(tester);
@@ -181,6 +187,11 @@ void main() {
     await shot(tester, 'L06_race_analysis');
     await back(tester);
     await openTab(tester, 'Predict');
+    await shot(tester, 'L07a_predictions_hub');
+    await scrollDown(tester, 650);
+    await shot(tester, 'L07b_hub_podium_why');
+    await tester.drag(pageList, const Offset(0, 3000));
+    await settle(tester);
     await open(tester, const RaceWinnerScreen());
     await shot(tester, 'L07_race_winner');
     await back(tester);

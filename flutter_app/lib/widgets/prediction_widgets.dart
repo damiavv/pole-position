@@ -19,6 +19,7 @@ class ProbabilityBarRow extends StatelessWidget {
     this.highlight = false,
     this.onTap,
     this.caption,
+    this.tag,
   });
   final int rank;
   final DriverLike driver; // race or qualifying prediction
@@ -27,12 +28,14 @@ class ProbabilityBarRow extends StatelessWidget {
   final bool highlight;
   final VoidCallback? onTap;
   final String? caption; // short note next to the name, e.g. "Qualified P3"
+  final String? tag; // win label: Favourite / Contender / Outside chance (see chanceLabel)
 
   @override
   Widget build(BuildContext context) {
     final fraction = maxValue <= 0 ? 0.0 : (value / maxValue).clamp(0.0, 1.0);
     return Semantics(
-      label: '$rank. ${driver.driverName}, ${driver.team}, ${pct(value)}${caption == null ? '' : ', $caption'}',
+      label: '$rank. ${driver.driverName}, ${driver.team}, ${pct(value)}${caption == null ? '' : ', $caption'}'
+          '${tag == null ? '' : ', $tag'}',
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
@@ -68,6 +71,10 @@ class ProbabilityBarRow extends StatelessWidget {
                                 style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
                           ),
                         ],
+                        if (tag != null) ...[
+                          const Gap(Space.sm),
+                          Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: ChanceTag(tag!))),
+                        ],
                       ]),
                       const Gap(Space.xs + 2),
                       ChanceBar(fraction: fraction),
@@ -92,6 +99,25 @@ class ProbabilityBarRow extends StatelessWidget {
 
 /// Three red blocks; the tallest is the highest podium chance.
 /// Not P1/P2/P3: the model does not predict exact finishing positions.
+/// Plain-words label for a win chance (DESIGN.md 5.4): the top pick is the
+/// Favourite, 10% or more is a Contender, under 10% an Outside chance.
+String chanceLabel(int rank, double winnerChance) {
+  if (rank == 1) return 'Favourite';
+  return winnerChance >= 0.10 ? 'Contender' : 'Outside chance';
+}
+
+/// Small badge for [chanceLabel]; the Favourite is filled red.
+class ChanceTag extends StatelessWidget {
+  const ChanceTag(this.label, {super.key});
+  final String label;
+  @override
+  Widget build(BuildContext context) => switch (label) {
+        'Favourite' => InfoBadge('FAVOURITE', color: AppColors.primaryStrong, textColor: AppColors.onPrimary),
+        'Contender' => InfoBadge('CONTENDER'),
+        _ => InfoBadge('OUTSIDE CHANCE', color: Colors.transparent, textColor: AppColors.textSecondary),
+      };
+}
+
 class PodiumView extends StatelessWidget {
   const PodiumView({super.key, required this.top3, this.compact = false, this.onTap});
   final List<PredictedDriver> top3; // ordered by podium chance, highest first

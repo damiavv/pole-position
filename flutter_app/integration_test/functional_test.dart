@@ -60,9 +60,12 @@ Finder get pageList =>
     find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).hitTestable().first;
 
 Future<void> tapText(WidgetTester tester, String text) async {
-  final f = find.text(text).first;
-  await tester.scrollUntilVisible(f, 200, scrollable: pageList);
-  await tester.tap(f);
+  // Scroll down step by step (cards below may still be loading) until the text can really be tapped.
+  for (var i = 0; i < 40 && find.text(text).hitTestable().evaluate().isEmpty; i++) {
+    await tester.drag(pageList, const Offset(0, -200));
+    await settle(tester);
+  }
+  await tester.tap(find.text(text).hitTestable().first);
   await settle(tester);
 }
 
@@ -116,19 +119,19 @@ void main() {
     await settle(tester); // opens the race
     expect(find.text(other.event.toUpperCase()), findsOneWidget); // result of the selected race
     await openTab(tester, 'Predict'); // the selected race is shared
-    await tapText(tester, 'RACE WINNER');
+    await tapText(tester, 'All drivers');
     expect(find.text(pct(p.drivers.first.winnerChance)), findsWidgets);
   });
 
   testWidgets('FT04 tabs keep their own pages and back returns step by step', (tester) async {
     await startApp(tester);
     await openTab(tester, 'Predict');
-    await tapText(tester, 'RACE WINNER');
+    await tapText(tester, 'All drivers');
     await openTab(tester, 'Drivers & Teams');
     await openTab(tester, 'Predict');
     expect(find.text('MOST LIKELY WINNER'), findsOneWidget); // page kept when switching tabs
     await back(tester);
-    expect(find.text('RACE OUTCOME'), findsOneWidget);
+    expect(find.text('WHO WILL WIN?'), findsOneWidget); // back on the Predict hub
     await back(tester);
     expect(find.text('WHO WILL WIN?'), findsOneWidget); // back on Home
   });
@@ -245,7 +248,7 @@ void main() {
     final p = await server.predict(2026, 23);
     await startApp(tester);
     await openTab(tester, 'Predict');
-    await tapText(tester, 'RACE WINNER');
+    await tapText(tester, 'All drivers');
     expect(find.text('MOST LIKELY WINNER'), findsOneWidget);
     expect(find.text(pct(p.drivers.first.winnerChance)), findsWidgets);
     expect(find.text('Winner chances of all drivers add up to 100%.'), findsOneWidget);
@@ -255,7 +258,7 @@ void main() {
     final top3 = (await server.predict(2026, 23)).byPodiumChance.take(3);
     await startApp(tester);
     await openTab(tester, 'Predict');
-    await tapText(tester, 'PODIUM FINISH');
+    await tapText(tester, 'Podium chances');
     expect(find.text('MOST LIKELY PODIUM'), findsOneWidget);
     for (final d in top3) {
       expect(find.text(pct(d.podiumChance)), findsWidgets);
@@ -266,20 +269,27 @@ void main() {
     final p = await server.predict(2026, 23);
     await startApp(tester);
     await openTab(tester, 'Predict');
-    await tapText(tester, 'PROBABILITY VISUALIZATION');
-    await tapText(tester, 'WINNER CHANCES');
-    expect(find.textContaining('All drivers add up to 100%'), findsOneWidget);
-    await tester.tap(find.text('Podium'));
-    await settle(tester);
-    expect(find.text(pct(p.byPodiumChance.first.podiumChance)), findsWidgets);
+    await tapText(tester, 'All drivers'); // every driver's win chance, with labels
+    expect(find.text('Winner chances of all drivers add up to 100%.'), findsOneWidget);
+    expect(find.text('FAVOURITE'), findsOneWidget);
+    expect(find.text(pct(p.drivers[1].winnerChance)), findsOneWidget);
+    await back(tester);
+    await tapText(tester, 'Podium chances'); // every driver's podium chance
+    final fourth = p.byPodiumChance[3];
+    await scrollTo(tester, find.text(pct(fourth.podiumChance)));
+    expect(find.text(pct(fourth.podiumChance)), findsWidgets);
+    await scrollTo(tester, find.textContaining('each between 0 and 100%'));
     expect(find.textContaining('each between 0 and 100%'), findsOneWidget);
   });
 
   testWidgets('FT15 unseen-season note and disclaimer on prediction screens', (tester) async {
     await startApp(tester);
     await openTab(tester, 'Predict');
+    await scrollTo(tester, find.textContaining('not guarantees')); // disclaimer at the end of the hub
     expect(find.textContaining('not guarantees'), findsWidgets);
-    await tapText(tester, 'RACE WINNER');
+    await tester.drag(pageList, const Offset(0, 3000)); // back to the top
+    await settle(tester);
+    await tapText(tester, 'All drivers');
     expect(find.textContaining('Unseen season'), findsOneWidget);
     expect(find.textContaining('not guarantees'), findsWidgets);
   });
@@ -288,7 +298,7 @@ void main() {
     await startApp(tester);
     await openTab(tester, 'Predict');
     await chooseSeason(tester, 2025);
-    await tapText(tester, 'RACE WINNER');
+    await tapText(tester, 'All drivers');
     expect(find.textContaining('Unseen season'), findsNothing);
     expect(find.textContaining('part of the data the models were trained on'), findsOneWidget);
   });
@@ -299,8 +309,7 @@ void main() {
     final before = (await server.history(2026)).summary['races_predicted'];
     await startApp(tester);
     await openTab(tester, 'Predict');
-    await tapText(tester, 'WHAT-IF TOOL');
-    await tapText(tester, 'WHAT-IF GRID');
+    await tapText(tester, 'What-if grid');
     await settle(tester, until: predictButton);
     expect(find.textContaining('not a real one'), findsOneWidget);
 
@@ -327,8 +336,7 @@ void main() {
     final info = await server.modelInfo();
     await startApp(tester);
     await openTab(tester, 'Predict');
-    await tapText(tester, 'PREDICTION INSIGHTS');
-    await tapText(tester, 'WHY THIS PREDICTION?');
+    await tapText(tester, 'See why');
     expect(find.text('WHY THIS PREDICTION?'), findsWidgets);
     expect(find.textContaining('Qualified P'), findsWidgets); // plain-words reason
     await scrollTo(tester, find.text('HOW ACCURATE IS IT?'));
@@ -343,8 +351,7 @@ void main() {
     final h = await server.history(2026);
     await startApp(tester);
     await openTab(tester, 'Predict');
-    await tapText(tester, 'PREDICTION HISTORY');
-    await tapText(tester, 'SAVED PREDICTIONS VS RESULTS');
+    await tapText(tester, 'Prediction history');
     expect(find.text('UNSEEN SEASON'), findsWidgets);
     expect(find.text('${h.summary['races_predicted']}'), findsOneWidget);
     expect(find.text('${h.summary['winner_correct']}/${h.summary['races_with_result']}'), findsOneWidget);
@@ -355,8 +362,7 @@ void main() {
     await startApp(tester);
     await openTab(tester, 'Predict');
     await chooseSeason(tester, 2025);
-    await tapText(tester, 'PREDICTION HISTORY');
-    await tapText(tester, 'SAVED PREDICTIONS VS RESULTS');
+    await tapText(tester, 'Prediction history');
     expect(find.textContaining('trained on 2021–2025 races'), findsOneWidget);
   });
 

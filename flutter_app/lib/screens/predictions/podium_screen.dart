@@ -21,7 +21,7 @@ class PodiumScreen extends StatelessWidget {
       title: 'Podium finish',
       builder: (context, p) {
         final ranked = p.byPodiumChance;
-        final next = ranked.skip(3).take(7).toList();
+        final next = ranked.skip(3).toList(); // everyone after the most likely podium
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           const Gap(Space.sm),
           Center(
@@ -40,7 +40,7 @@ class PodiumScreen extends StatelessWidget {
             'the order on the podium, so the blocks are sorted by podium chance.',
             style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
-          const SectionHeading('Next most likely', top: Space.lg),
+          const SectionHeading('All podium chances', top: Space.lg),
           BlushCard(
             radius: Radii.large,
             padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
@@ -55,6 +55,10 @@ class PodiumScreen extends StatelessWidget {
                 ),
             ]),
           ),
+          const Gap(Space.sm),
+          Text('Podium chance: the estimated chance of finishing in the top 3, each between 0 and 100%. '
+              'Bars use a 0–100% scale.',
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
         ]);
       },
     );
