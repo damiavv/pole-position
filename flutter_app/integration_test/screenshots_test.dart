@@ -174,6 +174,19 @@ void main() {
     await settle(tester);
     await shot(tester, '13d_glossary');
     await back(tester);
+    // First-launch introduction, reopened from Profile.
+    await tester.scrollUntilVisible(find.text('SHOW THE INTRODUCTION AGAIN'), 200, scrollable: pageList);
+    await tester.tap(find.text('SHOW THE INTRODUCTION AGAIN'));
+    await settle(tester);
+    await shot(tester, '14a_intro_level');
+    await tester.tap(find.text('Next'));
+    await settle(tester);
+    await shot(tester, '14b_intro_favourites');
+    await tester.tap(find.text('Next'));
+    await settle(tester);
+    await shot(tester, '14c_intro_predictions');
+    await tester.tap(find.text('Start'));
+    await settle(tester);
 
     // Light theme: Profile -> Appearance -> Light, then the main screens again.
     await tester.scrollUntilVisible(find.byTooltip('Change Appearance'), 200, scrollable: pageList);
@@ -187,6 +200,16 @@ void main() {
     await tester.drag(pageList, const Offset(0, 3000)); // Profile top
     await settle(tester);
     await shot(tester, 'L01a_profile_top');
+    await tester.scrollUntilVisible(find.text('SHOW THE INTRODUCTION AGAIN'), 200, scrollable: pageList);
+    await tester.tap(find.text('SHOW THE INTRODUCTION AGAIN'));
+    await settle(tester);
+    await tester.tap(find.text('Next'));
+    await settle(tester);
+    await shot(tester, 'L01b_intro_favourites');
+    await tester.tap(find.text('Skip'));
+    await settle(tester);
+    await tester.drag(pageList, const Offset(0, 3000));
+    await settle(tester);
     await back(tester);
     await tester.drag(pageList, const Offset(0, 3000)); // Home back to the top
     await settle(tester);

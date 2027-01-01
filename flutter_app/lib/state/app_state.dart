@@ -1,6 +1,6 @@
 // Shared app state: selected season and race (shared by every race carousel),
 // and the Profile settings stored on the device (favourites, default season, appearance,
-// experience level).
+// experience level) and whether the first-launch introduction is showing.
 import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,7 +10,7 @@ import '../services/api_client.dart';
 import '../services/auth_service.dart';
 
 class AppState extends ChangeNotifier {
-  AppState(this.api, {AuthService? auth}) : auth = auth ?? UnavailableAuthService();
+  AppState(this.api, {AuthService? auth, this.introOpen = false}) : auth = auth ?? UnavailableAuthService();
   final ApiClient api;
 
   /// Fantasy Mode login (Firebase, test login, or not set up).
@@ -127,6 +127,24 @@ class AppState extends ChangeNotifier {
     await _prefs?.setString('experience_level', level);
     notifyListeners();
   }
+
+  /// First-launch introduction (DESIGN.md section 4): shown once, reopened from Profile.
+  bool introOpen;
+
+  void openIntro() {
+    introOpen = true;
+    notifyListeners();
+  }
+
+  /// Start or Skip: close it and remember that it was seen.
+  Future<void> finishIntro() async {
+    introOpen = false;
+    notifyListeners();
+    (_prefs ??= await SharedPreferences.getInstance());
+    await _prefs!.setBool(introDonePref, true);
+  }
+
+  static const introDonePref = 'intro_done';
 
   Future<void> setDefaultSeason(int? s) async {
     defaultSeason = s;

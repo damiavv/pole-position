@@ -165,6 +165,11 @@ class ProfileScreen extends StatelessWidget {
         Text('Settings are saved on this device.', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
         const SectionHeading('Learn'),
         ShortcutRow(
+          title: 'Show the introduction again',
+          icon: Icons.replay_rounded,
+          onTap: s.openIntro,
+        ),
+        ShortcutRow(
           title: 'Glossary',
           icon: Icons.menu_book_rounded,
           onTap: () => push(context, const GlossaryScreen()),

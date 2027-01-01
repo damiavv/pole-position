@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/analytics/drivers_teams_screen.dart';
 import 'screens/fantasy/fantasy_hub.dart';
 import 'screens/home/home_screen.dart';
+import 'screens/onboarding/onboarding_screen.dart';
 import 'screens/predictions/prediction_hub.dart';
 import 'screens/races/races_screen.dart';
 import 'services/api_client.dart';
@@ -25,9 +26,11 @@ Future<void> main() async {
   final auth = await AuthService.create();
   await AvatarImages.load(); // optional driver photos / team logos (assets/README.md)
   // Appearance setting before the first frame, so a light-theme user never sees a dark flash.
-  final mode = AppState.themeModeFromName((await SharedPreferences.getInstance()).getString('theme_mode'));
+  final prefs = await SharedPreferences.getInstance();
+  final mode = AppState.themeModeFromName(prefs.getString('theme_mode'));
   AppColors.brightness = brightnessFor(mode);
-  runApp(PolePositionApp(auth: auth));
+  // The introduction shows once, on the first launch (DESIGN.md section 4).
+  runApp(PolePositionApp(auth: auth, showIntro: prefs.getBool(AppState.introDonePref) != true));
 }
 
 /// Theme to use for an Appearance setting ("system" follows the phone's dark/light setting).
@@ -38,15 +41,16 @@ Brightness brightnessFor(ThemeMode mode) => switch (mode) {
     };
 
 class PolePositionApp extends StatefulWidget {
-  const PolePositionApp({super.key, this.api, this.auth});
+  const PolePositionApp({super.key, this.api, this.auth, this.showIntro = false});
   final ApiClient? api; // injectable for tests
   final AuthService? auth; // null = login not set up
+  final bool showIntro; // first launch (main() checks the saved setting; tests skip it unless they ask)
   @override
   State<PolePositionApp> createState() => _PolePositionAppState();
 }
 
 class _PolePositionAppState extends State<PolePositionApp> with WidgetsBindingObserver {
-  late final AppState _state = AppState(widget.api ?? ApiClient(), auth: widget.auth)..init();
+  late final AppState _state = AppState(widget.api ?? ApiClient(), auth: widget.auth, introOpen: widget.showIntro)..init();
 
   @override
   void initState() {
@@ -122,6 +126,7 @@ class _AppShellState extends State<AppShell> {
   }
 
   void _onBack() {
+    if (AppScope.of(context).introOpen) return; // the introduction has its own Back / Skip buttons
     final nav = _navigatorKeys[_index].currentState;
     if (nav != null && nav.canPop()) {
       nav.pop();
@@ -156,12 +161,7 @@ class _AppShellState extends State<AppShell> {
       );
     }
 
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _onBack();
-      },
-      child: Scaffold(
+    final shell = Scaffold(
         body: IndexedStack(
           index: _index,
           children: [
@@ -183,7 +183,14 @@ class _AppShellState extends State<AppShell> {
             NavigationDestination(icon: Icon(Icons.stars_rounded), label: 'Fantasy'),
           ],
         ),
-      ),
+      );
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _onBack();
+      },
+      // The introduction covers the tabs, which stay underneath so nothing is lost when it is reopened.
+      child: Stack(children: [shell, if (s.introOpen) const Positioned.fill(child: OnboardingScreen())]),
     );
   }
 }

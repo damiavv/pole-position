@@ -162,6 +162,8 @@ Three short screens, skippable ("Skip" top right), shown once (stored with `shar
 2. **"Pick your favourite driver and team"** (optional). Highlighted everywhere (avatar ring, pinned at the top of lists).
 3. **"How predictions work"**: "We estimate each driver's chances using qualifying and recent form. They're estimates, not guarantees." → **Start**.
 
+**Built (step 7):** `screens/onboarding/onboarding_screen.dart`, drawn over the tab shell (tabs keep their pages). Step dots + "Step N of 3", Skip (steps 1–2), Back / Next / Start. Step 1 = three choice cards (saved at once as the experience level); step 2 = driver tiles (avatar + surname) and team tiles from the latest standings, tap again to remove; step 3 = four points (before qualifying, after qualifying, track record, what-if grid) + "not for betting". Start or Skip saves `intro_done`; Skip leaves the level unchosen (Beginner mode on). Android back does nothing on the introduction. Profile → Learn → "Show the introduction again".
+
 ---
 
 ## 5. Screens
@@ -220,7 +222,7 @@ Restyled only: hub (sign in / season total vs suggested team / one card per race
 
 Account (Fantasy Mode sign in / sign out), favourite driver and team, default season, **experience level** (New / Casual / Expert → Beginner mode on/off), glossary, about the prediction model (data, models, accuracy, limits), data and credits (FastF1, seasons), "Show the introduction again", app version. A snackbar confirms saved favourites.
 
-**Built (step 6):** sections **Your favourites** (driver, team; snackbar "Favourite driver saved: …"), **Settings** (Experience level: New to F1 / Casual fan / Expert, shown as "… · Beginner mode on/off", pref `experience_level`, not chosen = Beginner mode on; Default season; Appearance), **Learn** (Glossary page with all section 7 terms, About the predictions, Data and methodology, which now also describes the qualifying models), Data and credits + app version. Beginner mode currently controls the Home "New to F1?" card. "Show the introduction again" is added with the onboarding (step 7).
+**Built (step 6):** sections **Your favourites** (driver, team; snackbar "Favourite driver saved: …"), **Settings** (Experience level: New to F1 / Casual fan / Expert, shown as "… · Beginner mode on/off", pref `experience_level`, not chosen = Beginner mode on; Default season; Appearance), **Learn** (Glossary page with all section 7 terms, About the predictions, Data and methodology, which now also describes the qualifying models), Data and credits + app version. Beginner mode currently controls the Home "New to F1?" card. "Show the introduction again" (Learn section) reopens the introduction (step 7).
 
 ---
 
