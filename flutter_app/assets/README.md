@@ -5,7 +5,7 @@ After adding or renaming files, stop the app and start it again (a hot reload do
 
 ## Picture tips
 
-- **Driver photos** (`drivers/`): square PNG, about 256 × 256 px, head and shoulders with the face in the upper half (the circle is cropped from the centre, aligned to the top). The app draws the team-colour ring itself, so don't add a border.
+- **Driver photos** (`drivers/`): square PNG with a **transparent background**, about 256 × 256 px, head and shoulders with the face in the upper half (the circle is cropped from the centre, aligned to the top). The app fills the circle behind the photo with the team colour, so don't add a background or border.
 - **Team logos** (`teams/`): PNG with a transparent background, about 256 px wide; the app shows it on a white rounded square with a border in the team colour.
 - Keep each file under ~100 KB so the app stays small.
 

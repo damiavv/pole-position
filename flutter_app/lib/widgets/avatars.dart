@@ -1,5 +1,6 @@
 // Initials avatars and flags. Since 2027-01-01 (my request) a driver photo or team
 // logo is shown instead when its file is in assets/drivers/ or assets/teams/
+// (driver photo on the team colour, team logo on white)
 // (names: assets/README.md); otherwise the initials avatar is used.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -48,17 +49,10 @@ class DriverAvatar extends StatelessWidget {
     final bg = AppColors.team(team);
     final initials = Text(code, style: headingFont(color: AppColors.onColor(bg), fontSize: size * 0.36));
     final photo = AvatarImages.driver(code);
-    if (photo != null) {
-      // Photo inside a ring in the team colour; the favourite gets an extra red ring outside it.
-      final ring = (size * 0.07).clamp(2.0, 4.0);
-      Widget avatar = Container(
-        width: size,
-        height: size,
-        padding: EdgeInsets.all(ring),
-        decoration: BoxDecoration(color: AppColors.teamOnDark(team), shape: BoxShape.circle),
-        child: ClipOval(
-          child: ColoredBox(
-            color: bg,
+    // With a photo (transparent background): the team colour fills the circle behind it.
+    final content = photo == null
+        ? initials
+        : ClipOval(
             child: Image.asset(
               photo,
               width: size,
@@ -68,18 +62,7 @@ class DriverAvatar extends StatelessWidget {
               cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
               errorBuilder: (_, _, _) => Center(child: initials),
             ),
-          ),
-        ),
-      );
-      if (highlight) {
-        avatar = Container(
-          padding: const EdgeInsets.all(1.5),
-          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: AppColors.primary, width: 2)),
-          child: SizedBox(width: size - 7, height: size - 7, child: FittedBox(child: avatar)),
-        );
-      }
-      return Semantics(label: code, excludeSemantics: true, child: avatar);
-    }
+          );
     return Semantics(
       label: code,
       excludeSemantics: true,
@@ -93,7 +76,7 @@ class DriverAvatar extends StatelessWidget {
           // Favourite: red ring (DESIGN.md v2, 2.3).
           border: highlight ? Border.all(color: AppColors.primary, width: 2.5) : null,
         ),
-        child: initials,
+        child: content,
       ),
     );
   }
