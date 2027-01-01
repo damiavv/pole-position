@@ -16,6 +16,7 @@ class AppColors {
   static const divider = Color(0xFF33333F);
   static const success = Color(0xFF2EC4B6); // correct prediction, places gained
   static const warning = Color(0xFFFFB703); // places lost, outside chance
+  static const gain = Color(0xFF3DDC84); // green up-arrow for places gained in race results (loss uses primaryText)
 
   /// Team colours (dataset team names; DESIGN.md 2.1).
   static const teams = <String, Color>{

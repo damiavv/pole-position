@@ -35,7 +35,10 @@ void main() {
     expect(find.text('ABU DHABI GRAND PRIX'), findsOneWidget);
     expect(find.byType(TowerRow), findsWidgets);
     expect(find.text('MAX VERSTAPPEN'), findsOneWidget);
-    expect(find.text('+3 places'), findsWidgets); // VER grid 4 -> P1
+    // VER grid 4 -> P1: green up-arrow with 3; HAD grid 1 -> P8: red down-arrow with 7.
+    expect(find.byWidgetPredicate((w) => w is PlacesChange && w.gained == 3), findsWidgets);
+    expect(find.byWidgetPredicate((w) => w is PlacesChange && w.gained == -7), findsOneWidget);
+    expect(find.text('+3 places'), findsNothing); // no badges on the Result tab
     expect(find.text('25'), findsOneWidget); // winner's points
   });
 

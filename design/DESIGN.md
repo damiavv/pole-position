@@ -105,6 +105,7 @@ Numbers in tables and stat tiles use **tabular figures** (`FontFeature.tabularFi
 | Chance bar | 8 dp tall rounded bar, `primary` on `surfaceRaised`, percentage to the right in tabular figures |
 | "?" help | 20 dp outlined "?" icon (48 dp touch area) next to a term; opens a bottom sheet with the term and one sentence from the glossary |
 | Badges | Small rounded labels: `success` "+5 places", `warning` "−3 places", `surfaceRaised` "DNS"; always text, never colour alone |
+| Places gained (race result) | Arrow + number right after the position box: green (`gain` `#3DDC84`) up-arrow = places gained, red (`primaryText`) down-arrow = places lost, grey dash = same place (changed at the user's request, 2027-01-01) |
 | Checkered pattern | Only as a small accent (finished-race badge), never as a background |
 | Flags | Small round flag next to race names (emoji flag in a circle; event name → country map in the app) |
 
@@ -167,7 +168,7 @@ Common to every data screen: skeleton loading, empty and error states (section 8
 
 - **Calendar list**: one card per race of the selected season: flag, event name, "Round N", status (**Finished** / **Next** / **Upcoming**). Finished races show the winner's initials avatar.
 - **Race detail** with tabs **Result | Qualifying | Analysis**:
-  - **Result**: timing-tower list: position box, team stripe, avatar, driver, team short name, points. Badges "+N places" / "−N places" (grid → finish, with "?") and "DNS". Tap a row → driver page.
+  - **Result**: timing-tower list: position box, places-gained arrow + number, team stripe, avatar, driver, team short name, points; "DNS" badge. Tap a row → driver page.
   - **Qualifying**: qualifying order with pole highlighted ("?" for pole and grid); grid position shown when it differs (penalties, pit-lane starts).
   - **Analysis**: "Who gained the most places?" bar chart (grid − finish) and a start-vs-finish list.
 - Endpoints: `/seasons/{season}/races`, `/results/{season}/{round}`.

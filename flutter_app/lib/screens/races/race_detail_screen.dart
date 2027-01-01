@@ -95,6 +95,36 @@ Widget? changeBadge(ResultRow e, int field) {
   return g > 0 ? InfoBadge('+$g $word', color: AppColors.success) : InfoBadge('−${-g} $word', color: AppColors.warning);
 }
 
+/// Arrow and number next to the finishing position: green up = places gained, red down = places lost,
+/// grey dash = same place (or no start). The number is always shown, so colour is not the only signal.
+class PlacesChange extends StatelessWidget {
+  const PlacesChange({super.key, required this.gained});
+  final int? gained;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = gained;
+    final (icon, color, label, text) = switch (g) {
+      null => (Icons.remove_rounded, AppColors.textSecondary, 'No change shown', ''),
+      0 => (Icons.remove_rounded, AppColors.textSecondary, 'Same place as the start', ''),
+      > 0 => (Icons.arrow_upward_rounded, AppColors.gain, 'Gained $g ${g == 1 ? 'place' : 'places'}', '$g'),
+      _ => (Icons.arrow_downward_rounded, AppColors.primaryText, 'Lost ${-g} ${g == -1 ? 'place' : 'places'}', '${-g}'),
+    };
+    return Semantics(
+      label: label,
+      excludeSemantics: true,
+      // Shrinks for two-digit numbers or large system text instead of overflowing.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(icon, size: 16, color: color),
+          if (text.isNotEmpty) Text(text, style: headingFont(fontSize: 15, color: color)),
+        ]),
+      ),
+    );
+  }
+}
+
 /// Column labels above a list, with optional "?" help.
 class _ListHeader extends StatelessWidget {
   const _ListHeader({required this.left, this.leftTerm, required this.right, this.rightTerm});
@@ -134,12 +164,14 @@ class TowerRow extends StatelessWidget {
     required this.value,
     this.badges = const [],
     this.semanticsLabel,
+    this.change,
   });
   final int? position;
   final ResultRow e;
   final String value;
   final List<Widget> badges;
   final String? semanticsLabel;
+  final Widget? change; // places gained/lost next to the position box (Result tab)
 
   @override
   Widget build(BuildContext context) {
@@ -158,6 +190,7 @@ class TowerRow extends StatelessWidget {
             child: Row(
               children: [
                 PositionBox(position, size: 28),
+                if (change != null) SizedBox(width: 40, child: change),
                 const Gap(Space.sm),
                 Expanded(
                   child: TeamStripe(
@@ -232,7 +265,8 @@ class _ResultTab extends StatelessWidget {
                   position: e.position,
                   e: e,
                   value: pts(e.points),
-                  badges: [?changeBadge(e, field)],
+                  badges: [if (e.position == null) const InfoBadge('DNS')],
+                  change: PlacesChange(gained: placesGained(e, field)),
                   semanticsLabel:
                       '${e.position == null ? 'Did not start' : 'P${e.position}'}, ${e.driverName}, ${e.team}, '
                       'grid ${gridLabel(e.gridPosition)}, ${pts(e.points)} points',
@@ -245,7 +279,7 @@ class _ResultTab extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'Places gained = starting place minus finishing place. DNS = did not start.',
+                'Arrows: places gained (up) or lost (down) from the starting place. DNS = did not start.',
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
             ),
