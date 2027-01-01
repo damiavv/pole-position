@@ -100,6 +100,7 @@ void main() {
     await startApp(tester);
     await openTab(tester, 'Races');
     await chooseSeason(tester, 2025);
+    await scrollTo(tester, find.text('Round ${last2025.round} · 2025'));
     expect(find.text('Round ${last2025.round} · 2025'), findsOneWidget);
   });
 
@@ -109,8 +110,10 @@ void main() {
     final p = await server.predict(2026, other.round);
     await startApp(tester);
     await openTab(tester, 'Races');
-    await tester.tap(find.text('Round ${other.round} · 2026'));
-    await settle(tester);
+    final card = find.text('Round ${other.round} · 2026');
+    await scrollTo(tester, card);
+    await tester.tap(card);
+    await settle(tester); // opens the race
     expect(find.text(other.event.toUpperCase()), findsOneWidget); // result of the selected race
     await openTab(tester, 'Predict'); // the selected race is shared
     await tapText(tester, 'RACE WINNER');
@@ -132,16 +135,19 @@ void main() {
 
   // ---------- Race results (FR2) ----------
 
-  testWidgets('FT05 race analysis shows the full result and grid vs finish', (tester) async {
+  testWidgets('FT05 race page shows the full result, qualifying and places gained', (tester) async {
     final r = await server.results(2026, 1);
     await startApp(tester);
-    await openTab(tester, 'Drivers & Teams');
-    await tapText(tester, 'RACE ANALYSIS');
+    await openTab(tester, 'Races');
     await tapText(tester, 'AUSTRALIAN GP');
     expect(find.text('AUSTRALIAN GRAND PRIX'), findsOneWidget);
-    expect(find.text(r.results.first.driver), findsWidgets); // winner in the first row
-    await tester.tap(find.text('Grid vs finish'));
+    expect(find.text(r.results.first.driverName.toUpperCase()), findsWidgets); // winner in the first row
+    await tester.tap(find.text('Qualifying'));
     await settle(tester);
+    expect(find.text('POLE'), findsOneWidget);
+    await tester.tap(find.text('Analysis'));
+    await settle(tester);
+    expect(find.text('WHO GAINED THE MOST PLACES?'), findsOneWidget);
     expect(find.textContaining('→'), findsWidgets);
   });
 
@@ -398,6 +404,7 @@ void main() {
 
     await startApp(tester, fresh: false);
     await openTab(tester, 'Races'); // Home always shows the latest race weekend
+    await scrollTo(tester, find.text('Round ${last2024.round} · 2024'));
     expect(find.text('Round ${last2024.round} · 2024'), findsOneWidget);
   });
 

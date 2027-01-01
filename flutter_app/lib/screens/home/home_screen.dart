@@ -15,11 +15,11 @@ import '../../widgets/broadcast.dart';
 import '../../widgets/common.dart';
 import '../../widgets/prediction_widgets.dart';
 import '../analytics/driver_details_screen.dart';
-import '../analytics/race_analysis_screen.dart';
 import '../analytics/standings_screen.dart';
 import '../nav.dart';
 import '../predictions/race_winner_screen.dart';
 import '../profile/profile_screen.dart';
+import '../races/race_detail_screen.dart';
 import 'search_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -256,7 +256,7 @@ class _WhoWon extends StatelessWidget {
           ..sort((a, b) => a.position!.compareTo(b.position!));
         return BlushCard(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            CardHeader('Who won?', action: 'Full result', onAction: () => _openFor(context, race, const RaceAnalysisScreen())),
+            CardHeader('Who won?', action: 'Full result', onAction: () => _openFor(context, race, const RaceDetailScreen())),
             if (podium.isEmpty)
               const Text('No result yet.', style: TextStyle(color: AppColors.textSecondary))
             else

@@ -72,15 +72,15 @@ void main() {
   });
 
   testWidgets('season pill switches every screen to another season', (tester) async {
-    final backend = await startApp(tester);
+    await startApp(tester);
     await tester.tap(find.text('Races'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Choose season').hitTestable().first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('2025').last);
     await tester.pumpAndSettle();
-    expect(find.text('Round 24 · 2025'), findsOneWidget);
-    expect(backend.requests.map((u) => u.path), contains('/results/2025/24'));
+    expect(find.text('24 races in 2025. Tap a race for the result, qualifying and analysis.'), findsOneWidget);
+    expect(find.text('Round 1 · 2025'), findsOneWidget);
 
     // The Predict tab shares the selected race.
     await tester.tap(find.text('Predict'));

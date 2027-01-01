@@ -11,6 +11,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:pole_position/main.dart';
 import 'package:pole_position/screens/analytics/driver_details_screen.dart';
 import 'package:pole_position/screens/analytics/standings_screen.dart';
+import 'package:pole_position/screens/races/race_detail_screen.dart';
 import 'package:pole_position/screens/predictions/podium_screen.dart';
 import 'package:pole_position/screens/predictions/qualifying_screen.dart';
 import 'package:pole_position/screens/predictions/race_winner_screen.dart';
@@ -91,7 +92,18 @@ void main() {
     await tester.pumpAndSettle();
 
     await openTab(tester, 'Races');
-    await shot(tester, '02d_races_tab');
+    await shot(tester, '02d_races_calendar');
+    await open(tester, const RaceDetailScreen());
+    await shot(tester, '02e_race_result');
+    await tester.tap(find.text('Qualifying'));
+    await settle(tester);
+    await shot(tester, '02f_race_qualifying');
+    await tester.tap(find.text('Analysis'));
+    await settle(tester);
+    await shot(tester, '02g_race_analysis');
+    await scrollDown(tester, 600);
+    await shot(tester, '02h_race_start_finish');
+    await back(tester);
 
     await openTab(tester, 'Predict');
     await shot(tester, '03_predictions_hub');

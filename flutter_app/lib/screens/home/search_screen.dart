@@ -10,7 +10,7 @@ import '../../widgets/accordion.dart';
 import '../../widgets/avatars.dart';
 import '../../widgets/common.dart';
 import '../analytics/driver_details_screen.dart';
-import '../analytics/race_analysis_screen.dart';
+import '../races/race_detail_screen.dart';
 import '../analytics/team_details_screen.dart';
 import '../nav.dart';
 
@@ -84,7 +84,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       leading: FlagCircle(countryCode: r.countryCode, size: 32),
                       onTap: () {
                         s.setRound(r.round);
-                        push(context, const RaceAnalysisScreen());
+                        push(context, const RaceDetailScreen());
                       },
                     ),
                 ]),

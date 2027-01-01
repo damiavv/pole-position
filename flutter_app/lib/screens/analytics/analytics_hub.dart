@@ -8,8 +8,8 @@ import '../../widgets/avatars.dart';
 import '../../widgets/common.dart';
 import '../nav.dart';
 import 'compare_screen.dart';
+import '../races/race_detail_screen.dart';
 import 'driver_details_screen.dart';
-import 'race_analysis_screen.dart';
 import 'standings_screen.dart';
 import 'team_details_screen.dart';
 
@@ -65,7 +65,7 @@ class AnalyticsHub extends StatelessWidget {
                     leading: FlagCircle(countryCode: r.countryCode, size: 32),
                     onTap: () {
                       s.setRound(r.round);
-                      push(context, const RaceAnalysisScreen());
+                      push(context, const RaceDetailScreen());
                     },
                   ),
               ]),
