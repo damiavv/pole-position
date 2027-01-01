@@ -12,6 +12,9 @@ Color scaffoldColour(WidgetTester tester) =>
 
 Future<void> chooseAppearance(WidgetTester tester, String label) async {
   await tester.scrollUntilVisible(find.byTooltip('Change Appearance'), 200, scrollable: find.byType(Scrollable).hitTestable().first);
+  // Bring the whole card into the middle of the screen (it may stop at the bottom edge).
+  Scrollable.ensureVisible(tester.element(find.byTooltip('Change Appearance')), alignment: 0.5);
+  await tester.pumpAndSettle();
   await tester.tap(find.byTooltip('Change Appearance'));
   await tester.pumpAndSettle();
   await tester.tap(find.text(label).last);

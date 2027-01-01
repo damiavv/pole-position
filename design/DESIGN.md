@@ -220,6 +220,8 @@ Restyled only: hub (sign in / season total vs suggested team / one card per race
 
 Account (Fantasy Mode sign in / sign out), favourite driver and team, default season, **experience level** (New / Casual / Expert → Beginner mode on/off), glossary, about the prediction model (data, models, accuracy, limits), data and credits (FastF1, seasons), "Show the introduction again", app version. A snackbar confirms saved favourites.
 
+**Built (step 6):** sections **Your favourites** (driver, team; snackbar "Favourite driver saved: …"), **Settings** (Experience level: New to F1 / Casual fan / Expert, shown as "… · Beginner mode on/off", pref `experience_level`, not chosen = Beginner mode on; Default season; Appearance), **Learn** (Glossary page with all section 7 terms, About the predictions, Data and methodology, which now also describes the qualifying models), Data and credits + app version. Beginner mode currently controls the Home "New to F1?" card. "Show the introduction again" is added with the onboarding (step 7).
+
 ---
 
 ## 6. Shared widgets (Flutter)

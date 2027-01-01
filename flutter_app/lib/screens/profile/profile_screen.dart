@@ -1,5 +1,7 @@
 // Screen 16: Profile. Favourites and default season are stored on the device with
 // shared_preferences. The account card (Fantasy Mode login, Firebase Auth) is at the top.
+// Redesign v2 (DESIGN.md 5.6): grouped into Your favourites / Settings (incl. experience
+// level = Beginner mode) / Learn (glossary, predictions, methodology) / Data and credits.
 import 'package:flutter/material.dart';
 
 import '../../config.dart';
@@ -14,6 +16,7 @@ import '../fantasy/sign_in_screen.dart';
 import '../nav.dart';
 import '../predictions/insights_screen.dart';
 import 'about_screen.dart';
+import 'glossary_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -62,7 +65,8 @@ class ProfileScreen extends StatelessWidget {
           builder: (context, data) {
             final (drivers, teams) = data;
             final favDriverRow = drivers.rows.where((r) => r.driver == s.favouriteDriver).firstOrNull;
-            return Column(children: [
+            return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              const SectionHeading('Your favourites', top: Space.md),
               _SettingCard(
                 title: 'Favourite driver',
                 value: favDriverRow?.driverName ?? s.favouriteDriver ?? 'None',
@@ -77,7 +81,11 @@ class ProfileScreen extends StatelessWidget {
                       child: Text('${r.driverName} (${r.team})', style: TextStyle(color: AppColors.textPrimary, fontSize: 13)),
                     ),
                 ],
-                onSelected: (v) => s.setFavouriteDriver(v.isEmpty ? null : v),
+                onSelected: (v) {
+                  s.setFavouriteDriver(v.isEmpty ? null : v);
+                  final name = drivers.rows.where((r) => r.driver == v).firstOrNull?.driverName ?? v;
+                  _saved(context, v.isEmpty ? 'Favourite driver removed' : 'Favourite driver saved: $name');
+                },
               ),
               _SettingCard(
                 title: 'Favourite team',
@@ -88,10 +96,38 @@ class ProfileScreen extends StatelessWidget {
                   for (final r in teams.rows)
                     PopupMenuItem(value: r.team, child: Text(r.team, style: TextStyle(color: AppColors.textPrimary))),
                 ],
-                onSelected: (v) => s.setFavouriteTeam(v.isEmpty ? null : v),
+                onSelected: (v) {
+                  s.setFavouriteTeam(v.isEmpty ? null : v);
+                  _saved(context, v.isEmpty ? 'Favourite team removed' : 'Favourite team saved: $v');
+                },
               ),
+              Text('Your favourites are highlighted in lists and pinned at the top of Drivers & Teams.',
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             ]);
           },
+        ),
+        const SectionHeading('Settings'),
+        _SettingCard(
+          title: 'Experience level',
+          value: s.experienceLevel == null
+              ? 'Not chosen · Beginner mode on'
+              : '${AppState.experienceLevels[s.experienceLevel]} · Beginner mode ${s.beginnerMode ? 'on' : 'off'}',
+          leading: Icon(Icons.school_rounded, color: AppColors.textPrimary),
+          options: [
+            for (final (level, hint) in const [
+              ('new', 'Extra explainer cards, e.g. "New to F1?" on Home'),
+              ('casual', 'No extra explainers; "?" help stays'),
+              ('expert', 'No extra explainers; "?" help stays'),
+            ])
+              PopupMenuItem(
+                value: level,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                  Text(AppState.experienceLevels[level]!, style: TextStyle(color: AppColors.textPrimary)),
+                  Text(hint, style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                ]),
+              ),
+          ],
+          onSelected: s.setExperienceLevel,
         ),
         _SettingCard(
           title: 'Default season',
@@ -126,9 +162,13 @@ class ProfileScreen extends StatelessWidget {
           ],
           onSelected: (v) => s.setThemeMode(AppState.themeModeFromName(v)),
         ),
-        Text('Your favourite driver is highlighted in lists and tables. Settings are saved on this device.',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
-        const SectionHeading('About'),
+        Text('Settings are saved on this device.', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+        const SectionHeading('Learn'),
+        ShortcutRow(
+          title: 'Glossary',
+          icon: Icons.menu_book_rounded,
+          onTap: () => push(context, const GlossaryScreen()),
+        ),
         ShortcutRow(
           title: 'About the predictions',
           icon: Icons.lightbulb_rounded,
@@ -136,7 +176,7 @@ class ProfileScreen extends StatelessWidget {
         ),
         ShortcutRow(
           title: 'Data and methodology',
-          icon: Icons.menu_book_rounded,
+          icon: Icons.insights_rounded,
           onTap: () => push(context, const AboutScreen()),
         ),
         const Gap(Space.sm),
@@ -158,6 +198,13 @@ class ProfileScreen extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Short confirmation after a favourite is changed.
+void _saved(BuildContext context, String text) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text), duration: const Duration(seconds: 2)));
 }
 
 class _SettingCard extends StatelessWidget {

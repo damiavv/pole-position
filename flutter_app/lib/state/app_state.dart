@@ -1,5 +1,6 @@
 // Shared app state: selected season and race (shared by every race carousel),
-// and the Profile settings stored on the device (favourites, default season, appearance).
+// and the Profile settings stored on the device (favourites, default season, appearance,
+// experience level).
 import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -33,11 +34,19 @@ class AppState extends ChangeNotifier {
   String? favouriteTeam; // dataset team name
   int? defaultSeason;
   ThemeMode themeMode = ThemeMode.dark; // Appearance: dark (default), light or same as the device
+  String? experienceLevel; // 'new', 'casual' or 'expert'; null = not chosen yet
   SharedPreferences? _prefs;
 
   /// Saved name ("dark", "light", "system") -> ThemeMode; unknown or missing = dark.
   static ThemeMode themeModeFromName(String? name) =>
       ThemeMode.values.where((m) => m.name == name).firstOrNull ?? ThemeMode.dark;
+
+  /// Experience levels shown in Profile (and in the first-launch introduction).
+  static const experienceLevels = {'new': 'New to F1', 'casual': 'Casual fan', 'expert': 'Expert'};
+
+  /// Beginner mode shows the extra explainer cards (e.g. "New to F1?" on Home).
+  /// On until the user says they are a casual fan or an expert.
+  bool get beginnerMode => experienceLevel == null || experienceLevel == 'new';
 
   Race? get race {
     for (final r in races) {
@@ -58,6 +67,8 @@ class AppState extends ChangeNotifier {
       favouriteTeam = _prefs!.getString('favourite_team');
       defaultSeason = _prefs!.getInt('default_season');
       themeMode = themeModeFromName(_prefs!.getString('theme_mode'));
+      final level = _prefs!.getString('experience_level');
+      experienceLevel = experienceLevels.containsKey(level) ? level : null;
       seasons = await api.seasons();
       final start = (defaultSeason != null && seasons.contains(defaultSeason)) ? defaultSeason! : seasons.last;
       await _loadSeason(start);
@@ -107,6 +118,13 @@ class AppState extends ChangeNotifier {
   Future<void> setThemeMode(ThemeMode m) async {
     themeMode = m;
     await _prefs?.setString('theme_mode', m.name);
+    notifyListeners();
+  }
+
+  Future<void> setExperienceLevel(String level) async {
+    if (!experienceLevels.containsKey(level)) return;
+    experienceLevel = level;
+    await _prefs?.setString('experience_level', level);
     notifyListeners();
   }
 

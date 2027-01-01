@@ -164,14 +164,27 @@ void main() {
     await shot(tester, '12_fantasy');
     await openProfile(tester);
     await shot(tester, '13_profile');
+    await scrollDown(tester, 600);
+    await shot(tester, '13b_profile_settings');
+    await scrollDown(tester, 600);
+    await shot(tester, '13c_profile_learn');
+    await tester.tap(find.text('GLOSSARY'));
+    await settle(tester);
+    await shot(tester, '13d_glossary');
+    await back(tester);
 
     // Light theme: Profile -> Appearance -> Light, then the main screens again.
     await tester.scrollUntilVisible(find.byTooltip('Change Appearance'), 200, scrollable: pageList);
+    Scrollable.ensureVisible(tester.element(find.byTooltip('Change Appearance')), alignment: 0.5);
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Change Appearance'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Light').last);
     await settle(tester);
     await shot(tester, 'L01_profile');
+    await tester.drag(pageList, const Offset(0, 3000)); // Profile top
+    await settle(tester);
+    await shot(tester, 'L01a_profile_top');
     await back(tester);
     await tester.drag(pageList, const Offset(0, 3000)); // Home back to the top
     await settle(tester);

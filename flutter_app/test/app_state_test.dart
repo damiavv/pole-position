@@ -61,6 +61,21 @@ void main() {
     expect(prefs.getString('favourite_driver'), isNull);
   });
 
+  test('experience level: beginner mode until casual or expert is chosen, saved on the device', () async {
+    SharedPreferences.setMockInitialValues({'experience_level': 'unknown'});
+    final s = AppState(FakeBackend().api);
+    await s.init();
+    expect(s.experienceLevel, isNull); // unknown value ignored
+    expect(s.beginnerMode, isTrue);
+    await s.setExperienceLevel('casual');
+    expect(s.beginnerMode, isFalse);
+    await s.setExperienceLevel('new');
+    expect(s.beginnerMode, isTrue);
+    final again = AppState(FakeBackend().api);
+    await again.init();
+    expect(again.experienceLevel, 'new');
+  });
+
   test('backend down gives an error, retry recovers', () async {
     final backend = FakeBackend(down: true);
     final s = AppState(backend.api);

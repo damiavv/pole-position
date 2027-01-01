@@ -405,6 +405,9 @@ void main() {
     final last2024 = (await server.races(2024)).last;
     await startApp(tester);
     await openProfile(tester);
+    await scrollTo(tester, find.byTooltip('Change Default season')); // below Experience level
+    Scrollable.ensureVisible(tester.element(find.byTooltip('Change Default season')), alignment: 0.5);
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Change Default season'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('2024').last);

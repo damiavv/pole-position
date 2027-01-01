@@ -35,6 +35,12 @@ class AboutScreen extends StatelessWidget {
                 'on earlier seasons (training on past seasons and testing on the next one), and then retrained on '
                 '${m.trainedSeasons.first}–${m.trainedSeasons.last}. The chances are scaled so that winner chances '
                 'add up to 100% in each race.'),
+            if (m.qualifying != null)
+              _Section('Qualifying (stage 1)',
+                  'Before qualifying, two more models estimate each driver\'s chance of taking pole position '
+                  '(${m.qualifying!.poleModel}) and of qualifying in the top 10 (${m.qualifying!.top10Model}). They use '
+                  'recent qualifying results, form, points and the driver\'s results at the same circuit in earlier '
+                  'seasons. Pole position is hard to predict; the top-10 prediction is more reliable.'),
             const SectionHeading('Accuracy', top: Space.md),
             AccuracyCard(m: m),
             const Gap(Space.md),

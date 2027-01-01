@@ -62,9 +62,8 @@ class HomeScreen extends StatelessWidget {
                   ],
                   const Gap(Space.md),
                   _ChampionshipSnapshot(season: season),
-                  // Beginner mode arrives with onboarding (redesign step 7); until then everyone sees it.
-                  const Gap(Space.md),
-                  const _NewToF1(),
+                  // Beginner mode only (experience level "New to F1", or not chosen yet; set in Profile).
+                  if (s.beginnerMode) ...[const Gap(Space.md), const _NewToF1()],
                 ]);
               },
             ),
