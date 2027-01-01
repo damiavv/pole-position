@@ -27,3 +27,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  # Driver photos and team logos (optional). File names: assets/README.md.
+  # A missing file falls back to the initials avatar.
+  assets:
+    - assets/drivers/
+    - assets/teams/

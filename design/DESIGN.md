@@ -230,7 +230,7 @@ Account (Fantasy Mode sign in / sign out), favourite driver and team, default se
 |---|---|
 | `PositionBox` | Position number in a square (red for P1–P3) |
 | `TeamStripe` | Wraps a row and draws the 4 dp team-colour bar on its left edge |
-| `DriverAvatar` / `TeamBadge` | Initials in the team colour (circle / rounded square) |
+| `DriverAvatar` / `TeamBadge` | Initials in the team colour (circle / rounded square); since 2027-01-01 a supplied driver photo (inside a team-colour ring) or team logo (on white, team-colour border) replaces the initials when its PNG is in `assets/drivers/` or `assets/teams/` |
 | `ChanceBar` | Red bar on `surfaceRaised` + percentage |
 | `ProbabilityBarRow` | Rank box, team stripe, avatar, name, optional label/caption, `ChanceBar` |
 | `HelpIcon` + `showHelp()` | "?" button that opens the glossary sentence in a bottom sheet |

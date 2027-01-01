@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:pole_position/main.dart';
+import 'package:pole_position/widgets/avatars.dart';
 import 'package:pole_position/screens/analytics/compare_screen.dart';
 import 'package:pole_position/screens/analytics/driver_details_screen.dart';
 import 'package:pole_position/screens/analytics/standings_screen.dart';
@@ -80,6 +81,7 @@ void main() {
 
   testWidgets('screenshots', (tester) async {
     SharedPreferences.setMockInitialValues({'favourite_driver': 'ANT'});
+    await AvatarImages.load(); // driver photos / team logos in assets/, if any (main() does this in the app)
     await tester.pumpWidget(const PolePositionApp());
     await settle(tester);
     await shot(tester, '01_home');

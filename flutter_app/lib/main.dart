@@ -13,6 +13,7 @@ import 'screens/races/races_screen.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
 import 'state/app_state.dart';
+import 'widgets/avatars.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_spacing.dart';
 import 'theme/app_theme.dart';
@@ -22,6 +23,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Fantasy Mode login (Firebase); the rest of the app works without it.
   final auth = await AuthService.create();
+  await AvatarImages.load(); // optional driver photos / team logos (assets/README.md)
   // Appearance setting before the first frame, so a light-theme user never sees a dark flash.
   final mode = AppState.themeModeFromName((await SharedPreferences.getInstance()).getString('theme_mode'));
   AppColors.brightness = brightnessFor(mode);
