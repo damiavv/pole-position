@@ -1,4 +1,5 @@
-// Screen 8: Compare drivers.
+// Screen 8: Compare drivers (design/DESIGN.md v2, 5.3): two pickers, a one-sentence summary,
+// side-by-side stats and one combined chart.
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
@@ -9,18 +10,19 @@ import '../../theme/app_spacing.dart';
 import '../../widgets/avatars.dart';
 import '../../widgets/charts.dart';
 import '../../widgets/common.dart';
-import '../../widgets/results_table.dart';
+import '../../theme/app_theme.dart';
 
 class CompareScreen extends StatefulWidget {
-  const CompareScreen({super.key, required this.season});
+  const CompareScreen({super.key, required this.season, this.first});
   final int season;
+  final String? first; // driver code picked first (from a driver page)
   @override
   State<CompareScreen> createState() => _CompareScreenState();
 }
 
 class _CompareScreenState extends State<CompareScreen> {
   late int _season = widget.season;
-  String? _a;
+  late String? _a = widget.first;
   String? _b;
 
   @override
@@ -46,7 +48,7 @@ class _CompareScreenState extends State<CompareScreen> {
             final codes = rows.map((r) => r.driver!).toList();
             // Defaults: favourite driver (if raced this season) and the championship leader.
             final fav = s.favouriteDriver;
-            final a = _a ?? (fav != null && codes.contains(fav) ? fav : codes[0]);
+            final a = (_a != null && codes.contains(_a)) ? _a! : (fav != null && codes.contains(fav) ? fav : codes[0]);
             final b = _b ?? (a == codes[0] ? codes[1] : codes[0]);
             final teamOf = {for (final r in rows) r.driver!: r.team};
             return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -148,36 +150,47 @@ class _ComparisonView extends StatelessWidget {
       ('Races', '${a.summary.races}', '${b.summary.races}', null),
     ];
 
+    final ha = c.headToHead[a.driver] ?? 0;
+    final hb = c.headToHead[b.driver] ?? 0;
+    final surnameA = a.driverName.split(' ').last;
+    final surnameB = b.driverName.split(' ').last;
+    final summary = c.racesCompared == null
+        ? null
+        : ha == hb
+            ? '$surnameA and $surnameB each finished ahead in $ha of ${c.racesCompared} races.'
+            : '${ha > hb ? surnameA : surnameB} finished ahead of ${ha > hb ? surnameB : surnameA} in '
+                '${ha > hb ? ha : hb} of ${c.racesCompared} races.';
+
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (c.racesCompared != null)
         BlushCard(
           child: Column(children: [
             Text('HEAD-TO-HEAD', style: TextStyle(color: AppColors.textSecondary, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1)),
             const Gap(Space.xs),
-            Text('${a.driver}  ${c.headToHead[a.driver] ?? 0} – ${c.headToHead[b.driver] ?? 0}  ${b.driver}',
-                style: TextStyle(color: AppColors.textPrimary, fontSize: 30, fontWeight: FontWeight.w700)),
-            Text('Who finished ahead, over the ${c.racesCompared} races compared',
+            Text('${a.driver}  $ha – $hb  ${b.driver}',
+                style: headingFont(color: AppColors.textPrimary, fontSize: 34)),
+            Text(summary!,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600)),
+            Text('Who finished ahead in the races both drivers started.',
                 textAlign: TextAlign.center, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ]),
         ),
       const Gap(Space.md),
-      ResultsTable(
-        columns: [
-          const TableColumn('STAT', flex: 4),
-          TableColumn(a.driver, flex: 3, align: TextAlign.right),
-          TableColumn(b.driver, flex: 3, align: TextAlign.right),
-        ],
-        rows: [
-          for (final (label, va, vb, aBetter) in stats)
-            TableRowData([
-              CellText(label, muted: true),
-              CellText(va, bold: aBetter == true),
-              CellText(vb, bold: aBetter == false),
-            ], semanticsLabel: '$label: ${a.driver} $va, ${b.driver} $vb'),
-        ],
+      BlushCard(
+        padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.sm),
+        child: Column(children: [
+          Row(children: [
+            DriverAvatar(code: a.driver, team: a.team, size: 36),
+            const Spacer(),
+            DriverAvatar(code: b.driver, team: b.team, size: 36),
+          ]),
+          const Gap(Space.xs),
+          for (final (label, va, vb, aBetter) in stats) _SideBySide(label: label, a: va, b: vb, aBetter: aBetter),
+          const Gap(Space.xs),
+          Text('Bold red = better value.', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+        ]),
       ),
-      const Gap(Space.xs),
-      Text('Bold = better value.', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
       const Gap(Space.md),
       StatChartCard(
         title: 'Points progression',
@@ -201,4 +214,36 @@ class _ComparisonView extends StatelessWidget {
   }
 
   static bool? _better(num a, num b) => a == b ? null : a > b;
+}
+
+/// One stat: driver A's value on the left, the label in the middle, driver B's value on the right.
+/// The better value is bold and red (colour is not the only signal: the note says "bold = better").
+class _SideBySide extends StatelessWidget {
+  const _SideBySide({required this.label, required this.a, required this.b, required this.aBetter});
+  final String label;
+  final String a;
+  final String b;
+  final bool? aBetter; // null = equal / no winner
+
+  @override
+  Widget build(BuildContext context) {
+    TextStyle style(bool better) => headingFont(
+        fontSize: 22,
+        fontWeight: better ? FontWeight.w800 : FontWeight.w500,
+        color: better ? AppColors.primaryText : AppColors.textPrimary);
+    return Semantics(
+      label: '$label: $a versus $b',
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: Space.sm),
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: AppColors.divider))),
+        child: Row(children: [
+          Expanded(child: Text(a, style: style(aBetter == true))),
+          Text(label.toUpperCase(),
+              style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.8)),
+          Expanded(child: Text(b, textAlign: TextAlign.right, style: style(aBetter == false))),
+        ]),
+      ),
+    );
+  }
 }

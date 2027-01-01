@@ -1,4 +1,5 @@
-// Screen 5: Driver details (prototype 3.png, improved).
+// Screen 5: Driver details (design/DESIGN.md v2, 5.3): header, 4 tiles, finishing-position chart,
+// "Compare with another driver", and the rest behind "Show details".
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
@@ -9,7 +10,9 @@ import '../../theme/app_spacing.dart';
 import '../../widgets/avatars.dart';
 import '../../widgets/charts.dart';
 import '../../widgets/common.dart';
+import '../../widgets/results_table.dart';
 import '../nav.dart';
+import 'compare_screen.dart';
 import 'team_details_screen.dart';
 
 class DriverDetailsScreen extends StatefulWidget {
@@ -22,7 +25,7 @@ class DriverDetailsScreen extends StatefulWidget {
 
 class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
   late int? _season = widget.season;
-  bool _qualifying = false; // Qualifying | Race toggle for the position chart
+  bool _details = false; // "Show details" open
 
   @override
   Widget build(BuildContext context) {
@@ -68,84 +71,140 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
             ]),
             const Gap(Space.lg),
             if (sel != null)
-              StatGrid(items: [
+              StatGrid(columns: 2, items: [
                 ('Points', pts(sel.points)),
                 ('Wins', '${sel.wins}'),
                 ('Podiums', '${sel.podiums}'),
-                ('Poles', '${sel.poles}'),
                 ('Avg finish', num1(sel.avgFinish)),
-                ('Avg grid', num1(sel.avgGrid)),
               ]),
-            const Gap(Space.lg),
-            SegmentedTabs<bool>(
-              value: _qualifying,
-              options: const {true: 'Qualifying', false: 'Race'},
-              onChanged: (v) => setState(() => _qualifying = v),
-            ),
             const Gap(Space.md),
             StatChartCard(
-              title: _qualifying ? 'Qualifying position by round' : 'Finishing position by round',
-              subtitle: _qualifying ? 'P1 at the top' : 'P1 at the top. Missing points = did not start.',
-              child: SeriesLineChart(
-                reversed: true,
-                minY: 1,
-                maxY: 20,
-                xLabel: (r) => _eventFor(d, r),
-                series: [
-                  ChartSeries(
-                    label: d.driver,
-                    color: AppColors.primary,
-                    spots: [
-                      for (final r in d.rounds)
-                        (_qualifying ? r.qualifyingPosition : r.position) == null
-                            ? FlSpot.nullSpot
-                            : FlSpot(r.round.toDouble(),
-                                (_qualifying ? r.qualifyingPosition! : r.position!).toDouble().clamp(1, 20)),
-                    ],
-                  ),
-                ],
-              ),
+              title: 'How has ${_surname(d.driverName)} finished this season?',
+              subtitle: 'Position (P1 = best) in each race of ${d.selectedSeason}. Gaps = did not start.',
+              child: _positionChart(d, qualifying: false),
             ),
             const Gap(Space.md),
-            StatChartCard(
-              title: 'Points progression',
-              subtitle: 'Cumulative Grand Prix points in ${d.selectedSeason}',
-              child: SeriesLineChart(
-                minY: 0,
-                xLabel: (r) => _eventFor(d, r),
-                valueLabel: (v) => '${pts(v)} pts',
-                series: [
-                  ChartSeries(
-                    label: d.driver,
-                    color: AppColors.primary,
-                    spots: [for (final r in d.rounds) FlSpot(r.round.toDouble(), r.cumulativePoints)],
-                  ),
-                ],
-              ),
+            FilledButton.icon(
+              onPressed: () => push(context, CompareScreen(season: d.selectedSeason, first: d.driver)),
+              icon: const Icon(Icons.compare_arrows_rounded),
+              label: const Text('Compare with another driver'),
             ),
-            const Gap(Space.md),
-            StatChartCard(
-              title: 'Wins, podiums and poles',
-              subtitle: 'Per season (poles = qualified P1)',
-              legend: ChartLegend(items: [
-                ('Wins', AppColors.primary, false),
-                ('Podiums', AppColors.success, false),
-                ('Poles', AppColors.warning, false),
-              ]),
-              child: GroupedBarChart(
-                labels: [for (final x in d.seasons) "'${x.season % 100}"],
-                series: [
-                  ('Wins', AppColors.primary, [for (final x in d.seasons) x.wins.toDouble()]),
-                  ('Podiums', AppColors.success, [for (final x in d.seasons) x.podiums.toDouble()]),
-                  ('Poles', AppColors.warning, [for (final x in d.seasons) x.poles.toDouble()]),
-                ],
-              ),
+            const Gap(Space.sm),
+            OutlinedButton.icon(
+              onPressed: () => setState(() => _details = !_details),
+              icon: Icon(_details ? Icons.expand_less_rounded : Icons.expand_more_rounded),
+              label: Text(_details ? 'Hide details' : 'Show details'),
             ),
+            if (_details) ...[
+              const Gap(Space.md),
+              if (sel != null)
+                StatGrid(columns: 2, items: [
+                  ('Poles', '${sel.poles}'),
+                  ('Avg grid', num1(sel.avgGrid)),
+                  ('Best finish', sel.bestFinish == null ? '–' : 'P${sel.bestFinish}'),
+                  ('Races', '${sel.races}'),
+                ]),
+              const SectionHeading('Results by round', top: Space.lg),
+              _resultsTable(d),
+              const Gap(Space.md),
+              StatChartCard(
+                title: 'Qualifying position by round',
+                subtitle: 'P1 at the top',
+                child: _positionChart(d, qualifying: true),
+              ),
+              const Gap(Space.md),
+              StatChartCard(
+                title: 'Points progression',
+                subtitle: 'Cumulative Grand Prix points in ${d.selectedSeason}',
+                child: SeriesLineChart(
+                  minY: 0,
+                  xLabel: (r) => _eventFor(d, r),
+                  valueLabel: (v) => '${pts(v)} pts',
+                  series: [
+                    ChartSeries(
+                      label: d.driver,
+                      color: AppColors.primary,
+                      spots: [for (final r in d.rounds) FlSpot(r.round.toDouble(), r.cumulativePoints)],
+                    ),
+                  ],
+                ),
+              ),
+              const Gap(Space.md),
+              StatChartCard(
+                title: 'Wins, podiums and poles',
+                subtitle: 'Per season (poles = qualified P1)',
+                legend: ChartLegend(items: [
+                  ('Wins', AppColors.primary, false),
+                  ('Podiums', AppColors.success, false),
+                  ('Poles', AppColors.warning, false),
+                ]),
+                child: GroupedBarChart(
+                  labels: [for (final x in d.seasons) "'${x.season % 100}"],
+                  series: [
+                    ('Wins', AppColors.primary, [for (final x in d.seasons) x.wins.toDouble()]),
+                    ('Podiums', AppColors.success, [for (final x in d.seasons) x.podiums.toDouble()]),
+                    ('Poles', AppColors.warning, [for (final x in d.seasons) x.poles.toDouble()]),
+                  ],
+                ),
+              ),
+            ],
             const Gap(Space.md),
             Text(d.note, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ],
         );
       },
+    );
+  }
+
+  static String _surname(String name) => name.split(' ').last;
+
+  Widget _positionChart(DriverDetails d, {required bool qualifying}) => SeriesLineChart(
+        reversed: true,
+        minY: 1,
+        maxY: 20,
+        xLabel: (r) => _eventFor(d, r),
+        series: [
+          ChartSeries(
+            label: d.driver,
+            color: AppColors.primary,
+            spots: [
+              for (final r in d.rounds)
+                (qualifying ? r.qualifyingPosition : r.position) == null
+                    ? FlSpot.nullSpot
+                    : FlSpot(r.round.toDouble(),
+                        (qualifying ? r.qualifyingPosition! : r.position!).toDouble().clamp(1, 20)),
+            ],
+          ),
+        ],
+      );
+
+  Widget _resultsTable(DriverDetails d) {
+    String p(int? v) => v == null ? '–' : '$v';
+    return ResultsTable(
+      columns: const [
+        TableColumn('RD', flex: 2),
+        TableColumn('RACE', flex: 7),
+        TableColumn('QUALI', flex: 3, align: TextAlign.right),
+        TableColumn('GRID', flex: 3, align: TextAlign.right),
+        TableColumn('FIN', flex: 3, align: TextAlign.right),
+        TableColumn('PTS', flex: 3, align: TextAlign.right),
+      ],
+      rows: [
+        for (final r in d.rounds)
+          TableRowData(
+            [
+              CellText('${r.round}', muted: true),
+              CellText(r.event.replaceAll(' Grand Prix', ''), bold: true),
+              CellText(p(r.qualifyingPosition)),
+              CellText(r.gridPosition == 0 ? 'PL' : p(r.gridPosition)),
+              CellText(r.position == null ? 'DNS' : '${r.position}', bold: true),
+              CellText(pts(r.points), bold: r.points > 0),
+            ],
+            semanticsLabel: 'Round ${r.round}, ${r.event}: qualified ${p(r.qualifyingPosition)}, '
+                'started ${r.gridPosition == 0 ? 'pit lane' : p(r.gridPosition)}, '
+                'finished ${r.position ?? 'did not start'}, ${pts(r.points)} points',
+          ),
+      ],
     );
   }
 

@@ -50,7 +50,8 @@ with TestClient(main.app) as client:
         print("saved", file_name(p))
 
     # Paths with a query: the fake backend matches the path only (drivers_VER.json).
-    for p, name in [("/drivers/VER?season=2026", "drivers_VER.json")]:
+    for p, name in [("/drivers/VER?season=2026", "drivers_VER.json"),
+                    ("/compare/drivers/2026?drivers=ANT,VER", "compare_drivers_2026.json")]:
         r = client.get(p)
         assert r.status_code == 200, (p, r.status_code)
         (OUT / name).write_text(json.dumps(r.json(), ensure_ascii=False, indent=1), encoding="utf-8")

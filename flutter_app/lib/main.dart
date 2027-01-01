@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'screens/analytics/analytics_hub.dart';
+import 'screens/analytics/drivers_teams_screen.dart';
 import 'screens/fantasy/fantasy_hub.dart';
 import 'screens/home/home_screen.dart';
 import 'screens/predictions/prediction_hub.dart';
@@ -108,8 +108,7 @@ class _AppShellState extends State<AppShell> {
   final _navigatorKeys = List.generate(5, (_) => GlobalKey<NavigatorState>());
 
   // Profile opens from the avatar button on Home (no Profile tab, DESIGN.md v2 section 3).
-  // Drivers & Teams hosts the existing analytics hub until redesign step 4.
-  static const _roots = <Widget>[HomeScreen(), RacesScreen(), AnalyticsHub(), PredictionHub(), FantasyHub()];
+  static const _roots = <Widget>[HomeScreen(), RacesScreen(), DriversTeamsScreen(), PredictionHub(), FantasyHub()];
 
   void _onTab(int i) {
     if (i == _index) {

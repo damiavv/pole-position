@@ -93,13 +93,12 @@ void main() {
 
     await startApp(tester);
     await openTab(tester, 'Drivers & Teams');
-    await tapText(tester, 'STANDINGS');
-    await tapText(tester, 'DRIVER STANDINGS');
-    expect(find.text(leader.driverName!), findsOneWidget);
-    expect(find.text(pts(leader.points)), findsWidgets);
+    await tapText(tester, 'Full standings');
+    expect(find.text(leader.driverName!.toUpperCase()), findsOneWidget);
+    expect(find.text('${pts(leader.points)} pts'), findsWidgets);
 
-    await tester.tap(find.text(leader.driverName!));
-    await settle(tester, until: find.text('Points progression'));
+    await tester.tap(find.text(leader.driverName!.toUpperCase()));
+    await settle(tester, until: find.textContaining('championship'));
     expect(find.text(details.driverName.toUpperCase()), findsWidgets);
   });
 

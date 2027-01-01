@@ -219,7 +219,10 @@ class StatTile extends StatelessWidget {
               style: headingFont(color: AppColors.textPrimary, fontSize: 32, fontWeight: FontWeight.w700),
               maxLines: 1,
               overflow: TextOverflow.ellipsis),
-          Row(children: [
+          // Same height with or without the "?" (48 dp touch target is 28 dp tall here), so tiles line up.
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 28),
+            child: Row(children: [
             Expanded(
               child: Text(label.toUpperCase(),
                   style: TextStyle(
@@ -228,6 +231,7 @@ class StatTile extends StatelessWidget {
             ),
             if (help != null) SizedBox(height: 28, child: HelpIcon(help!, size: 16)),
           ]),
+          ),
         ]),
       );
 }

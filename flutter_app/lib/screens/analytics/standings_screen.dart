@@ -1,13 +1,12 @@
-// Screen 4: Standings (drivers / teams), with a round slider (?after_round=N).
+// Screen 4: Standings (drivers / teams), with a round slider (?after_round=N); timing-tower rows (v2).
 import 'package:flutter/material.dart';
 
 import '../../models/stats.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
-import '../../widgets/avatars.dart';
 import '../../widgets/common.dart';
-import '../../widgets/results_table.dart';
+import '../../widgets/standings_rows.dart';
 import '../nav.dart';
 import 'driver_details_screen.dart';
 import 'team_details_screen.dart';
@@ -69,7 +68,7 @@ class _StandingsScreenState extends State<StandingsScreen> {
               ? s.api.teamStandings(season, afterRound: _afterRound)
               : s.api.driverStandings(season, afterRound: _afterRound),
           builder: (context, st) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            _teams ? _teamTable(context, st, season) : _driverTable(context, st, season, s.favouriteDriver),
+            _list(context, st, season, _teams),
             const Gap(Space.md),
             Text(st.note, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ]),
@@ -78,65 +77,23 @@ class _StandingsScreenState extends State<StandingsScreen> {
     );
   }
 
-  Widget _driverTable(BuildContext context, Standings st, int season, String? fav) => ResultsTable(
-        columns: const [
-          TableColumn('POS', flex: 2),
-          TableColumn('DRIVER', flex: 9),
-          TableColumn('PTS', flex: 3, align: TextAlign.right),
-          TableColumn('WINS', flex: 3, align: TextAlign.right),
-        ],
-        rows: [
-          for (final r in st.rows)
-            TableRowData(
-              [
-                CellText('${r.position}', bold: true),
-                Row(children: [
-                  DriverAvatar(code: r.driver!, team: r.team, size: 28),
-                  const Gap(Space.sm),
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      CellText(r.driverName!, bold: true),
-                      Text(r.team, style: TextStyle(color: AppColors.textSecondary, fontSize: 11), maxLines: 1),
-                    ]),
-                  ),
-                ]),
-                CellText(pts(r.points), bold: true),
-                CellText('${r.wins}'),
-              ],
-              highlight: r.driver == fav,
-              semanticsLabel: '${r.position}. ${r.driverName}, ${pts(r.points)} points, ${r.wins} wins',
-              onTap: () => push(context, DriverDetailsScreen(code: r.driver!, season: season)),
-            ),
-        ],
-      );
-
-  Widget _teamTable(BuildContext context, Standings st, int season) {
-    final fav = AppScope.read(context).favouriteTeam;
-    return ResultsTable(
-      columns: const [
-        TableColumn('POS', flex: 2),
-        TableColumn('TEAM', flex: 9),
-        TableColumn('PTS', flex: 3, align: TextAlign.right),
-        TableColumn('WINS', flex: 3, align: TextAlign.right),
-      ],
-      rows: [
+  Widget _list(BuildContext context, Standings st, int season, bool teams) {
+    final s = AppScope.read(context);
+    return BlushCard(
+      padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.xs),
+      child: Column(children: [
         for (final r in st.rows)
-          TableRowData(
-            [
-              CellText('${r.position}', bold: true),
-              Row(children: [
-                TeamBadge(team: r.team, size: 28),
-                const Gap(Space.sm),
-                Expanded(child: CellText(r.team, bold: true)),
-              ]),
-              CellText(pts(r.points), bold: true),
-              CellText('${r.wins}'),
-            ],
-            highlight: r.team == fav,
-            semanticsLabel: '${r.position}. ${r.team}, ${pts(r.points)} points, ${r.wins} wins',
-            onTap: () => push(context, TeamDetailsScreen(team: r.team, season: season)),
+          StandingTile(
+            row: r,
+            detail: '${r.wins} ${r.wins == 1 ? 'win' : 'wins'}',
+            highlight: teams ? r.team == s.favouriteTeam : r.driver == s.favouriteDriver,
+            onTap: () => push(
+                context,
+                teams
+                    ? TeamDetailsScreen(team: r.team, season: season)
+                    : DriverDetailsScreen(code: r.driver!, season: season)),
           ),
-      ],
+      ]),
     );
   }
 }

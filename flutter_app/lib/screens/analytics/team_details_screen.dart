@@ -1,4 +1,5 @@
-// Screen 6: Team details (prototype 4.png style).
+// Screen 6: Team details (design/DESIGN.md v2, 5.3): header, 4 tiles, points chart, drivers, and the
+// comparison with the top teams and the per-season chart behind "Show details".
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
@@ -26,6 +27,7 @@ typedef _TeamData = (TeamDetails team, List<TeamDetails> rivals);
 
 class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
   late int? _season = widget.season;
+  bool _details = false; // "Show details" open
 
   Future<_TeamData> _load(AppState s) async {
     final t = await s.api.team(widget.team, season: _season);
@@ -91,32 +93,25 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
             ],
             const Gap(Space.lg),
             if (sel != null)
-              StatGrid(columns: 4, items: [
+              StatGrid(columns: 2, items: [
                 ('Points', pts(sel.points)),
                 ('Wins', '${sel.wins}'),
                 ('Podiums', '${sel.podiums}'),
                 ('Position', sel.championshipPosition == null ? '–' : 'P${sel.championshipPosition}'),
               ]),
-            const Gap(Space.lg),
-            StatChartCard(
-              title: 'Constructor points by round',
-              subtitle: 'Cumulative points, ${t.selectedSeason}: ${t.team} and the top teams',
-              height: 220,
-              legend: ChartLegend(items: [for (final x in series) (x.label, x.color, x.dashed)]),
-              child: SeriesLineChart(minY: 0, series: series, valueLabel: (v) => pts(v)),
-            ),
             const Gap(Space.md),
             StatChartCard(
-              title: 'Wins and podiums per season',
-              legend: ChartLegend(items: [
-                ('Wins', AppColors.primary, false),
-                ('Podiums', AppColors.success, false),
-              ]),
-              child: GroupedBarChart(
-                labels: [for (final x in t.seasons) "'${x.season % 100}"],
+              title: 'How have ${possessive(t.team)} points grown this season?',
+              subtitle: 'Cumulative constructor points in each race of ${t.selectedSeason}',
+              child: SeriesLineChart(
+                minY: 0,
+                valueLabel: (v) => '${pts(v)} pts',
                 series: [
-                  ('Wins', AppColors.primary, [for (final x in t.seasons) x.wins.toDouble()]),
-                  ('Podiums', AppColors.success, [for (final x in t.seasons) x.podiums.toDouble()]),
+                  ChartSeries(
+                    label: t.team,
+                    color: AppColors.primary,
+                    spots: [for (final r in t.rounds) FlSpot(r.round.toDouble(), r.cumulativePoints)],
+                  ),
                 ],
               ),
             ),
@@ -138,6 +133,37 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
                 ]),
               ),
             const Gap(Space.md),
+            OutlinedButton.icon(
+              onPressed: () => setState(() => _details = !_details),
+              icon: Icon(_details ? Icons.expand_less_rounded : Icons.expand_more_rounded),
+              label: Text(_details ? 'Hide details' : 'Show details'),
+            ),
+            if (_details) ...[
+              const Gap(Space.md),
+              StatChartCard(
+                title: 'Constructor points by round',
+                subtitle: 'Cumulative points, ${t.selectedSeason}: ${t.team} and the top teams',
+                height: 220,
+                legend: ChartLegend(items: [for (final x in series) (x.label, x.color, x.dashed)]),
+                child: SeriesLineChart(minY: 0, series: series, valueLabel: (v) => pts(v)),
+              ),
+              const Gap(Space.md),
+              StatChartCard(
+                title: 'Wins and podiums per season',
+                legend: ChartLegend(items: [
+                  ('Wins', AppColors.primary, false),
+                  ('Podiums', AppColors.success, false),
+                ]),
+                child: GroupedBarChart(
+                  labels: [for (final x in t.seasons) "'${x.season % 100}"],
+                  series: [
+                    ('Wins', AppColors.primary, [for (final x in t.seasons) x.wins.toDouble()]),
+                    ('Podiums', AppColors.success, [for (final x in t.seasons) x.podiums.toDouble()]),
+                  ],
+                ),
+              ),
+            ],
+            const Gap(Space.md),
             Text(t.note, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
           ],
         );
@@ -156,7 +182,7 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(d.driverName.toUpperCase(),
-                    style: TextStyle(color: AppColors.textSecondary, fontSize: 14, fontWeight: FontWeight.w600)),
+                    style: TextStyle(color: AppColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600)),
                 Text('${d.races} races', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
               ]),
             ),
@@ -167,3 +193,6 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
         ),
       );
 }
+
+/// "Mercedes" -> "Mercedes'", "Ferrari" -> "Ferrari's".
+String possessive(String name) => name.endsWith('s') ? "$name'" : "$name's";

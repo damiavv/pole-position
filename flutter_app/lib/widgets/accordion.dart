@@ -92,7 +92,7 @@ class AccordionRow extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(text.toUpperCase(),
                       style: TextStyle(
-                          color: AppColors.textSecondary, fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
+                          color: AppColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.3)),
                   if (subtitle != null)
                     Text(subtitle!, style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                 ]),

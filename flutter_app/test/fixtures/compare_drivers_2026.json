@@ -1,0 +1,364 @@
+{
+ "season": 2026,
+ "drivers": [
+  {
+   "driver": "ANT",
+   "driver_name": "Andrea Kimi Antonelli",
+   "team": "Mercedes",
+   "summary": {
+    "races": 23,
+    "points": 411.0,
+    "wins": 10,
+    "podiums": 18,
+    "best_finish": 1,
+    "avg_finish": 3.3,
+    "avg_grid": 3.83
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "event": "Australian Grand Prix",
+     "position": 2,
+     "points": 18.0,
+     "cumulative_points": 18.0
+    },
+    {
+     "round": 2,
+     "event": "Chinese Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 43.0
+    },
+    {
+     "round": 3,
+     "event": "Japanese Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 68.0
+    },
+    {
+     "round": 4,
+     "event": "Miami Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 93.0
+    },
+    {
+     "round": 5,
+     "event": "Canadian Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 118.0
+    },
+    {
+     "round": 6,
+     "event": "Monaco Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 143.0
+    },
+    {
+     "round": 7,
+     "event": "Barcelona Grand Prix",
+     "position": 16,
+     "points": 0.0,
+     "cumulative_points": 143.0
+    },
+    {
+     "round": 8,
+     "event": "Austrian Grand Prix",
+     "position": 3,
+     "points": 15.0,
+     "cumulative_points": 158.0
+    },
+    {
+     "round": 9,
+     "event": "British Grand Prix",
+     "position": 15,
+     "points": 0.0,
+     "cumulative_points": 158.0
+    },
+    {
+     "round": 10,
+     "event": "Belgian Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 183.0
+    },
+    {
+     "round": 11,
+     "event": "Hungarian Grand Prix",
+     "position": 3,
+     "points": 15.0,
+     "cumulative_points": 198.0
+    },
+    {
+     "round": 12,
+     "event": "Dutch Grand Prix",
+     "position": 2,
+     "points": 18.0,
+     "cumulative_points": 216.0
+    },
+    {
+     "round": 13,
+     "event": "Italian Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 241.0
+    },
+    {
+     "round": 14,
+     "event": "Spanish Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 266.0
+    },
+    {
+     "round": 15,
+     "event": "Azerbaijan Grand Prix",
+     "position": 5,
+     "points": 10.0,
+     "cumulative_points": 276.0
+    },
+    {
+     "round": 16,
+     "event": "Bahrain Grand Prix",
+     "position": 2,
+     "points": 18.0,
+     "cumulative_points": 294.0
+    },
+    {
+     "round": 17,
+     "event": "Singapore Grand Prix",
+     "position": 3,
+     "points": 15.0,
+     "cumulative_points": 309.0
+    },
+    {
+     "round": 18,
+     "event": "United States Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 334.0
+    },
+    {
+     "round": 19,
+     "event": "Mexico City Grand Prix",
+     "position": 3,
+     "points": 15.0,
+     "cumulative_points": 349.0
+    },
+    {
+     "round": 20,
+     "event": "São Paulo Grand Prix",
+     "position": 5,
+     "points": 10.0,
+     "cumulative_points": 359.0
+    },
+    {
+     "round": 21,
+     "event": "Las Vegas Grand Prix",
+     "position": 4,
+     "points": 12.0,
+     "cumulative_points": 371.0
+    },
+    {
+     "round": 22,
+     "event": "Qatar Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 396.0
+    },
+    {
+     "round": 23,
+     "event": "Abu Dhabi Grand Prix",
+     "position": 3,
+     "points": 15.0,
+     "cumulative_points": 411.0
+    }
+   ]
+  },
+  {
+   "driver": "VER",
+   "driver_name": "Max Verstappen",
+   "team": "Red Bull Racing",
+   "summary": {
+    "races": 23,
+    "points": 321.0,
+    "wins": 5,
+    "podiums": 14,
+    "best_finish": 1,
+    "avg_finish": 5.83,
+    "avg_grid": 5.91
+   },
+   "rounds": [
+    {
+     "round": 1,
+     "event": "Australian Grand Prix",
+     "position": 6,
+     "points": 8.0,
+     "cumulative_points": 8.0
+    },
+    {
+     "round": 2,
+     "event": "Chinese Grand Prix",
+     "position": 16,
+     "points": 0.0,
+     "cumulative_points": 8.0
+    },
+    {
+     "round": 3,
+     "event": "Japanese Grand Prix",
+     "position": 8,
+     "points": 4.0,
+     "cumulative_points": 12.0
+    },
+    {
+     "round": 4,
+     "event": "Miami Grand Prix",
+     "position": 5,
+     "points": 10.0,
+     "cumulative_points": 22.0
+    },
+    {
+     "round": 5,
+     "event": "Canadian Grand Prix",
+     "position": 3,
+     "points": 15.0,
+     "cumulative_points": 37.0
+    },
+    {
+     "round": 6,
+     "event": "Monaco Grand Prix",
+     "position": 22,
+     "points": 0.0,
+     "cumulative_points": 37.0
+    },
+    {
+     "round": 7,
+     "event": "Barcelona Grand Prix",
+     "position": 4,
+     "points": 12.0,
+     "cumulative_points": 49.0
+    },
+    {
+     "round": 8,
+     "event": "Austrian Grand Prix",
+     "position": 2,
+     "points": 18.0,
+     "cumulative_points": 67.0
+    },
+    {
+     "round": 9,
+     "event": "British Grand Prix",
+     "position": 20,
+     "points": 0.0,
+     "cumulative_points": 67.0
+    },
+    {
+     "round": 10,
+     "event": "Belgian Grand Prix",
+     "position": 3,
+     "points": 15.0,
+     "cumulative_points": 82.0
+    },
+    {
+     "round": 11,
+     "event": "Hungarian Grand Prix",
+     "position": 2,
+     "points": 18.0,
+     "cumulative_points": 100.0
+    },
+    {
+     "round": 12,
+     "event": "Dutch Grand Prix",
+     "position": 22,
+     "points": 0.0,
+     "cumulative_points": 100.0
+    },
+    {
+     "round": 13,
+     "event": "Italian Grand Prix",
+     "position": 3,
+     "points": 15.0,
+     "cumulative_points": 115.0
+    },
+    {
+     "round": 14,
+     "event": "Spanish Grand Prix",
+     "position": 2,
+     "points": 18.0,
+     "cumulative_points": 133.0
+    },
+    {
+     "round": 15,
+     "event": "Azerbaijan Grand Prix",
+     "position": 2,
+     "points": 18.0,
+     "cumulative_points": 151.0
+    },
+    {
+     "round": 16,
+     "event": "Bahrain Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 176.0
+    },
+    {
+     "round": 17,
+     "event": "Singapore Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 201.0
+    },
+    {
+     "round": 18,
+     "event": "United States Grand Prix",
+     "position": 3,
+     "points": 15.0,
+     "cumulative_points": 216.0
+    },
+    {
+     "round": 19,
+     "event": "Mexico City Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 241.0
+    },
+    {
+     "round": 20,
+     "event": "São Paulo Grand Prix",
+     "position": 2,
+     "points": 18.0,
+     "cumulative_points": 259.0
+    },
+    {
+     "round": 21,
+     "event": "Las Vegas Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 284.0
+    },
+    {
+     "round": 22,
+     "event": "Qatar Grand Prix",
+     "position": 4,
+     "points": 12.0,
+     "cumulative_points": 296.0
+    },
+    {
+     "round": 23,
+     "event": "Abu Dhabi Grand Prix",
+     "position": 1,
+     "points": 25.0,
+     "cumulative_points": 321.0
+    }
+   ]
+  }
+ ],
+ "head_to_head": {
+  "races_compared": 23,
+  "ANT": 13,
+  "VER": 10
+ }
+}
