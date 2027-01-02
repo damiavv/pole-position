@@ -67,14 +67,15 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
 # The event name identifies the circuit for the circuit feature. In 2026 two names
 # changed: the Barcelona circuit hosts the "Barcelona Grand Prix", and the
 # "Spanish Grand Prix" moved to a new circuit in Madrid. 2021-2025 are unaffected.
+# The new names also apply to the seasons after 2026.
 CIRCUIT_ALIASES = {
-    (2026, 'Barcelona Grand Prix'): 'Spanish Grand Prix',
-    (2026, 'Spanish Grand Prix'): 'Spanish Grand Prix (Madrid)',
+    'Barcelona Grand Prix': 'Spanish Grand Prix',
+    'Spanish Grand Prix': 'Spanish Grand Prix (Madrid)',
 }
 
 
 def circuit_of(season, event):
-    return CIRCUIT_ALIASES.get((int(season), event), event)
+    return CIRCUIT_ALIASES.get(event, event) if int(season) >= 2026 else event
 
 
 def build_quali_features(df: pd.DataFrame) -> pd.DataFrame:

@@ -18,8 +18,12 @@
 # Feature 1 (qualifying): pole and top-10 predictions made BEFORE qualifying
 #   (GET /predict/qualifying/{season}/{round}, POST /predict/qualifying/upcoming).
 # Feature 2 (Fantasy Mode): single-player fantasy game with Firebase login (/fantasy/...).
+# Automatic updates (2027-01): update_data.py adds new races every hour; refresh_data() reloads the data
+#   without a restart, and GET /upcoming shows the next race with its prediction.
 
 import os
+import threading
+import time
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -30,14 +34,14 @@ import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
 import fantasy
 from auth import current_user
 from database import Base, SessionLocal, engine
 from features import build_features, build_quali_features
-from models import FantasyTeam, Prediction, PredictionEntry, RaceResult, RaceSchedule, RaceScore, TeamPick
+from models import DataUpdate, FantasyTeam, Prediction, PredictionEntry, RaceResult, RaceSchedule, RaceScore, TeamPick
 
 # Create any missing tables (e.g. predictions); existing tables and data are not changed
 Base.metadata.create_all(engine)
@@ -70,6 +74,49 @@ features_df = build_features(raw_df)
 quali_features_df = build_quali_features(raw_df)
 
 
+def data_version():
+    """Changes whenever races are added or corrected (update_data.py writes data_updates)."""
+    with SessionLocal() as session:
+        return (session.scalar(select(func.count()).select_from(RaceResult)),
+                session.scalar(select(func.max(DataUpdate.id))))
+
+
+REFRESH_SECONDS = 60          # the database is asked for changes at most once a minute
+_refresh_lock = threading.Lock()
+_last_check = time.monotonic()
+_version = data_version()
+
+
+def refresh_data(force: bool = False):
+    """Reload the data if it changed in the database. Runs before every request, so new races appear
+    without a restart. If the check fails, the API keeps answering with the data it has."""
+    global raw_df, features_df, quali_features_df, _last_check, _version
+    if not force and time.monotonic() - _last_check < REFRESH_SECONDS:
+        return
+    with _refresh_lock:
+        if not force and time.monotonic() - _last_check < REFRESH_SECONDS:
+            return                                     # another request has just checked
+        _last_check = time.monotonic()
+        try:
+            version = data_version()
+            if version == _version:
+                return
+            raw = load_results()
+            features, quali_features = build_features(raw), build_quali_features(raw)
+        except Exception as e:
+            if force:
+                raise
+            print(f"Data refresh failed, keeping the current data: {e!r}")
+            return
+        raw_df, features_df, quali_features_df, _version = raw, features, quali_features, version
+        fantasy_market.cache_clear()
+        print(f"Data reloaded: {len(raw_df)} rows")
+
+
+def refresh_before_request():
+    refresh_data()
+
+
 def to_int(value):
     """Convert a number to int, or None if it is missing (NaN)."""
     return None if pd.isna(value) else int(value)
@@ -82,7 +129,7 @@ def avg_grid(d):
     grid = d["grid_position"].where(d["grid_position"] != 0, field_size)
     return None if grid.isna().all() else round(float(grid.mean()), 2)
 
-app = FastAPI(title="Pole Position API")
+app = FastAPI(title="Pole Position API", dependencies=[Depends(refresh_before_request)])
 
 # CORS: allow the Flutter app to call this API from a browser (the Android app does not need CORS).
 # CORS_ORIGINS = comma-separated list of allowed web origins; "*" (any origin, the default)
@@ -972,10 +1019,55 @@ def previous_season_points(season):
     return prev.groupby("driver")["race_points"].sum().to_dict(), prev.groupby("team")["race_points"].sum().to_dict()
 
 
+def next_race_rows(season, round_number, event):
+    """Pre-qualifying features for a race that is not in the database yet, with the line-up of the
+    latest race in the database (the real line-up is not known in advance)."""
+    last = raw_df[raw_df["season"] == raw_df["season"].max()]
+    last = last[last["round"] == last["round"].max()]
+    new_rows = last[["driver", "driver_name", "team"]].assign(
+        season=season, round=round_number, event=event, grid_position=np.nan, race_position=np.nan,
+        race_points=np.nan, winner=np.nan, podium=np.nan, qualifying_position=np.nan)
+    combined = build_quali_features(pd.concat([raw_df, new_rows], ignore_index=True))
+    return combined[(combined["season"] == season) & (combined["round"] == round_number)]
+
+
+@app.get("/upcoming")
+def upcoming_race():
+    """The next race of the calendar that has no result yet, with its prediction:
+    before qualifying the pole/top-10 chances, after qualifying the saved winner/podium prediction.
+    race = null when the calendar has no next race (e.g. between two seasons)."""
+    seasons = sorted({s for s, _ in load_schedule() if s >= int(raw_df["season"].max())})
+    live = next(((s, r) for s in seasons if (r := live_race(s))), None)
+    if live is None:
+        return {"race": None}
+    season, race = live
+    with SessionLocal() as session:
+        saved = session.scalars(
+            select(Prediction).options(selectinload(Prediction.entries))
+            .where(Prediction.season == season, Prediction.round == race["round"])
+            .order_by(Prediction.created_at.desc()).limit(1)
+        ).first()
+        winner = None if saved is None else {
+            "predicted_at": utc_iso(saved.created_at),
+            "drivers": [{"rank": e.rank, "driver": e.driver, "driver_name": e.driver_name, "team": e.team,
+                         "qualifying_position": e.qualifying_position, "winner_chance": e.winner_chance,
+                         "podium_chance": e.podium_chance} for e in saved.entries],
+        }
+    return {
+        "race": {"season": season, "round": race["round"], "event": race["event"],
+                 "start_time": utc_iso(race["start_time"]), "started": now_utc() >= race["start_time"]},
+        "stage": "after_qualifying" if winner else "before_qualifying",
+        "qualifying_prediction": rank_qualifying(next_race_rows(season, race["round"], race["event"])),
+        "race_prediction": winner,
+        "note": ("Before qualifying, the line-up of the latest race is used. After qualifying, the qualifying "
+                 "order is used as the grid, because grid penalties are only known at the race."),
+    }
+
+
 @lru_cache(maxsize=256)
 def fantasy_market(season, round_number):
     """Prices, predicted points, reasons and the suggested team for one race (no results).
-    Cached: it only depends on data that is fixed once the server has started."""
+    Cached: it only depends on the loaded data (the cache is emptied when refresh_data reloads it)."""
     if race_in_db(season, round_number):
         mode = "replay"
         race = features_df[(features_df["season"] == season) & (features_df["round"] == round_number)]
@@ -988,15 +1080,7 @@ def fantasy_market(season, round_number):
         if live is None or live["round"] != round_number:
             raise HTTPException(status_code=404, detail=f"Season {season}, round {round_number} is not open in Fantasy Mode")
         mode, event = "live", live["event"]
-        # Line-up of the latest race in the database (the real line-up is not known in advance)
-        last = raw_df[raw_df["season"] == raw_df["season"].max()]
-        last = last[last["round"] == last["round"].max()]
-        new_rows = last[["driver", "driver_name", "team"]].assign(
-            season=season, round=round_number, event=event, grid_position=np.nan, race_position=np.nan,
-            race_points=np.nan, winner=np.nan, podium=np.nan, qualifying_position=np.nan)
-        combined = build_quali_features(pd.concat([raw_df, new_rows], ignore_index=True))
-        race = combined[(combined["season"] == season) & (combined["round"] == round_number)]
-        preds = rank_qualifying(race)
+        preds = rank_qualifying(next_race_rows(season, round_number, event))
         order = sorted(preds, key=lambda d: (-d["top10_chance"], -d["pole_chance"], d["driver"]))
         stage = "before_qualifying"
 

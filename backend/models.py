@@ -156,3 +156,14 @@ class RaceSchedule(Base):
     round: Mapped[int] = mapped_column(Integer)
     event: Mapped[str] = mapped_column(String(100))
     start_time: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # race start, UTC
+
+
+class DataUpdate(Base):
+    """One line per automatic data change (update_data.py). The API reloads its data when a new line appears."""
+    __tablename__ = "data_updates"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # UTC
+    what: Mapped[str] = mapped_column(String(20))                          # "race", "correction" or "calendar"
+    season: Mapped[int] = mapped_column(Integer)
+    round: Mapped[int | None] = mapped_column(Integer)

@@ -11,4 +11,5 @@ joblib==1.5.3
 SQLAlchemy==2.1.9
 psycopg[binary]==3.3.10   # PostgreSQL driver (Cloud SQL)
 google-auth==2.63.3       # checks Firebase login tokens (Fantasy Mode)
+fastf1==3.8.3             # race calendar and results for the automatic updates (update_data.py)
 requests==2.34.2          # used by google-auth to fetch Google's public keys
