@@ -67,13 +67,9 @@ ThemeData buildAppTheme() {
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.surface,
       height: 72,
-      // Dark theme: solid pill with a white icon, because the dark red icon would be hard to see.
-      indicatorColor: AppColors.isDark ? AppColors.primary : AppColors.primary.withValues(alpha: 0.22),
+      indicatorColor: AppColors.navSelected,
       iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(
-          size: 26,
-          color: !s.contains(WidgetState.selected)
-              ? AppColors.textSecondary
-              : (AppColors.isDark ? AppColors.onPrimary : AppColors.primaryText))),
+          size: 26, color: s.contains(WidgetState.selected) ? AppColors.navIcon : AppColors.textSecondary)),
       labelTextStyle: WidgetStateProperty.resolveWith((s) => GoogleFonts.inter(
           fontSize: 12,
           fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,

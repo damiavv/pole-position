@@ -66,7 +66,7 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
               IconButton(
                 tooltip: fav ? 'Remove favourite driver' : 'Set as favourite driver',
                 onPressed: () => s.setFavouriteDriver(fav ? null : d.driver),
-                icon: Icon(fav ? Icons.star_rounded : Icons.star_outline_rounded, color: AppColors.primary, size: 30),
+                icon: Icon(fav ? Icons.star_rounded : Icons.star_outline_rounded, color: AppColors.primaryText, size: 30),
               ),
             ]),
             const Gap(Space.lg),
@@ -123,7 +123,7 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
                   series: [
                     ChartSeries(
                       label: d.driver,
-                      color: AppColors.primary,
+                      color: AppColors.primaryText,
                       spots: [for (final r in d.rounds) FlSpot(r.round.toDouble(), r.cumulativePoints)],
                     ),
                   ],
@@ -166,7 +166,7 @@ class _DriverDetailsScreenState extends State<DriverDetailsScreen> {
         series: [
           ChartSeries(
             label: d.driver,
-            color: AppColors.primary,
+            color: AppColors.primaryText,
             spots: [
               for (final r in d.rounds)
                 (qualifying ? r.qualifyingPosition : r.position) == null

@@ -83,7 +83,7 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
               IconButton(
                 tooltip: fav ? 'Remove favourite team' : 'Set as favourite team',
                 onPressed: () => s.setFavouriteTeam(fav ? null : t.team),
-                icon: Icon(fav ? Icons.star_rounded : Icons.star_outline_rounded, color: AppColors.primary, size: 30),
+                icon: Icon(fav ? Icons.star_rounded : Icons.star_outline_rounded, color: AppColors.primaryText, size: 30),
               ),
             ]),
             if (t.relatedNames.isNotEmpty) ...[
@@ -109,7 +109,7 @@ class _TeamDetailsScreenState extends State<TeamDetailsScreen> {
                 series: [
                   ChartSeries(
                     label: t.team,
-                    color: AppColors.primary,
+                    color: AppColors.primaryText,
                     spots: [for (final r in t.rounds) FlSpot(r.round.toDouble(), r.cumulativePoints)],
                   ),
                 ],

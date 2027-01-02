@@ -64,7 +64,7 @@ class StandingTile extends StatelessWidget {
                               ),
                               if (highlight) ...[
                                 const Gap(Space.xs),
-                                Icon(Icons.star_rounded, size: 16, color: AppColors.primary),
+                                Icon(Icons.star_rounded, size: 16, color: AppColors.primaryText),
                               ],
                             ]),
                             if (sub.isNotEmpty)

@@ -17,8 +17,10 @@ class AppColors {
   static Color get surfaceRaised => _pick(0xFF2A2A36, 0xFFE9E9EF); // selected card, bottom sheet, bar track, skeletons
   static Color get primary => _pick(0xFF912046, 0xFF912046); // dark red: bars, borders, selected tab, icons (not text on dark)
   static Color get primaryStrong => _pick(0xFF912046, 0xFF912046); // red fills with white text (white 8.4:1)
-  static Color get primaryText => _pick(0xFFD64C7C, 0xFF912046); // red text and links (4.1:1 on dark cards / 7.7:1 or more on light)
+  static Color get primaryText => _pick(0xFFD64C7C, 0xFF912046); // red text, links, line charts, favourite star (4.1:1 on dark cards / 7.7:1 or more on light)
   static const onPrimary = Color(0xFFFFFFFF);
+  static Color get navIcon => _pick(0xFFEDC5D3, 0xFF912046); // icon of the selected tab
+  static Color get navSelected => navIcon.withValues(alpha: isDark ? 0.25 : 0.22); // see-through pill behind it
   static Color get textPrimary => _pick(0xFFF5F5F7, 0xFF15151E);
   static Color get textSecondary => _pick(0xFFA0A0B0, 0xFF575768);
   static Color get divider => _pick(0xFF33333F, 0xFFD9D9E1);

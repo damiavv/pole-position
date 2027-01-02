@@ -58,7 +58,7 @@ Inspired by TV timing graphics (timing tower, position boxes, team-colour stripe
 | `warning` | 10.7 | 9.5 | 8.1 |
 | `primary` (`#912046`) | 2.2 | 2.0 | 1.7 |
 
-- `primary` is only **2.0 on dark cards** (my choice of colour), so it is used for fills, bars, borders and icons, **never for text on dark**. Values are always written next to the bars. The selected tab is a solid `primary` pill with a white icon. Text and links use `primaryText` (4.1 on cards, a little under the 4.5 guideline for small text).
+- `primary` is only **2.0 on dark cards** (my choice of colour), so it is used for fills, bars, borders and icons, **never for text on dark**. Values are always written next to the bars. The selected tab has an `#EDC5D3` icon on a 25% `#EDC5D3` pill on dark. Text, links, line charts and the favourite star use `primaryText` (4.1 on cards, a little under the 4.5 guideline for small text).
 - White text on `primary` / `primaryStrong` is 8.4:1. Both tokens now have the same value.
 - `success` and `warning` badges use dark text (`background`) on the colour: 8.6 and 10.7.
 
@@ -139,7 +139,7 @@ Spacing: 4 dp grid (`xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 20 screen margin, `xx
 
 ## 3. Navigation
 
-Bottom navigation bar with **icons and labels**, background `surface`, selected item with a red indicator pill (dark: solid pill, white icon; light: tinted pill, `primary` icon) + `textPrimary` label, others `textSecondary`. Each tab keeps its own navigation stack (switching tabs keeps your place; Android back pops the current tab first).
+Bottom navigation bar with **icons and labels**, background `surface`, selected item with a red indicator pill (`navIcon` icon on a see-through `navSelected` pill of the same colour: `#EDC5D3` at 25% on dark, `#912046` at 22% on light) + `textPrimary` label, others `textSecondary`. Each tab keeps its own navigation stack (switching tabs keeps your place; Android back pops the current tab first).
 
 | Tab | Icon | Purpose |
 |---|---|---|
