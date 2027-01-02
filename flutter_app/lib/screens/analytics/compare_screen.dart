@@ -188,7 +188,7 @@ class _ComparisonView extends StatelessWidget {
           const Gap(Space.xs),
           for (final (label, va, vb, aBetter) in stats) _SideBySide(label: label, a: va, b: vb, aBetter: aBetter),
           const Gap(Space.xs),
-          Text('Bold red = better value.', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+          Text('Bold colour = better value.', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
         ]),
       ),
       const Gap(Space.md),

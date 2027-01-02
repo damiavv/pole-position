@@ -7,7 +7,7 @@ import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import 'broadcast.dart';
 
-/// "POLE" in racing red + "POSITION" in white, with a small red bar (timing-graphic style).
+/// "POLE" in red + "POSITION" in white, with a small red bar (timing-graphic style).
 class PoleLogo extends StatelessWidget {
   const PoleLogo({super.key, this.size = 30});
   final double size;

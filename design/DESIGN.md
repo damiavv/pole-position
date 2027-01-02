@@ -37,9 +37,9 @@ Inspired by TV timing graphics (timing tower, position boxes, team-colour stripe
 | `background` | `#121218` | App background (carbon black) |
 | `surface` | `#1E1E28` | Cards, bottom navigation bar |
 | `surfaceRaised` | `#2A2A36` | Selected card, bottom sheet, empty bar track, skeleton shapes |
-| `primary` | `#E63946` | Racing red: chance bars, selected tab, highlights, icons |
-| `primaryStrong` | `#DC3341` | Red **fills with white text** (buttons, P1–P3 position boxes) — see contrast |
-| `primaryText` | `#FF5A66` | Red **text** on dark backgrounds (links, "Favourite" label) |
+| `primary` | `#912046` | Dark red (since 2027-01-02, my choice): chance bars, selected tab, borders, icons |
+| `primaryStrong` | `#912046` | Red **fills with white text** (buttons, P1–P3 position boxes) — see contrast |
+| `primaryText` | `#D64C7C` | Red **text** on dark backgrounds (links, "Favourite" label) |
 | `onPrimary` | `#FFFFFF` | Text on red |
 | `textPrimary` | `#F5F5F7` | Main text |
 | `textSecondary` | `#A0A0B0` | Labels, dates, captions |
@@ -53,13 +53,13 @@ Inspired by TV timing graphics (timing tower, position boxes, team-colour stripe
 |---|---|---|---|
 | `textPrimary` | 17.1 | 15.2 | 13.0 |
 | `textSecondary` | 7.2 | 6.4 | 5.5 |
-| `primaryText` | 6.1 | 5.4 | 4.7 |
+| `primaryText` | 4.6 | 4.1 | 3.5 |
 | `success` | 8.6 | 7.6 | 6.5 |
 | `warning` | 10.7 | 9.5 | 8.1 |
-| `primary` (`#E63946`) | 4.5 | 4.0 | 3.4 |
+| `primary` (`#912046`) | 2.2 | 2.0 | 1.7 |
 
-- `primary` itself is **4.0 on cards**, so it is used for fills, bars, icons and the selected-tab indicator, **never for small text**. Red text uses `primaryText`.
-- White on `primary` is only 4.2:1, below the 4.5 rule, so filled red areas that carry text use **`primaryStrong` (`#DC3341`, white text 4.6:1)**. It looks the same red at a glance.
+- `primary` is only **2.0 on dark cards** (my choice of colour), so it is used for fills, bars, borders and icons, **never for text on dark**. Values are always written next to the bars. The selected tab is a solid `primary` pill with a white icon. Text and links use `primaryText` (4.1 on cards, a little under the 4.5 guideline for small text).
+- White text on `primary` / `primaryStrong` is 8.4:1. Both tokens now have the same value.
 - `success` and `warning` badges use dark text (`background`) on the colour: 8.6 and 10.7.
 
 **Team colours** (unchanged from v1; dataset team names): used for the 4 dp **team stripe** on driver rows, the initials-avatar background and chart lines. Text on a team colour is black or white, whichever reads better (`AppColors.onColor`).
@@ -85,9 +85,9 @@ Inspired by TV timing graphics (timing tower, position boxes, team-colour stripe
 | `background` | `#F4F4F7` | – |
 | `surface` | `#FFFFFF` | – |
 | `surfaceRaised` | `#E9E9EF` | – |
-| `primary` | `#E63946` | 3.8 / 4.2 / 3.5 (fills, bars, icons only) |
-| `primaryStrong` | `#D62839` | white text on it 5.0 |
-| `primaryText` | `#C1121F` | 5.7 / 6.2 / 5.2 |
+| `primary` | `#912046` | 7.7 / 8.4 / 6.9 |
+| `primaryStrong` | `#912046` | white text on it 8.4 |
+| `primaryText` | `#912046` | 7.7 / 8.4 / 6.9 |
 | `textPrimary` | `#15151E` | 16.5 / 18.1 / 15.0 |
 | `textSecondary` | `#575768` | 6.4 / 7.1 / 5.9 |
 | `divider` | `#D9D9E1` | decorative |
@@ -139,7 +139,7 @@ Spacing: 4 dp grid (`xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 20 screen margin, `xx
 
 ## 3. Navigation
 
-Bottom navigation bar with **icons and labels**, background `surface`, selected item `primary` icon + `textPrimary` label with a red indicator pill, others `textSecondary`. Each tab keeps its own navigation stack (switching tabs keeps your place; Android back pops the current tab first).
+Bottom navigation bar with **icons and labels**, background `surface`, selected item with a red indicator pill (dark: solid pill, white icon; light: tinted pill, `primary` icon) + `textPrimary` label, others `textSecondary`. Each tab keeps its own navigation stack (switching tabs keeps your place; Android back pops the current tab first).
 
 | Tab | Icon | Purpose |
 |---|---|---|
@@ -292,7 +292,7 @@ Theme files: `lib/theme/app_colors.dart` (tokens above + team colours), `app_spa
 | "DNF" badges | **"DNS"** only (no finishing position) | DNF/DSQ drivers get a back-of-field position in the data and can't be told apart from finishers |
 | Optional light theme | **Built** (2027-01-01): Appearance setting Dark (default) / Light / Same as device | Added at the user's request; dark stays the default look |
 | Favourite / Contender / Outside chance | Favourite = top pick; Contender ≥ 10%; Outside chance < 10% | Brief gives no thresholds |
-| `primary` `#E63946` for everything red | Plus `primaryStrong` (fills with white text) and `primaryText` (red text) | `#E63946` fails 4.5:1 for white text and for small text on cards |
+| `primary` `#E63946` for everything red | `#912046` for everything red, with `primaryText` `#D64C7C` for text and links on dark | My choice (2027-01-02); `#912046` text is unreadable on dark cards |
 
 ---
 

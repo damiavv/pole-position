@@ -1,6 +1,6 @@
 // ThemeData built from design/DESIGN.md v2 (sections 2 and 3).
 // "Race-weekend broadcast" theme, dark (default) or light (AppColors.brightness): carbon-black or light-grey
-// background, dark or white cards, racing red,
+// background, dark or white cards, dark red,
 // Barlow Condensed for headings and numbers, Inter for body text.
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -67,9 +67,13 @@ ThemeData buildAppTheme() {
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppColors.surface,
       height: 72,
-      indicatorColor: AppColors.primary.withValues(alpha: 0.22),
+      // Dark theme: solid pill with a white icon, because the dark red icon would be hard to see.
+      indicatorColor: AppColors.isDark ? AppColors.primary : AppColors.primary.withValues(alpha: 0.22),
       iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(
-          size: 26, color: s.contains(WidgetState.selected) ? AppColors.primaryText : AppColors.textSecondary)),
+          size: 26,
+          color: !s.contains(WidgetState.selected)
+              ? AppColors.textSecondary
+              : (AppColors.isDark ? AppColors.onPrimary : AppColors.primaryText))),
       labelTextStyle: WidgetStateProperty.resolveWith((s) => GoogleFonts.inter(
           fontSize: 12,
           fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,

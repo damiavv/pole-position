@@ -15,9 +15,9 @@ class AppColors {
   static Color get background => _pick(0xFF121218, 0xFFF4F4F7); // app background (carbon black / light grey)
   static Color get surface => _pick(0xFF1E1E28, 0xFFFFFFFF); // cards, bottom navigation bar
   static Color get surfaceRaised => _pick(0xFF2A2A36, 0xFFE9E9EF); // selected card, bottom sheet, bar track, skeletons
-  static Color get primary => _pick(0xFFE63946, 0xFFE63946); // racing red: bars, selected tab, icons (not small text)
-  static Color get primaryStrong => _pick(0xFFDC3341, 0xFFD62839); // red fills with white text (white 4.6:1 / 5.0:1)
-  static Color get primaryText => _pick(0xFFFF5A66, 0xFFC1121F); // red text (4.7:1 or more on dark / 5.1:1 or more on light)
+  static Color get primary => _pick(0xFF912046, 0xFF912046); // dark red: bars, borders, selected tab, icons (not text on dark)
+  static Color get primaryStrong => _pick(0xFF912046, 0xFF912046); // red fills with white text (white 8.4:1)
+  static Color get primaryText => _pick(0xFFD64C7C, 0xFF912046); // red text and links (4.1:1 on dark cards / 7.7:1 or more on light)
   static const onPrimary = Color(0xFFFFFFFF);
   static Color get textPrimary => _pick(0xFFF5F5F7, 0xFF15151E);
   static Color get textSecondary => _pick(0xFFA0A0B0, 0xFF575768);
