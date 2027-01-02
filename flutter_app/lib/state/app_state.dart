@@ -5,6 +5,7 @@ import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/next_race.dart';
 import '../models/race.dart';
 import '../services/api_client.dart';
 import '../services/auth_service.dart';
@@ -27,6 +28,8 @@ class AppState extends ChangeNotifier {
   int? season;
   List<Race> races = [];
   int? round;
+  NextRace? nextRace; // null = no next race in the calendar
+  int dataVersion = 0; // goes up when refresh() finds new data; screens then load again
   bool loading = true;
   Object? error;
 
@@ -69,15 +72,59 @@ class AppState extends ChangeNotifier {
       themeMode = themeModeFromName(_prefs!.getString('theme_mode'));
       final level = _prefs!.getString('experience_level');
       experienceLevel = experienceLevels.containsKey(level) ? level : null;
+      final next = api.nextRace().then<NextRace?>((n) => n, onError: (_) => null); // the app works without it
       seasons = await api.seasons();
       final start = (defaultSeason != null && seasons.contains(defaultSeason)) ? defaultSeason! : seasons.last;
       await _loadSeason(start);
+      nextRace = await next;
+      _latestRaces = (await api.races(seasons.last)).length;
+      checkedAt = DateTime.now();
     } catch (e) {
       error = e;
     }
     loading = false;
     notifyListeners();
   }
+
+  int _latestRaces = 0; // races of the latest season when the data was loaded
+  DateTime? checkedAt; // last check for new data
+  static const _checkEvery = Duration(minutes: 5);
+
+  /// The app was opened again: new results or predictions may have been added since.
+  Future<void> refreshIfOld() async {
+    if (checkedAt == null || DateTime.now().difference(checkedAt!) >= _checkEvery) await refresh();
+  }
+
+  /// Asks the server for new races and a new prediction. Screens reload only when something changed.
+  Future<void> refresh() async {
+    if (loading || seasons.isEmpty) return;
+    try {
+      final next = await api.nextRace();
+      final newSeasons = await api.seasons(fresh: true);
+      final count = (await api.races(newSeasons.last, fresh: true)).length;
+      final changed =
+          next?.version != nextRace?.version || newSeasons.last != seasons.last || count != _latestRaces;
+      if (changed) {
+        api.clearCache();
+        // Stay on the chosen race, but move along when the latest race was selected.
+        final atLatest = season == seasons.last && (races.isEmpty || round == races.last.round);
+        final keep = round;
+        await _loadSeason(atLatest ? newSeasons.last : season!);
+        if (!atLatest) round = keep;
+        seasons = newSeasons;
+        _latestRaces = count;
+        nextRace = next;
+        dataVersion++;
+      }
+      checkedAt = DateTime.now();
+      notifyListeners(); // also updates the countdown
+    } catch (_) {
+      // No connection: keep showing what is already loaded; the next check tries again.
+    }
+  }
+
+  /// Season to open a driver page with: null (the driver's latest) while [s] has no race yet.
+  int? statsSeason(int s) => seasons.contains(s) ? s : null;
 
   Future<void> _loadSeason(int s) async {
     final list = await api.races(s);

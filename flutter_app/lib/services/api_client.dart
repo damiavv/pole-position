@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import '../config.dart';
 import '../models/fantasy.dart';
 import '../models/json.dart';
+import '../models/next_race.dart';
 import '../models/prediction.dart';
 import '../models/race.dart';
 import '../models/stats.dart';
@@ -28,17 +29,19 @@ class ApiClient {
   final String baseUrl;
   static const _timeout = Duration(seconds: 20);
 
-  // Historical data does not change while the app runs, so GET responses are
-  // cached in memory. Prediction history is never cached (it can change).
+  // Historical data rarely changes while the app runs, so GET responses are
+  // cached in memory until AppState.refresh finds new race data (clearCache).
+  // Prediction history and the next race are never cached (they can change).
   final Map<String, Object?> _cache = {};
+  void clearCache() => _cache.clear();
 
   Uri _uri(String path, [Map<String, String>? query]) =>
       Uri.parse('$baseUrl$path').replace(queryParameters: query);
 
-  Future<dynamic> _get(String path, {Map<String, String>? query, bool cache = true}) async {
+  Future<dynamic> _get(String path, {Map<String, String>? query, bool cache = true, bool fresh = false}) async {
     final uri = _uri(path, query);
     final key = uri.toString();
-    if (cache && _cache.containsKey(key)) return _cache[key];
+    if (cache && !fresh && _cache.containsKey(key)) return _cache[key];
     final data = await _send(() => _client.get(uri));
     if (cache) _cache[key] = data;
     return data;
@@ -69,13 +72,14 @@ class ApiClient {
   }
 
   // ---- Seasons and races ----
-  Future<List<int>> seasons() async {
-    final j = await _get('/seasons') as Json;
+  // [fresh] asks the server again instead of using the cached answer.
+  Future<List<int>> seasons({bool fresh = false}) async {
+    final j = await _get('/seasons', fresh: fresh) as Json;
     return (j['seasons'] as List).map((e) => asInt(e)!).toList();
   }
 
-  Future<List<Race>> races(int season) async {
-    final j = await _get('/seasons/$season/races') as Json;
+  Future<List<Race>> races(int season, {bool fresh = false}) async {
+    final j = await _get('/seasons/$season/races', fresh: fresh) as Json;
     return asList(j['races']).map((r) => Race.fromJson(season, r)).toList();
   }
 
@@ -152,6 +156,9 @@ class ApiClient {
         ));
     return QualifyingPrediction.fromJson(j as Json);
   }
+
+  /// The next race with its prediction; null when the calendar has none.
+  Future<NextRace?> nextRace() async => NextRace.fromJson(await _get('/upcoming', cache: false) as Json);
 
   Future<ModelInfo> modelInfo() async => ModelInfo.fromJson(await _get('/model/info') as Json);
 

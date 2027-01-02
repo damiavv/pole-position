@@ -1,8 +1,9 @@
 // Screen 1: Home — "This race weekend" (design/DESIGN.md v2, section 5.1).
-// Always shows the latest race of the latest season, whatever race is selected on the
-// other tabs. Links into the other screens select that race first (shared race picker).
+// Shows the next race with its prediction and the last result; without a next race in the
+// calendar, the latest race of the latest season. Not changed by the race selected on the other tabs. Links into the other screens select that race first (shared race picker).
 import 'package:flutter/material.dart';
 
+import '../../models/next_race.dart';
 import '../../models/prediction.dart';
 import '../../models/race.dart';
 import '../../models/stats.dart';
@@ -17,6 +18,7 @@ import '../../widgets/prediction_widgets.dart';
 import '../analytics/driver_details_screen.dart';
 import '../analytics/standings_screen.dart';
 import '../nav.dart';
+import '../predictions/next_race_screen.dart';
 import '../predictions/race_winner_screen.dart';
 import '../profile/profile_screen.dart';
 import '../races/race_detail_screen.dart';
@@ -29,9 +31,15 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final season = s.latestSeason;
+    final next = s.nextRace;
     return Scaffold(
       body: SafeArea(
-        child: ListView(
+        child: RefreshIndicator(
+          onRefresh: s.refresh, // pull down to look for new results
+          color: AppColors.primaryText,
+          backgroundColor: AppColors.surfaceRaised,
+          child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(Space.xl, Space.md, Space.xl, Space.xxl),
           children: [
             Row(children: [
@@ -51,11 +59,17 @@ class HomeScreen extends StatelessWidget {
                 if (races.isEmpty) return const EmptyView(message: 'No races in this season yet.');
                 final race = races.last; // races in the data are finished races
                 return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  _HeroRaceCard(race: race),
+                  if (next != null) ...[
+                    _HeroRaceCard(race: next.race, next: next),
+                    const Gap(Space.md),
+                    NextPredictionCard(next),
+                  ] else ...[
+                    _HeroRaceCard(race: race),
+                    const Gap(Space.md),
+                    _WhoWillWin(race: race),
+                  ],
                   const Gap(Space.md),
-                  _WhoWillWin(race: race),
-                  const Gap(Space.md),
-                  _WhoWon(race: race),
+                  _WhoWon(race: race, lastRace: next != null),
                   if (s.favouriteDriver != null) ...[
                     const Gap(Space.md),
                     _YourDriver(code: s.favouriteDriver!, season: season),
@@ -68,6 +82,7 @@ class HomeScreen extends StatelessWidget {
               },
             ),
           ],
+          ),
         ),
       ),
     );
@@ -105,17 +120,18 @@ class _ProfileButton extends StatelessWidget {
 // ---------- Hero race card with the weekend timeline ----------
 
 class _HeroRaceCard extends StatelessWidget {
-  const _HeroRaceCard({required this.race});
+  const _HeroRaceCard({required this.race, this.next});
   final Race race;
+  final NextRace? next; // null = [race] is finished
   @override
   Widget build(BuildContext context) => BlushCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Expanded(
-              child: Text('THIS RACE WEEKEND',
+              child: Text(next != null ? 'NEXT RACE' : 'THIS RACE WEEKEND',
                   style: TextStyle(color: AppColors.textSecondary, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
             ),
-            const InfoBadge('FINISHED'),
+            if (next != null) CountdownBadge(next!) else const InfoBadge('FINISHED'),
           ]),
           const Gap(Space.md),
           Row(children: [
@@ -138,7 +154,8 @@ class _HeroRaceCard extends StatelessWidget {
             ),
           ]),
           const Gap(Space.lg),
-          const WeekendTimeline(stagesDone: 3),
+          WeekendTimeline(stagesDone: next?.stagesDone(DateTime.now()) ?? 3),
+          if (next != null) ...[const Gap(Space.md), StartTimeText(next!)],
         ]),
       );
 }
@@ -242,8 +259,9 @@ class _WhoWillWin extends StatelessWidget {
 // ---------- "Who won?" ----------
 
 class _WhoWon extends StatelessWidget {
-  const _WhoWon({required this.race});
+  const _WhoWon({required this.race, this.lastRace = false});
   final Race race;
+  final bool lastRace; // true = the card above is about the next race, so name this one
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
@@ -255,7 +273,10 @@ class _WhoWon extends StatelessWidget {
           ..sort((a, b) => a.position!.compareTo(b.position!));
         return BlushCard(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            CardHeader('Who won?', action: 'Full result', onAction: () => _openFor(context, race, const RaceDetailScreen())),
+            CardHeader(lastRace ? 'Last race' : 'Who won?', action: 'Full result', onAction: () => _openFor(context, race, const RaceDetailScreen())),
+            if (lastRace)
+              Text('${race.event} · Round ${race.round} · ${race.season}',
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
             if (podium.isEmpty)
               Text('No result yet.', style: TextStyle(color: AppColors.textSecondary))
             else

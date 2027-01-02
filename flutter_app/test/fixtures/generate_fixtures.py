@@ -35,6 +35,7 @@ PATHS = [
     "/predict/qualifying/2025/24",
     "/standings/drivers/2026",
     "/standings/teams/2026",
+    "/upcoming",  # {"race": null}: no next race in the calendar
 ]
 
 
@@ -84,4 +85,28 @@ with TestClient(main.app) as client:
         assert r.status_code == 200, (path, r.status_code)
         (OUT / name).write_text(json.dumps(r.json(), ensure_ascii=False, indent=1), encoding="utf-8")
     print("saved fantasy fixtures")
+
+    # The next race (GET /upcoming): round 23 without its result, before and after qualifying.
+    # Last step, because it changes the (temporary) database.
+    from datetime import datetime, timezone
+    event = "Abu Dhabi Grand Prix"
+    with main.SessionLocal() as s:
+        s.execute(main.RaceSchedule.__table__.delete())
+        s.add(main.RaceSchedule(season=2026, round=23, event=event, start_time=datetime(2026, 12, 6, 13, tzinfo=timezone.utc)))
+        s.execute(main.RaceResult.__table__.delete().where(main.RaceResult.season == 2026, main.RaceResult.round == 23))
+        s.commit()
+    main.refresh_data(force=True)
+    entries = [{k: d[k] for k in ("driver", "driver_name", "team", "qualifying_position")}
+               for d in json.loads((OUT / "predict_2026_23.json").read_text(encoding="utf-8"))["drivers"]]
+    for name in ("upcoming_before.json", "upcoming_after.json"):
+        if name == "upcoming_after.json":
+            assert client.post("/predict/upcoming", json={"season": 2026, "round": 23, "event": event, "entries": entries}).status_code == 200
+        else:
+            with main.SessionLocal() as s:
+                old = s.scalars(main.select(main.Prediction).where(main.Prediction.season == 2026, main.Prediction.round == 23)).all()
+                for p in old:
+                    s.delete(p)
+                s.commit()
+        (OUT / name).write_text(json.dumps(client.get("/upcoming").json(), ensure_ascii=False, indent=1), encoding="utf-8")
+        print("saved", name)
 

@@ -21,6 +21,7 @@ import '../analytics/driver_details_screen.dart';
 import '../nav.dart';
 import 'history_screen.dart';
 import 'insights_screen.dart';
+import 'next_race_screen.dart';
 import 'podium_screen.dart';
 import 'qualifying_screen.dart';
 import 'race_winner_screen.dart';
@@ -33,10 +34,22 @@ class PredictionHub extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final race = s.race;
+    final next = s.nextRace;
     return PageScaffold(
       title: 'Predictions',
       trailing: SeasonPill(value: s.season, seasons: s.seasons, onChanged: s.setSeason),
       children: [
+        // The next race first; the carousel below holds the races that already have a result.
+        if (next != null) ...[
+          const _StageLabel('NEXT RACE'),
+          const Gap(Space.sm),
+          RaceHeader(race: next.race, badge: CountdownBadge(next)),
+          const Gap(Space.sm),
+          StartTimeText(next),
+          const Gap(Space.md),
+          NextPredictionCard(next),
+          const SectionHeading('Past races'),
+        ],
         const RaceCarousel(),
         const Gap(Space.md),
         if (race != null) ...[

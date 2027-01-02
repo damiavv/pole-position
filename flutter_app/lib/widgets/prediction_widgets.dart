@@ -187,8 +187,11 @@ class _PodiumBlock extends StatelessWidget {
               borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
             ),
             child: Column(children: [
-              Text(pct(driver.podiumChance),
-                  style: headingFont(color: AppColors.onPrimary, fontWeight: FontWeight.w700, fontSize: compact ? 18 : 26)),
+              FittedBox(
+                fit: BoxFit.scaleDown, // stays on one line with large system text
+                child: Text(pct(driver.podiumChance),
+                    style: headingFont(color: AppColors.onPrimary, fontWeight: FontWeight.w700, fontSize: compact ? 18 : 26)),
+              ),
               if (!compact)
                 const Text('podium\nchance',
                     textAlign: TextAlign.center,

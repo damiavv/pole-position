@@ -12,14 +12,7 @@ import '../../widgets/avatars.dart';
 import '../../widgets/broadcast.dart';
 import '../../widgets/common.dart';
 
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/// Local date and time, e.g. "6 Dec 2026, 17:00".
-String localTime(DateTime t) {
-  final l = t.toLocal();
-  String two(int v) => v.toString().padLeft(2, '0');
-  return '${l.day} ${_months[l.month - 1]} ${l.year}, ${two(l.hour)}:${two(l.minute)}';
-}
 
 class FantasyRaceScreen extends StatelessWidget {
   const FantasyRaceScreen({super.key, required this.season, required this.round});

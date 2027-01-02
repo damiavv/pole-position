@@ -2,6 +2,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../state/app_state.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
@@ -345,6 +346,17 @@ class FutureView<T> extends StatefulWidget {
 class _FutureViewState<T> extends State<FutureView<T>> {
   late Future<T> _future = widget.load();
 
+  int? _version;
+
+  /// Loads again when the app found new race data (AppState.refresh).
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final v = context.dependOnInheritedWidgetOfExactType<AppScope>()?.notifier?.dataVersion;
+    if (_version != null && v != _version) _future = widget.load();
+    _version = v;
+  }
+
   @override
   void didUpdateWidget(covariant FutureView<T> old) {
     super.didUpdateWidget(old);
@@ -409,6 +421,15 @@ class PageScaffold extends StatelessWidget {
       bottomNavigationBar: bottom,
     );
   }
+}
+
+const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/// Local date and time, e.g. "6 Dec 2026, 17:00".
+String localTime(DateTime t) {
+  final l = t.toLocal();
+  String two(int v) => v.toString().padLeft(2, '0');
+  return '${l.day} ${_months[l.month - 1]} ${l.year}, ${two(l.hour)}:${two(l.minute)}';
 }
 
 String pct(double v) {

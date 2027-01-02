@@ -60,6 +60,11 @@ class _PolePositionAppState extends State<PolePositionApp> with WidgetsBindingOb
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _state.refreshIfOld(); // new results while the app was in the background
+  }
+
+  @override
   void didChangePlatformBrightness() => _applyTheme(); // phone switched dark/light ("Same as device")
 
   /// Switches the colour tokens when the Appearance setting (or the phone's theme) changes, then rebuilds

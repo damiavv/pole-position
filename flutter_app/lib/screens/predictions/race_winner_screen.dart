@@ -35,7 +35,7 @@ class WinnerRanking extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       BlushCard(
         radius: Radii.large,
-        onTap: () => push(context, DriverDetailsScreen(code: top.driver, season: p.season)),
+        onTap: () => push(context, DriverDetailsScreen(code: top.driver, season: s.statsSeason(p.season))),
         child: Row(children: [
           DriverAvatar(code: top.driver, team: top.team, size: 64, highlight: top.driver == s.favouriteDriver),
           const Gap(Space.lg),
@@ -71,7 +71,7 @@ class WinnerRanking extends StatelessWidget {
               maxValue: top.winnerChance,
               highlight: d.driver == s.favouriteDriver,
               tag: chanceLabel(d.rank, d.winnerChance),
-              onTap: () => push(context, DriverDetailsScreen(code: d.driver, season: p.season)),
+              onTap: () => push(context, DriverDetailsScreen(code: d.driver, season: s.statsSeason(p.season))),
             ),
         ]),
       ),
@@ -89,6 +89,6 @@ class WinnerRanking extends StatelessWidget {
     final g = d.gridPosition;
     final q = d.qualifyingPosition;
     final grid = g == null ? null : (g == 0 ? 'Starts from the pit lane' : 'Starts P$g');
-    return [?grid, if (q != null) 'qualified P$q'].join(' · ');
+    return [?grid, if (q != null) '${grid == null ? 'Q' : 'q'}ualified P$q'].join(' · ');
   }
 }

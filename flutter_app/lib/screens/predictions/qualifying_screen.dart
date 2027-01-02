@@ -95,7 +95,7 @@ class PoleRanking extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       BlushCard(
         radius: Radii.large,
-        onTap: () => push(context, DriverDetailsScreen(code: top.driver, season: p.season)),
+        onTap: () => push(context, DriverDetailsScreen(code: top.driver, season: s.statsSeason(p.season))),
         child: Row(children: [
           DriverAvatar(code: top.driver, team: top.team, size: 64, highlight: top.driver == s.favouriteDriver),
           const Gap(Space.lg),
@@ -138,7 +138,7 @@ class PoleRanking extends StatelessWidget {
               maxValue: top.poleChance,
               caption: _qualified(d),
               highlight: d.driver == s.favouriteDriver,
-              onTap: () => push(context, DriverDetailsScreen(code: d.driver, season: p.season)),
+              onTap: () => push(context, DriverDetailsScreen(code: d.driver, season: s.statsSeason(p.season))),
             ),
         ]),
       ),
@@ -170,7 +170,7 @@ class Top10Ranking extends StatelessWidget {
           value: d.top10Chance,
           caption: _qualified(d),
           highlight: d.driver == s.favouriteDriver,
-          onTap: () => push(context, DriverDetailsScreen(code: d.driver, season: p.season)),
+          onTap: () => push(context, DriverDetailsScreen(code: d.driver, season: s.statsSeason(p.season))),
         );
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
