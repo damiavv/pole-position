@@ -141,7 +141,7 @@ void main() {
 
   testWidgets('bottom navigation and Android back button', (tester) async {
     await startApp(tester);
-    await tester.tap(find.text('Drivers & Teams'));
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Drivers')));
     await tester.pumpAndSettle();
     expect(find.text('DRIVERS & TEAMS'), findsOneWidget);
 

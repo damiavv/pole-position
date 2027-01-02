@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'widget_test.dart' show startApp, tapText;
 
 Future<void> openTab(WidgetTester tester) async {
-  await tester.tap(find.text('Drivers & Teams'));
+  await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Drivers')));
   await tester.pumpAndSettle();
 }
 

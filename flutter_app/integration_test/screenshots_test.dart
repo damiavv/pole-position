@@ -127,12 +127,12 @@ void main() {
     await shot(tester, '06_qualifying_pole');
     await back(tester);
 
-    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Drivers');
     await shot(tester, '07_drivers_teams');
     await tester.tap(find.text('Teams'));
     await settle(tester);
     await shot(tester, '07b_teams_list');
-    await tester.tap(find.text('Drivers'));
+    await tester.tap(find.descendant(of: find.byType(PageScaffold), matching: find.text('Drivers')).hitTestable().first);
     await settle(tester);
     await open(tester, const StandingsScreen());
     await shot(tester, '08_standings');
@@ -236,7 +236,7 @@ void main() {
     await open(tester, const PodiumScreen());
     await shot(tester, 'L08_podium');
     await back(tester);
-    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Drivers');
     await shot(tester, 'L09_drivers_teams');
     await open(tester, const DriverDetailsScreen(code: 'ANT'));
     await scrollDown(tester, 420);

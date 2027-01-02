@@ -96,7 +96,7 @@ void main() {
     final details = await server.driver(leader.driver!, season: season);
 
     await startApp(tester);
-    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Drivers');
     await tapText(tester, 'Full standings');
     expect(find.text(leader.driverName!.toUpperCase()), findsOneWidget);
     expect(find.text('${pts(leader.points)} pts'), findsWidgets);

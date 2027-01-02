@@ -127,7 +127,7 @@ void main() {
     await startApp(tester);
     await openTab(tester, 'Predict');
     await tapText(tester, 'All drivers');
-    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Drivers');
     await openTab(tester, 'Predict');
     expect(find.text('MOST LIKELY WINNER'), findsOneWidget); // page kept when switching tabs
     await back(tester);
@@ -160,7 +160,7 @@ void main() {
     final d = await server.driverStandings(2026);
     final t = await server.teamStandings(2026);
     await startApp(tester);
-    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Drivers');
     await tapText(tester, 'Full standings');
     expect(find.text(d.rows.first.driverName!.toUpperCase()), findsOneWidget);
     expect(find.text('${pts(d.rows.first.points)} pts'), findsWidgets);
@@ -174,7 +174,7 @@ void main() {
   testWidgets('FT07 standings after an earlier round', (tester) async {
     final after1 = await server.driverStandings(2026, afterRound: 1);
     await startApp(tester);
-    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Drivers');
     await tapText(tester, 'Full standings');
     await tester.drag(find.byType(Slider), const Offset(-2000, 0));
     await settle(tester);
@@ -188,7 +188,7 @@ void main() {
   testWidgets('FT08 driver page shows season statistics and charts', (tester) async {
     final leader = (await server.driverStandings(2026)).rows.first;
     await startApp(tester);
-    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Drivers');
     await tapText(tester, leader.driverName!.toUpperCase());
     expect(find.text('P1 in the 2026 championship'), findsOneWidget);
     await scrollTo(tester, find.text('Show details'));
@@ -202,7 +202,7 @@ void main() {
     final ver = await server.driver('VER', season: 2023);
     final pos = ver.seasons.firstWhere((x) => x.season == 2023).championshipPosition;
     await startApp(tester);
-    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Drivers');
     await tapText(tester, 'MAX VERSTAPPEN');
     await chooseSeason(tester, 2023);
     expect(find.text('P$pos in the 2023 championship'), findsOneWidget);
@@ -211,7 +211,7 @@ void main() {
   testWidgets('FT10 team page shows statistics and earlier team names', (tester) async {
     final audi = await server.team('Audi');
     await startApp(tester);
-    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Drivers');
     await tester.tap(find.text('Teams'));
     await settle(tester);
     await tapText(tester, 'AUDI');
@@ -232,7 +232,7 @@ void main() {
     final ab = await server.compare(2026, [a, b]);
     final ac = await server.compare(2026, [a, c.driver!]);
     await startApp(tester);
-    await openTab(tester, 'Drivers & Teams');
+    await openTab(tester, 'Drivers');
     await tapText(tester, 'Compare drivers');
     expect(find.text('$a  ${ab.headToHead[a]} – ${ab.headToHead[b]}  $b'), findsOneWidget);
     await tester.tap(find.byTooltip('Choose driver').last);
@@ -395,7 +395,7 @@ void main() {
     await startApp(tester, fresh: false); // restart, settings kept
     await openProfile(tester);
     expect(find.text('Max Verstappen'), findsOneWidget);
-    await openTab(tester, 'Drivers & Teams'); // favourite pinned at the top and highlighted
+    await openTab(tester, 'Drivers'); // favourite pinned at the top and highlighted
     expect(find.text('YOUR DRIVER'), findsOneWidget);
     final highlighted = find.byWidgetPredicate((w) => w is DriverAvatar && w.highlight && w.code == 'VER');
     expect(highlighted, findsWidgets);

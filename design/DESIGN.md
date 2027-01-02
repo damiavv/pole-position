@@ -145,7 +145,7 @@ Bottom navigation bar with **icons and labels**, background `surface`, selected 
 |---|---|---|
 | **Home** | `home_rounded` | This race weekend at a glance |
 | **Races** | `flag_rounded` | Calendar, race results, qualifying, race analysis |
-| **Drivers & Teams** | `groups_rounded` | Driver and team stats, standings, comparison |
+| **Drivers** (page title "Drivers & Teams") | `groups_rounded` | Driver and team stats, standings, comparison |
 | **Predict** | `insights_rounded` | Qualifying and race predictions, insights, history, what-if |
 | **Fantasy** | `stars_rounded` | Fantasy Mode (built in Feature 2; the brief allows it as a 5th tab) |
 

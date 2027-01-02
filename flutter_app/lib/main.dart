@@ -178,7 +178,7 @@ class _AppShellState extends State<AppShell> {
           destinations: const [
             NavigationDestination(icon: Icon(Icons.home_rounded), label: 'Home'),
             NavigationDestination(icon: Icon(Icons.flag_rounded), label: 'Races'),
-            NavigationDestination(icon: Icon(Icons.groups_rounded), label: 'Drivers & Teams'),
+            NavigationDestination(icon: Icon(Icons.groups_rounded), label: 'Drivers'),
             NavigationDestination(icon: Icon(Icons.insights_rounded), label: 'Predict'),
             NavigationDestination(icon: Icon(Icons.stars_rounded), label: 'Fantasy'),
           ],
