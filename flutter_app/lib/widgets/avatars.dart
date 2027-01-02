@@ -113,7 +113,7 @@ class TeamBadge extends StatelessWidget {
           : Container(
               width: size,
               height: size,
-              padding: EdgeInsets.all(size * 0.12),
+              padding: EdgeInsets.all(size * 0.08),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(size * 0.28),
