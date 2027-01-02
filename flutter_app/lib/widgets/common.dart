@@ -8,7 +8,7 @@ import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import 'broadcast.dart';
 
-/// "POLE" in red + "POSITION" in white, with a small red bar (timing-graphic style).
+/// "POLE" in red + "POSITION" in white.
 class PoleLogo extends StatelessWidget {
   const PoleLogo({super.key, this.size = 30});
   final double size;
@@ -19,12 +19,6 @@ class PoleLogo extends StatelessWidget {
       label: 'Pole Position',
       excludeSemantics: true,
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Container(
-          width: 6,
-          height: size * 0.9,
-          decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(2)),
-        ),
-        const Gap(Space.sm),
         // Shrinks instead of overflowing on narrow screens or with large text.
         Flexible(
           child: FittedBox(
