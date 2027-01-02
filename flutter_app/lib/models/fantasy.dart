@@ -10,6 +10,7 @@ class FantasyRules {
     required this.minPrice,
     required this.maxPrice,
     required this.finishPoints,
+    this.teamRule = '',
     required this.priceRule,
     required this.scoringRule,
     required this.lockRule,
@@ -21,6 +22,7 @@ class FantasyRules {
   final double minPrice;
   final double maxPrice;
   final Map<int, int> finishPoints; // finishing position -> points
+  final String teamRule; // one team through the season, free changes
   final String priceRule;
   final String scoringRule;
   final String lockRule;
@@ -33,6 +35,7 @@ class FantasyRules {
     minPrice: asDouble0(j['min_price']),
     maxPrice: asDouble0(j['max_price']),
     finishPoints: (j['finish_points'] as Json).map((k, v) => MapEntry(int.parse(k), asInt(v)!)),
+    teamRule: j['team_rule'] as String? ?? '',
     priceRule: j['price_rule'] as String,
     scoringRule: j['scoring_rule'] as String,
     lockRule: j['lock_rule'] as String,
@@ -149,6 +152,46 @@ class FantasyTeam {
         );
 }
 
+/// The team a race starts with: the picks of the closest earlier saved race. Nothing is saved yet,
+/// and it can be over the budget because prices change from race to race.
+class CarriedTeam {
+  const CarriedTeam({
+    required this.fromRound,
+    required this.drivers,
+    required this.constructor,
+    required this.notRacing,
+  });
+  final int fromRound;
+  final List<String> drivers; // without drivers who are not in this race
+  final String? constructor;
+  final List<String> notRacing;
+
+  static CarriedTeam? fromJson(Json? j) => j == null
+      ? null
+      : CarriedTeam(
+          fromRound: asInt(j['from_round'])!,
+          drivers: (j['drivers'] as List).cast<String>(),
+          constructor: j['constructor'] as String?,
+          notRacing: (j['not_racing'] as List? ?? const []).cast<String>(),
+        );
+}
+
+/// The user's latest saved team in a season (shown on the Fantasy tab).
+class CurrentTeam {
+  const CurrentTeam({required this.round, required this.drivers, required this.constructor});
+  final int round;
+  final List<String> drivers;
+  final String constructor;
+
+  static CurrentTeam? fromJson(Json? j) => j == null
+      ? null
+      : CurrentTeam(
+          round: asInt(j['round'])!,
+          drivers: (j['drivers'] as List).cast<String>(),
+          constructor: j['constructor'] as String,
+        );
+}
+
 class DriverScore {
   const DriverScore({
     required this.driver,
@@ -219,6 +262,7 @@ class FantasyRace {
     this.suggested,
     this.startTime,
     this.team,
+    this.carried,
     this.result,
   });
   final int season;
@@ -234,6 +278,7 @@ class FantasyRace {
   final SuggestedTeam? suggested;
   final DateTime? startTime;
   final FantasyTeam? team;
+  final CarriedTeam? carried; // starting team from an earlier race (only while there is no saved team)
   final FantasyResult? result;
 
   bool get isReplay => mode == 'replay';
@@ -267,6 +312,7 @@ class FantasyRace {
     suggested: SuggestedTeam.fromJson(j['suggested_team'] as Json?),
     startTime: j['start_time'] == null ? null : DateTime.parse(j['start_time'] as String),
     team: FantasyTeam.fromJson(j['team'] as Json?),
+    carried: CarriedTeam.fromJson(j['carried_team'] as Json?),
     result: FantasyResult.fromJson(j['result'] as Json?),
   );
 }
@@ -307,12 +353,16 @@ class FantasySeason {
     required this.racesScored,
     required this.totalPoints,
     required this.suggestedTotalPoints,
+    this.currentTeam,
+    this.nextRound,
   });
   final int season;
   final List<FantasySeasonRace> races;
   final int racesScored;
   final int totalPoints;
   final int suggestedTotalPoints;
+  final CurrentTeam? currentTeam; // null = no team saved yet
+  final int? nextRound; // next race to play (null = none open)
 
   factory FantasySeason.fromJson(Json j) {
     final s = j['summary'] as Json;
@@ -322,6 +372,8 @@ class FantasySeason {
       racesScored: asInt(s['races_scored']) ?? 0,
       totalPoints: asInt(s['total_points']) ?? 0,
       suggestedTotalPoints: asInt(s['suggested_total_points']) ?? 0,
+      currentTeam: CurrentTeam.fromJson(j['current_team'] as Json?),
+      nextRound: asInt(j['next_round']),
     );
   }
 }

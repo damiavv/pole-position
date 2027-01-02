@@ -15,6 +15,7 @@
   "9": 2,
   "10": 1
  },
+ "team_rule": "You keep one team through the season. Each race starts with the team from your last saved race before it, and you can change as many picks as you like for free before saving. Prices change from race to race, so sometimes you have to swap someone to get back under the budget.",
  "price_rule": "Prices are fixed for each race and based on championship points before that race: $5M for no points, up to $30M for the leader (rounded to $0.5M). Before the first race of a season, last season's points are used.",
  "scoring_rule": "After the race each driver scores points for the finishing position (25, 18, 15, 12, 10, 8, 6, 4, 2, 1 for P1 to P10) plus 1 point for every place gained from the starting grid. Lost places cost nothing. A driver who does not start scores 0. Your constructor scores the total of both of its drivers.",
  "lock_rule": "Picks lock when the race starts. Replay races (races that already happened) lock as soon as you save your team; their results stay hidden until then.",

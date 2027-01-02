@@ -17,6 +17,11 @@ RULES = {
     "min_price": MIN_PRICE,
     "max_price": MAX_PRICE,
     "finish_points": FINISH_POINTS,
+    "team_rule": (
+        "You keep one team through the season. Each race starts with the team from your last saved race before it, "
+        "and you can change as many picks as you like for free before saving. Prices change from race to race, so "
+        "sometimes you have to swap someone to get back under the budget."
+    ),
     "price_rule": (
         f"Prices are fixed for each race and based on championship points before that race: "
         f"${MIN_PRICE:g}M for no points, up to ${MAX_PRICE:g}M for the leader (rounded to $0.5M). "

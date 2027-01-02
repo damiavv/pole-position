@@ -10,9 +10,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fake_backend.dart';
 import 'widget_test.dart' show usePhoneScreen;
 
-Future<FakeBackend> startApp(WidgetTester tester, {AuthService? auth}) async {
+Future<FakeBackend> startApp(WidgetTester tester, {AuthService? auth, FakeBackend? fake}) async {
   usePhoneScreen(tester);
-  final backend = FakeBackend();
+  final backend = fake ?? FakeBackend();
   await tester.pumpWidget(PolePositionApp(api: backend.api, auth: auth));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Fantasy'));
@@ -68,7 +68,8 @@ void main() {
     expect(find.text('SEASON TOTAL'), findsOneWidget);
     expect(find.text('67 pts'), findsWidgets); // fixture user: one scored race
     expect(find.textContaining('suggested teams: 67 pts'), findsOneWidget);
-    expect(find.text('Abu Dhabi Grand Prix'), findsOneWidget);
+    await scrollTo(tester, find.text('ABU DHABI GP'));
+    expect(find.text('ABU DHABI GP'), findsOneWidget);
     expect(backend.authHeaders, everyElement('Bearer dev:tester'));
 
     await tapVisible(tester, find.text('Sign out'));
@@ -77,7 +78,7 @@ void main() {
 
   testWidgets('suggested team, save and lock a replay race, then see the score', (tester) async {
     await startApp(tester, auth: DevAuthService('tester', true));
-    await tapVisible(tester, find.text('Abu Dhabi Grand Prix'));
+    await tapVisible(tester, find.text('ABU DHABI GP'));
     expect(find.textContaining('Replay: this race already happened'), findsOneWidget);
     expect(find.text('Drivers 0/5 · Constructor 0/1 · Predicted 0 pts'), findsOneWidget);
     await scrollTo(tester, find.textContaining('Qualified P2, good recent form, won the last race.'));
@@ -103,7 +104,7 @@ void main() {
 
   testWidgets('team rules in the picker: budget and at most 5 drivers', (tester) async {
     await startApp(tester, auth: DevAuthService('tester', true));
-    await tapVisible(tester, find.text('Abu Dhabi Grand Prix'));
+    await tapVisible(tester, find.text('ABU DHABI GP'));
     // The five most likely drivers plus Mercedes cost more than the budget
     for (final name in ['ANDREA KIMI ANTONELLI', 'GEORGE RUSSELL', 'MAX VERSTAPPEN', 'ISACK HADJAR', 'OSCAR PIASTRI']) {
       await tapVisible(tester, find.text(name));
@@ -118,9 +119,74 @@ void main() {
     expect(find.text('You already have 5 drivers. Remove one first.'), findsOneWidget);
   });
 
+  // One team through the season: this user saved a round 22 team, round 23 is still open.
+  const carried = {
+    '/fantasy/2026': 'fantasy_2026_carried.json',
+    '/fantasy/2026/23': 'fantasy_2026_23_carried.json',
+    '/results/2026/22': 'results_2026_23.json', // only used for the team colours
+  };
+
+  testWidgets('the team of the last race is filled in at the next race and can be changed freely', (tester) async {
+    await startApp(tester, auth: DevAuthService('tester', true), fake: FakeBackend(fixtures: carried));
+    expect(find.text('YOUR TEAM'), findsOneWidget);
+    expect(find.textContaining('Last saved for round 22'), findsOneWidget);
+    await tapVisible(tester, find.text('Next race · ABU DHABI GP'));
+
+    expect(find.text('YOUR TEAM FROM ROUND 22'), findsOneWidget);
+    expect(find.textContaining('Drivers 5/5 · Constructor 1/1'), findsOneWidget); // nothing to rebuild
+    expect(find.text('\$97.5M of \$100M'), findsOneWidget); // with round 23 prices
+    expect(find.textContaining('CHANGE'), findsNothing);
+    FilledButton save() => tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save and lock team'));
+    expect(save().onPressed, isNotNull); // can be kept as it is
+
+    await tapVisible(tester, find.text('Suggested team')); // BOR, HAD, HUL, PIA are new
+    await tester.drag(pageList, const Offset(0, 3000));
+    await tester.pumpAndSettle();
+    expect(find.text('4 CHANGES'), findsOneWidget);
+    await tapVisible(tester, find.text('Back to my round 22 team'));
+    expect(find.text('4 CHANGES'), findsNothing);
+    expect(find.text('\$97.5M of \$100M'), findsOneWidget);
+  });
+
+  testWidgets('a carried-over team that is too expensive or misses a driver must be fixed before saving', (tester) async {
+    await startApp(
+      tester,
+      auth: DevAuthService('tester', true),
+      fake: FakeBackend(
+        fixtures: carried,
+        change: (path, json) {
+          if (path != '/fantasy/2026/23') return;
+          json['carried_team']['drivers'] = ['ANT', 'RUS', 'VER', 'NOR'];
+          json['carried_team']['not_racing'] = ['XYZ'];
+        },
+      ),
+    );
+    await tapVisible(tester, find.text('Next race · ABU DHABI GP'));
+    expect(find.text('Not in this race: XYZ. Pick a replacement.'), findsOneWidget);
+    expect(find.textContaining('over budget. Prices change every race'), findsOneWidget);
+    expect(find.text('Pick 1 more driver'), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Save and lock team')).onPressed, isNull);
+  });
+
+  testWidgets('a new player is asked to build a team for the first race', (tester) async {
+    await startApp(
+      tester,
+      auth: DevAuthService('tester', true),
+      fake: FakeBackend(
+        change: (path, json) {
+          if (path == '/fantasy/2026') json['current_team'] = null;
+        },
+      ),
+    );
+    expect(find.textContaining('Build your team · '), findsOneWidget);
+    expect(find.textContaining('keep it through the season'), findsOneWidget);
+  });
+
   testWidgets('how it works explains prices, scoring and locking', (tester) async {
     await startApp(tester);
     await tapVisible(tester, find.text('HOW IT WORKS'));
+    expect(find.textContaining('You keep one team through the season'), findsOneWidget);
+    await scrollTo(tester, find.text('PRICES'));
     expect(find.text('PRICES'), findsOneWidget);
     await scrollTo(tester, find.text('P1: 25'));
     expect(find.text('P1: 25'), findsOneWidget);

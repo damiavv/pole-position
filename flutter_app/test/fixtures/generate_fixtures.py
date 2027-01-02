@@ -73,5 +73,15 @@ with TestClient(main.app) as client:
         r = client.get(path, headers=auth)
         assert r.status_code == 200, (path, r.status_code)
         (OUT / file_name(path)).write_text(json.dumps(r.json(), ensure_ascii=False, indent=1), encoding="utf-8")
+    # Another user with a saved round 22 team: round 23 starts with that team (carried over)
+    auth = {"Authorization": "Bearer dev:fixture_carry"}
+    sugg = client.get("/fantasy/2026/22", headers=auth).json()["suggested_team"]
+    saved = client.put("/fantasy/2026/22/team", headers=auth,
+                       json={"drivers": sugg["drivers"], "constructor": sugg["constructor"]})
+    assert saved.status_code == 200
+    for path, name in [("/fantasy/2026/23", "fantasy_2026_23_carried.json"), ("/fantasy/2026", "fantasy_2026_carried.json")]:
+        r = client.get(path, headers=auth)
+        assert r.status_code == 200, (path, r.status_code)
+        (OUT / name).write_text(json.dumps(r.json(), ensure_ascii=False, indent=1), encoding="utf-8")
     print("saved fantasy fixtures")
 

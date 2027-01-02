@@ -1116,6 +1116,36 @@ def team_status(team, market_open):
     return "locked" if team_locked(team) else "saved"
 
 
+def latest_team(session, user_id, season, before_round=None):
+    """The user's saved team with the highest round of a season (only rounds before before_round, if given)."""
+    q = (select(FantasyTeam).options(selectinload(FantasyTeam.picks))
+         .where(FantasyTeam.user_id == user_id, FantasyTeam.season == season))
+    if before_round is not None:
+        q = q.where(FantasyTeam.round < before_round)
+    return session.execute(q.order_by(FantasyTeam.round.desc()).limit(1)).scalar_one_or_none()
+
+
+def carried_team(session, user_id, market):
+    """The team to start a race with: the picks of the closest earlier saved race (None if there is none).
+    Only a starting point: nothing is saved, and it can be over the budget because prices change every race."""
+    team = latest_team(session, user_id, market["season"], before_round=market["round"])
+    if team is None:
+        return None
+    price = {d["driver"]: d["price"] for d in market["drivers"]}
+    cons_price = {c["team"]: c["price"] for c in market["constructors"]}
+    saved = [p.code for p in team.picks if p.kind == "driver"]
+    constructor = next(p.code for p in team.picks if p.kind == "constructor")
+    drivers = [d for d in saved if d in price]
+    cost = sum(price[d] for d in drivers) + cons_price.get(constructor, 0)
+    return {
+        "from_round": team.round,
+        "drivers": drivers,
+        "constructor": constructor if constructor in cons_price else None,
+        "not_racing": [d for d in saved if d not in price],  # e.g. replaced during the season
+        "cost": round(cost, 1),
+    }
+
+
 def race_view(session, user, season, round_number):
     """Everything the Fantasy race screen needs. Results only after the team is locked."""
     market = market_for(season, round_number)
@@ -1125,8 +1155,10 @@ def race_view(session, user, season, round_number):
     if team is not None:
         ensure_score(session, team)
     view = dict(market, start_time=utc_iso(start) if start else None, open=market_open,
-                status=team_status(team, market_open), team=None, result=None)
+                status=team_status(team, market_open), team=None, result=None, carried_team=None)
     if team is None:
+        if market_open:
+            view["carried_team"] = carried_team(session, user["id"], market)
         return view
     price = {d["driver"]: d for d in market["drivers"]}
     drivers = [p.code for p in team.picks if p.kind == "driver"]
@@ -1198,9 +1230,22 @@ def fantasy_season(season: int, user: dict = Depends(current_user)):
             out.append(dict(r, status=team_status(team, market_open),
                             points=score.total_points if score else None,
                             suggested_points=score.suggested_points if score else None))
+        current = latest_team(session, user["id"], season)
+        current_team = None
+        if current is not None:
+            current_team = {
+                "round": current.round,
+                "drivers": [p.code for p in current.picks if p.kind == "driver"],
+                "constructor": next(p.code for p in current.picks if p.kind == "constructor"),
+            }
+    # Next race to play: the first open one after the latest saved team, otherwise the first open one
+    open_rounds = [r["round"] for r in out if r["status"] == "open"]
+    after = [r for r in open_rounds if current_team and r > current_team["round"]]
     return {
         "season": season,
         "races": out,
+        "current_team": current_team,
+        "next_round": (after or open_rounds or [None])[0],
         "summary": {"races_scored": played, "total_points": total, "suggested_total_points": sugg_total},
     }
 

@@ -367,7 +367,7 @@
   "predicted_points": 95,
   "mode": "replay",
   "locked": true,
-  "saved_at": "2026-12-08T13:53:40.334094+00:00"
+  "saved_at": "2027-01-02T05:13:59.370148+00:00"
  },
  "result": {
   "total_points": 67,
@@ -428,5 +428,6 @@
    "cost": 100.0,
    "predicted_points": 95
   }
- }
+ },
+ "carried_team": null
 }

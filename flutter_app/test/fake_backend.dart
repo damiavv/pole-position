@@ -13,7 +13,13 @@ import 'package:pole_position/services/api_client.dart';
 File fixtureFor(Uri url) => File('test/fixtures/${url.path.substring(1).replaceAll('/', '_')}.json');
 
 class FakeBackend {
-  FakeBackend({this.down = false});
+  FakeBackend({this.down = false, this.fixtures = const {}, this.change});
+
+  /// Other fixture files for some paths, e.g. {'/fantasy/2026': 'fantasy_2026_carried.json'}.
+  final Map<String, String> fixtures;
+
+  /// Changes a JSON answer before it is sent, for cases the saved answers do not contain.
+  final void Function(String path, Map<String, dynamic> json)? change;
 
   /// When true every request fails like an unreachable server.
   bool down;
@@ -25,7 +31,8 @@ class FakeBackend {
   Future<http.Response> _handle(http.Request req) async {
     requests.add(req.url);
     if (down) throw const SocketException('Connection refused');
-    final f = fixtureFor(req.url);
+    final other = fixtures[req.url.path];
+    final f = other == null ? fixtureFor(req.url) : File('test/fixtures/$other');
     final fantasy = req.url.path.startsWith('/fantasy/') && req.url.path != '/fantasy/rules';
     if (fantasy) {
       authHeaders.add(req.headers['Authorization']);
@@ -36,6 +43,11 @@ class FakeBackend {
     final allowed = req.method == 'GET' || (req.method == 'PUT' && fantasy);
     if (!allowed || !f.existsSync()) {
       return http.Response(jsonEncode({'detail': 'Not in test fixtures: ${req.url.path}'}), 404);
+    }
+    if (change != null) {
+      final json = jsonDecode(f.readAsStringSync());
+      if (json is Map<String, dynamic>) change!(req.url.path, json);
+      return http.Response.bytes(utf8.encode(jsonEncode(json)), 200, headers: {'content-type': 'application/json'});
     }
     return http.Response.bytes(f.readAsBytesSync(), 200, headers: {'content-type': 'application/json'});
   }

@@ -192,6 +192,59 @@ def test_replay_team_locks_and_is_scored(client, main_module):
     assert len(season["races"]) == 23
 
 
+# ---------- One team through the season (carried over, free changes) ----------
+
+def save(client, user, round_number, drivers, constructor):
+    r = client.put(f"/fantasy/2026/{round_number}/team", headers=H(user),
+                   json={"drivers": drivers, "constructor": constructor})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_team_is_carried_over_from_the_closest_earlier_race(client):
+    first = client.get("/fantasy/2026/10", headers=H("carry")).json()
+    assert first["carried_team"] is None                       # nothing saved yet: start empty
+    s10 = first["suggested_team"]
+    save(client, "carry", 10, s10["drivers"], s10["constructor"])
+    s12 = client.get("/fantasy/2026/12", headers=H("carry")).json()["suggested_team"]
+    save(client, "carry", 12, s12["drivers"], s12["constructor"])
+
+    d11 = client.get("/fantasy/2026/11", headers=H("carry")).json()
+    assert d11["status"] == "open" and d11["team"] is None     # carrying over saves nothing
+    assert d11["carried_team"]["from_round"] == 10             # not the later round 12
+    assert d11["carried_team"]["drivers"] == s10["drivers"] and d11["carried_team"]["constructor"] == s10["constructor"]
+    assert client.get("/fantasy/2026/13", headers=H("carry")).json()["carried_team"]["from_round"] == 12
+    assert client.get("/fantasy/2026/9", headers=H("carry")).json()["carried_team"] is None
+    assert client.get("/fantasy/2026/12", headers=H("carry")).json()["carried_team"] is None  # has its own team
+    assert client.get("/fantasy/2026/13", headers=H("carry_other")).json()["carried_team"] is None
+
+    season = client.get("/fantasy/2026", headers=H("carry")).json()
+    assert season["current_team"]["round"] == 12 and season["current_team"]["drivers"] == s12["drivers"]
+    assert season["next_round"] == 13
+
+
+def test_carried_team_uses_this_races_prices_and_drops_drivers_not_racing(client, main_module):
+    # A cheap early team with a driver who does not race in a later round
+    races = {n: main_module.fantasy_market(2026, n) for n in range(1, 24)}
+    codes = {n: {d["driver"] for d in m["drivers"]} for n, m in races.items()}
+    a, b, gone = next((a, b, sorted(codes[a] - codes[b])[0]) for a in races for b in races
+                      if b > a and codes[a] - codes[b])
+    m = races[a]
+    cheap = [d["driver"] for d in sorted(m["drivers"], key=lambda d: d["price"]) if d["driver"] != gone][:4]
+    cons = min(m["constructors"], key=lambda c: c["price"])["team"]
+    save(client, "swap", a, [gone] + cheap, cons)
+    c = client.get(f"/fantasy/2026/{b}", headers=H("swap")).json()["carried_team"]
+    assert gone in c["not_racing"] and gone not in c["drivers"]
+    price = {d["driver"]: d["price"] for d in races[b]["drivers"]}
+    cprice = {x["team"]: x["price"] for x in races[b]["constructors"]}
+    assert c["cost"] == pytest.approx(sum(price[d] for d in c["drivers"]) + cprice[cons])
+
+
+def test_new_user_starts_at_round_1(client):
+    season = client.get("/fantasy/2026", headers=H("brand_new")).json()
+    assert season["current_team"] is None and season["next_round"] == 1
+
+
 # ---------- Live race (locks at the start time) ----------
 
 @pytest.fixture

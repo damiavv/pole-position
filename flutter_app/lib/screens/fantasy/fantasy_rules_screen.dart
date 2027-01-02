@@ -23,10 +23,12 @@ class FantasyRulesScreen extends StatelessWidget {
             icon: Icons.groups_rounded,
             title: 'Your team',
             text:
-                'Pick ${r.teamDrivers} drivers and 1 constructor (team) for a race. '
+                'Pick ${r.teamDrivers} drivers and 1 constructor (team). '
                 'Together they must cost no more than ${money(r.budget)}. Single player: you play against '
                 'the suggested team, not against other people.',
           ),
+          if (r.teamRule.isNotEmpty)
+            _RuleCard(icon: Icons.swap_horiz_rounded, title: 'From race to race', text: r.teamRule),
           _RuleCard(icon: Icons.sell_rounded, title: 'Prices', text: r.priceRule),
           _RuleCard(icon: Icons.emoji_events_rounded, title: 'Scoring', text: r.scoringRule),
           BlushCard(

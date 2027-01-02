@@ -3,10 +3,13 @@
 import 'package:flutter/material.dart';
 
 import '../../models/fantasy.dart';
+import '../../models/race.dart';
 import '../../state/app_state.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
+import '../../theme/app_theme.dart';
 import '../../widgets/avatars.dart';
+import '../../widgets/broadcast.dart';
 import '../../widgets/common.dart';
 
 const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -43,8 +46,9 @@ class _RaceBody extends StatefulWidget {
 
 class _RaceBodyState extends State<_RaceBody> {
   late FantasyRace _race = widget.initial;
-  late final Set<String> _picked = {...?widget.initial.team?.drivers};
-  late String? _constructor = widget.initial.team?.constructor;
+  // Start with the saved team, otherwise with the team carried over from the last saved race.
+  late final Set<String> _picked = {...(widget.initial.team?.drivers ?? widget.initial.carried?.drivers ?? const [])};
+  late String? _constructor = widget.initial.team?.constructor ?? widget.initial.carried?.constructor;
   bool _busy = false;
   String? _error;
 
@@ -70,6 +74,34 @@ class _RaceBodyState extends State<_RaceBody> {
           ..hideCurrentSnackBar()
           ..showSnackBar(const SnackBar(content: Text('You already have 5 drivers. Remove one first.')));
       }
+      _error = null;
+    });
+  }
+
+  /// Picks that differ from the carried-over team (null = nothing was carried over).
+  int? get _changes {
+    final c = _race.carried;
+    if (c == null) return null;
+    return _picked.difference(c.drivers.toSet()).length +
+        (_constructor != null && _constructor != c.constructor ? 1 : 0);
+  }
+
+  bool get _isCarried {
+    final c = _race.carried;
+    return c != null &&
+        _constructor == c.constructor &&
+        _picked.length == c.drivers.length &&
+        _picked.containsAll(c.drivers);
+  }
+
+  void _useCarried() {
+    final c = _race.carried;
+    if (c == null) return;
+    setState(() {
+      _picked
+        ..clear()
+        ..addAll(c.drivers);
+      _constructor = c.constructor;
       _error = null;
     });
   }
@@ -189,6 +221,15 @@ class _RaceBodyState extends State<_RaceBody> {
       children: [
         _RaceHeader(race: r),
         const Gap(Space.md),
+        if (r.carried != null) ...[
+          _CarriedCard(
+            carried: r.carried!,
+            changes: _changes!,
+            overBy: _overBudget ? -left : null,
+            onReset: _isCarried ? null : _useCarried,
+          ),
+          const Gap(Space.md),
+        ],
         BlushCard(
           radius: Radii.large,
           child: Column(
@@ -199,7 +240,7 @@ class _RaceBodyState extends State<_RaceBody> {
                   Expanded(
                     child: Text(
                       '${money(_cost)} of ${money(r.budget)}',
-                      style: TextStyle(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.w700),
+                      style: headingFont(color: AppColors.textPrimary, fontSize: 22, fontWeight: FontWeight.w700),
                     ),
                   ),
                   Text(
@@ -271,7 +312,13 @@ class _RaceBodyState extends State<_RaceBody> {
               for (final d in r.drivers)
                 _PickRow(
                   selected: _picked.contains(d.driver),
-                  leading: DriverAvatar(code: d.driver, team: d.team, size: 34),
+                  team: d.team,
+                  leading: DriverAvatar(
+                    code: d.driver,
+                    team: d.team,
+                    size: 36,
+                    highlight: d.driver == AppScope.of(context).favouriteDriver,
+                  ),
                   title: d.driverName,
                   subtitle: '${d.team}\n${d.reason}',
                   price: d.price,
@@ -290,7 +337,8 @@ class _RaceBodyState extends State<_RaceBody> {
               for (final c in r.constructors)
                 _PickRow(
                   selected: _constructor == c.team,
-                  leading: TeamBadge(team: c.team, size: 34),
+                  team: c.team,
+                  leading: TeamBadge(team: c.team, size: 36),
                   title: c.team,
                   subtitle: 'Drivers: ${c.drivers.join(', ')} · scores both drivers\' points',
                   price: c.price,
@@ -310,6 +358,67 @@ class _RaceBodyState extends State<_RaceBody> {
   }
 }
 
+/// Explains the carried-over team: where it comes from, what changed, and what must be fixed before saving.
+class _CarriedCard extends StatelessWidget {
+  const _CarriedCard({required this.carried, required this.changes, required this.overBy, required this.onReset});
+  final CarriedTeam carried;
+  final int changes;
+  final double? overBy; // $M over the budget
+  final VoidCallback? onReset; // null = the carried-over team is still selected
+
+  @override
+  Widget build(BuildContext context) => BlushCard(
+    radius: Radii.large,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                'YOUR TEAM FROM ROUND ${carried.fromRound}',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+            ),
+            if (changes > 0) ...[
+              const Gap(Space.sm),
+              InfoBadge('$changes CHANGE${changes == 1 ? '' : 'S'}'),
+            ],
+          ],
+        ),
+        const Gap(Space.xs),
+        Text(
+          'Already filled in. Keep it, or change as many picks as you like for free.',
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+        ),
+        if (carried.notRacing.isNotEmpty) ...[
+          const Gap(Space.xs),
+          _warning('Not in this race: ${carried.notRacing.join(', ')}. Pick a replacement.'),
+        ],
+        if (overBy != null) ...[
+          const Gap(Space.xs),
+          _warning('${money(overBy!)} over budget. Prices change every race, so swap someone to save.'),
+        ],
+        if (onReset != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: onReset,
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              icon: const Icon(Icons.undo_rounded, size: 18),
+              label: Text('Back to my round ${carried.fromRound} team'),
+            ),
+          ),
+      ],
+    ),
+  );
+
+  Widget _warning(String text) => Text(
+    text,
+    style: TextStyle(color: AppColors.warning, fontSize: 12, fontWeight: FontWeight.w600),
+  );
+}
+
 class _RaceHeader extends StatelessWidget {
   const _RaceHeader({required this.race});
   final FantasyRace race;
@@ -319,7 +428,7 @@ class _RaceHeader extends StatelessWidget {
     final modeText = r.isReplay && (r.team?.locked ?? false)
         ? 'Replay: your team is locked and scored with the real result of this race.'
         : r.isReplay
-        ? 'Replay: this race already happened. Pick a team as if before the race; the result stays hidden '
+        ? 'Replay: this race already happened. Save a team as if before the race; the result stays hidden '
               'until you save, and saving locks your team.'
         : r.startTime == null
         ? 'Live race: picks lock when the race starts.'
@@ -330,8 +439,21 @@ class _RaceHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(r.event.toUpperCase(), style: Theme.of(context).textTheme.titleLarge!.copyWith(fontSize: 16)),
-        Text('Round ${r.round} · ${r.season}', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+        Row(
+          children: [
+            FlagCircle(countryCode: eventCountry[r.event], size: 36),
+            const Gap(Space.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(r.event.toUpperCase(), style: Theme.of(context).textTheme.titleLarge!.copyWith(fontSize: 18)),
+                  Text('Round ${r.round} · ${r.season}', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                ],
+              ),
+            ),
+          ],
+        ),
         const Gap(Space.sm),
         DisclaimerBanner(text: modeText),
         const Gap(Space.xs),
@@ -344,6 +466,7 @@ class _RaceHeader extends StatelessWidget {
 class _PickRow extends StatelessWidget {
   const _PickRow({
     required this.selected,
+    required this.team,
     required this.leading,
     required this.title,
     required this.subtitle,
@@ -352,6 +475,7 @@ class _PickRow extends StatelessWidget {
     required this.onTap,
   });
   final bool selected;
+  final String team; // team-colour stripe
   final Widget leading;
   final String title;
   final String subtitle;
@@ -376,7 +500,9 @@ class _PickRow extends StatelessWidget {
             color: selected ? AppColors.surfaceRaised : null,
             borderRadius: BorderRadius.circular(Radii.card),
           ),
-          child: Row(
+          child: TeamStripe(
+            team: team,
+            child: Row(
             children: [
               leading,
               const Gap(Space.md),
@@ -400,7 +526,7 @@ class _PickRow extends StatelessWidget {
                 children: [
                   Text(
                     money(price),
-                    style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w700),
+                    style: headingFont(color: AppColors.textPrimary, fontSize: 17, fontWeight: FontWeight.w700),
                   ),
                   Text('$predicted pts', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
                 ],
@@ -411,6 +537,7 @@ class _PickRow extends StatelessWidget {
                 color: selected ? AppColors.textPrimary : AppColors.textSecondary,
               ),
             ],
+            ),
           ),
         ),
       ),
@@ -469,7 +596,7 @@ class _TeamView extends StatelessWidget {
                     ),
                     Text(
                       '${res.totalPoints} pts',
-                      style: TextStyle(color: AppColors.textPrimary, fontSize: 32, fontWeight: FontWeight.w700),
+                      style: headingFont(color: AppColors.textPrimary, fontSize: 36, fontWeight: FontWeight.w700),
                     ),
                     Text(
                       'Drivers ${res.driverPoints} + constructor ${res.constructorPoints} · predicted ${team.predictedPoints}',
@@ -491,7 +618,8 @@ class _TeamView extends StatelessWidget {
             children: [
               for (final code in team.drivers)
                 _ScoreRow(
-                  leading: DriverAvatar(code: code, team: r.driverByCode(code)?.team, size: 34),
+                  team: r.driverByCode(code)?.team,
+                  leading: DriverAvatar(code: code, team: r.driverByCode(code)?.team, size: 36),
                   title: r.driverByCode(code)?.driverName ?? code,
                   detail: res == null
                       ? 'Predicted ${r.driverByCode(code)?.predictedPoints ?? 0} pts'
@@ -499,7 +627,8 @@ class _TeamView extends StatelessWidget {
                   points: scores[code]?.points,
                 ),
               _ScoreRow(
-                leading: TeamBadge(team: team.constructor, size: 34),
+                team: team.constructor,
+                leading: TeamBadge(team: team.constructor, size: 36),
                 title: team.constructor,
                 detail: res == null
                     ? 'Constructor · predicted ${con?.predictedPoints ?? 0} pts'
@@ -539,7 +668,8 @@ class _TeamView extends StatelessWidget {
 }
 
 class _ScoreRow extends StatelessWidget {
-  const _ScoreRow({required this.leading, required this.title, required this.detail, this.points});
+  const _ScoreRow({required this.team, required this.leading, required this.title, required this.detail, this.points});
+  final String? team; // team-colour stripe
   final Widget leading;
   final String title;
   final String detail;
@@ -547,7 +677,9 @@ class _ScoreRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: Space.sm, horizontal: Space.xs),
-    child: Row(
+    child: TeamStripe(
+      team: team,
+      child: Row(
       children: [
         leading,
         const Gap(Space.md),
@@ -568,9 +700,10 @@ class _ScoreRow extends StatelessWidget {
         if (points != null)
           Text(
             '$points pts',
-            style: TextStyle(color: AppColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w700),
+            style: headingFont(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.w700),
           ),
       ],
+      ),
     ),
   );
 }

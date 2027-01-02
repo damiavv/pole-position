@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:pole_position/main.dart';
+import 'package:pole_position/models/race.dart';
 import 'package:pole_position/services/api_client.dart';
 import 'package:pole_position/services/auth_service.dart';
 import 'package:pole_position/widgets/common.dart';
@@ -189,14 +190,15 @@ void main() {
     final token = 'dev:$user';
     final season = (await server.fantasyRules()).seasons.last;
     final races = (await server.fantasySeason(season, token)).races;
-    final round = races.last.round;
+    final race = races[races.length - 2]; // the last race is then played with the same team
+    final round = race.round;
     final market = await server.fantasyRace(season, round, token);
 
     await startApp(tester, auth: DevAuthService(user, true));
     await openTab(tester, 'Fantasy');
     await settle(tester, until: find.text('SEASON TOTAL'));
     expect(find.text('0 pts'), findsOneWidget);
-    await tapText(tester, races.last.event);
+    await tapText(tester, shortEventName(race.event));
     await settle(tester, until: find.text('Suggested team'));
     expect(find.text('Drivers 0/5 · Constructor 0/1 · Predicted 0 pts'), findsOneWidget);
 
@@ -212,5 +214,17 @@ void main() {
     expect(find.text('${saved.result!.totalPoints} pts'), findsWidgets);
     expect(saved.team!.drivers.toSet(), market.suggested!.drivers.toSet());
     expect((await server.fantasySeason(season, token)).totalPoints, saved.result!.totalPoints);
+
+    // One team through the season: the last race opens with this team filled in, nothing saved yet
+    await tester.tap(find.byTooltip('Back').hitTestable().first);
+    await settle(tester, until: find.text('YOUR TEAM'));
+    await tester.drag(pageList, const Offset(0, 3000));
+    await settle(tester);
+    await tapText(tester, 'Next race · ${shortEventName(races.last.event)}');
+    await settle(tester, until: find.text('YOUR TEAM FROM ROUND $round'));
+    final next = await server.fantasyRace(season, races.last.round, token);
+    expect(next.team, isNull);
+    expect(next.carried!.drivers.toSet(), saved.team!.drivers.toSet());
+    expect(find.textContaining('Drivers ${next.carried!.drivers.length}/5 · Constructor 1/1'), findsOneWidget);
   });
 }

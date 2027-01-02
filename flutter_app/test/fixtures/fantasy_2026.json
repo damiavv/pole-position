@@ -209,6 +209,18 @@
    "suggested_points": 67
   }
  ],
+ "current_team": {
+  "round": 23,
+  "drivers": [
+   "ANT",
+   "BOR",
+   "HAD",
+   "HUL",
+   "PIA"
+  ],
+  "constructor": "Mercedes"
+ },
+ "next_round": 1,
  "summary": {
   "races_scored": 1,
   "total_points": 67,

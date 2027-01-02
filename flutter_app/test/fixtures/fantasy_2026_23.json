@@ -355,5 +355,6 @@
  "open": true,
  "status": "open",
  "team": null,
- "result": null
+ "result": null,
+ "carried_team": null
 }
