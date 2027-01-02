@@ -16,6 +16,7 @@ import '../../widgets/broadcast.dart';
 import '../../widgets/common.dart';
 import '../../widgets/prediction_widgets.dart';
 import '../../widgets/race_carousel.dart';
+import '../../widgets/track_shape.dart';
 import '../analytics/driver_details_screen.dart';
 import '../nav.dart';
 import 'history_screen.dart';
@@ -39,9 +40,8 @@ class PredictionHub extends StatelessWidget {
         const RaceCarousel(),
         const Gap(Space.md),
         if (race != null) ...[
-          Text('Selected: ${race.event}, round ${race.round}',
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
-          const Gap(Space.lg),
+          RaceHeader(race: race),
+          const Gap(Space.md),
           _PoleCard(season: race.season, round: race.round),
           const Gap(Space.md),
           _RaceCards(season: race.season, round: race.round),

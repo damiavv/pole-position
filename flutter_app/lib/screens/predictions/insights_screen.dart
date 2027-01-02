@@ -9,6 +9,7 @@ import '../../theme/app_spacing.dart';
 import '../../widgets/avatars.dart';
 import '../../widgets/common.dart';
 import '../../widgets/race_carousel.dart';
+import '../../widgets/track_shape.dart';
 
 /// One plain-words line explaining a driver's prediction.
 String reasonFor(PredictedDriver d) {
@@ -51,6 +52,7 @@ class InsightsScreen extends StatelessWidget {
       children: [
         const RaceCarousel(),
         const Gap(Space.md),
+        if (race != null) ...[RaceHeader(race: race), const Gap(Space.md)],
         const DisclaimerBanner(),
         if (race != null) ...[
           const SectionHeading('Why this prediction?', top: Space.lg),

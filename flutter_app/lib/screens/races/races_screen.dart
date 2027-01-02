@@ -10,6 +10,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/avatars.dart';
 import '../../widgets/broadcast.dart';
 import '../../widgets/common.dart';
+import '../../widgets/track_shape.dart';
 import '../nav.dart';
 import 'race_detail_screen.dart';
 
@@ -49,7 +50,7 @@ class RacesScreen extends StatelessWidget {
   }
 }
 
-/// Calendar card: round number, flag, race name, status and the winner.
+/// Calendar card: round number, flag, race name, status, track shape and the winner.
 /// Every race the API lists already has results, so the status is always "Finished"
 /// (no race dates or schedule for "Next" / "Upcoming", DESIGN.md section 9).
 class RaceCalendarCard extends StatelessWidget {
@@ -99,12 +100,16 @@ class RaceCalendarCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
                     ),
+                    const Gap(Space.xs),
+                    const InfoBadge('FINISHED'),
                   ],
                 ),
               ),
               const Gap(Space.sm),
-              const InfoBadge('FINISHED'),
-              const Gap(Space.sm),
+              if (race.circuit != null) ...[
+                TrackShape(circuit: race.circuit!, width: 64, height: 52),
+                const Gap(Space.md),
+              ],
               _Winner(race: race),
             ],
           ),

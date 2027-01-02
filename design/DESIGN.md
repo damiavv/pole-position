@@ -186,6 +186,7 @@ Common to every data screen: skeleton loading, empty and error states (section 8
 ### 5.2 Races
 
 - **Calendar list**: one card per race of the selected season: flag, event name, "Round N", status (**Finished** / **Next** / **Upcoming**). Finished races show the winner's initials avatar.
+- **Track shapes:** each calendar card shows the circuit outline (`TrackShape`, 64x52) before the winner's avatar. The race page and all prediction pages start with a race card (`RaceHeader`: flag, event name, season and round, circuit name, track 120x96). Outlines: f1-circuits dataset (MIT, credited in Profile), current layouts.
 - **Race detail** with tabs **Result | Qualifying | Analysis**:
   - **Result**: timing-tower list: position box, places-gained arrow + number, team stripe, avatar, driver, team short name, points; "DNS" badge. Tap a row → driver page.
   - **Qualifying**: qualifying order with pole highlighted ("?" for pole and grid); grid position shown when it differs (penalties, pit-lane starts).

@@ -12,6 +12,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/avatars.dart';
 import '../../widgets/broadcast.dart';
 import '../../widgets/common.dart';
+import '../../widgets/track_shape.dart';
 import '../analytics/driver_details_screen.dart';
 import '../nav.dart';
 
@@ -38,22 +39,10 @@ class _RaceDetailScreenState extends State<RaceDetailScreen> {
       );
     }
     return PageScaffold(
-      title: race.event,
+      title: 'Race',
       children: [
-        Row(
-          children: [
-            FlagCircle(countryCode: race.countryCode, size: 28),
-            const Gap(Space.sm),
-            Expanded(
-              child: Text(
-                'Round ${race.round} · ${race.season}',
-                style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
-              ),
-            ),
-            const InfoBadge('FINISHED'),
-          ],
-        ),
-        const Gap(Space.lg),
+        RaceHeader(race: race, badge: const InfoBadge('FINISHED')),
+        const Gap(Space.md),
         SegmentedTabs<RaceTab>(
           value: _tab,
           options: const {RaceTab.result: 'Result', RaceTab.qualifying: 'Qualifying', RaceTab.analysis: 'Analysis'},

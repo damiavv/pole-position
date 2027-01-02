@@ -90,7 +90,8 @@ void main() {
     // The Predict tab shares the selected race.
     await tester.tap(find.text('Predict'));
     await tester.pumpAndSettle();
-    expect(find.text('Selected: Abu Dhabi Grand Prix, round 24'), findsOneWidget);
+    expect(find.text('ABU DHABI GRAND PRIX'), findsOneWidget);
+    expect(find.text('2025 season · Round 24'), findsOneWidget);
 
     // Home always shows the latest race weekend.
     await tester.tap(find.text('Home'));
@@ -165,6 +166,8 @@ void main() {
     await tapText(tester, 'Pole chances');
     expect(backend.requests.map((u) => u.path), contains('/predict/qualifying/2026/23'));
     expect(find.textContaining('Stage 1 · before qualifying'), findsOneWidget);
+    await tester.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, -200)); // below the race header
+    await tester.pumpAndSettle();
     expect(find.text('MOST LIKELY POLE'), findsOneWidget);
     expect(find.text('LANDO NORRIS'), findsOneWidget);
     expect(find.text('18.3%'), findsOneWidget);

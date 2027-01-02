@@ -33,3 +33,4 @@ flutter:
   assets:
     - assets/drivers/
     - assets/teams/
+    - assets/TRACKS_LICENSE.txt # licence of the track outlines (lib/models/circuits.dart)

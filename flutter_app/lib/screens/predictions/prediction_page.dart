@@ -8,6 +8,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
 import '../../widgets/common.dart';
 import '../../widgets/race_carousel.dart';
+import '../../widgets/track_shape.dart';
 import 'qualifying_screen.dart' show StageNote;
 
 class PredictionPage extends StatelessWidget {
@@ -47,6 +48,7 @@ class PredictionLayout<T extends PredictionHeader> extends StatelessWidget {
       children: [
         const RaceCarousel(),
         const Gap(Space.md),
+        if (race != null) ...[RaceHeader(race: race), const Gap(Space.md)],
         const DisclaimerBanner(),
         const Gap(Space.md),
         if (top != null) ...[top!, const Gap(Space.md)],
@@ -57,8 +59,6 @@ class PredictionLayout<T extends PredictionHeader> extends StatelessWidget {
             keys: [race.season, race.round],
             load: () => load(s, race.season, race.round),
             builder: (context, p) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text(p.event.toUpperCase(), style: Theme.of(context).textTheme.titleLarge!.copyWith(fontSize: 16)),
-              const Gap(Space.sm),
               builder(context, p),
               const Gap(Space.md),
               Text(

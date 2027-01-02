@@ -192,7 +192,9 @@ class ProfileScreen extends StatelessWidget {
             const Gap(Space.xs),
             Text(
               'Race data from FastF1, seasons ${s.seasons.isEmpty ? '' : '${s.seasons.first}–${s.seasons.last}'}. '
-              'Grand Prix results only (no sprint races). Not affiliated with Formula 1.',
+              'Grand Prix results only (no sprint races). Not affiliated with Formula 1.\n'
+              'Track shapes: f1-circuits, © 2019–2025 Tomislav Bacinger (MIT licence). They show the current '
+              'layouts; some older races used a slightly different track.',
               style: TextStyle(color: AppColors.textPrimary, fontSize: 13),
             ),
             const Gap(Space.sm),

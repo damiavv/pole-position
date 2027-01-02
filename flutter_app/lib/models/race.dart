@@ -1,4 +1,5 @@
 // Races and race results (GET /seasons/{season}/races, GET /results/{season}/{round}).
+import 'circuits.dart';
 import 'json.dart';
 
 class Race {
@@ -15,6 +16,9 @@ class Race {
 
   /// Two-letter country code for the flag (the dataset has no country column).
   String? get countryCode => eventCountry[event];
+
+  /// Circuit with its track outline; null for an event that is not in the list.
+  Circuit? get circuit => circuitFor(season, event);
 }
 
 String shortEventName(String event) =>
